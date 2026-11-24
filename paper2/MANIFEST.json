@@ -1,5 +1,5 @@
 {
- "what": "Figure data, figure scripts, data of Tables 10 and 11 and supplementary videos of OpenFAWE-I (Part I), submitted to Applied Energy",
+ "what": "Figure data, figure scripts, data of Tables 10 and 11 and supplementary videos of OpenFAWE-I (Part I), submitted to Energy",
  "assembled": "2026-11-16 (data), 2026-11-24 (this folder)",
  "notes": [
   "Absolute paths of the run machines in data/res/s1a-static.json and data/s8-bp6/*.json replaced by file names",
@@ -10,8 +10,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 5380,
-   "sha256": "209d652d9966678c509253dfcec508c106c8de4e639e8b45a50bc5515e3ee92a"
+   "bytes": 5372,
+   "sha256": "bcbb8a739fa043c1d5107621825762c3decdfb6fa9a62dd35c9374a2b85f41ea"
   },
   {
    "path": "data/attitude/bp7-attitude.csv",

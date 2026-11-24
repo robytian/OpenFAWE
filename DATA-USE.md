@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Yinong Tian.
 
-The example flights distributed with OpenFAWE Studio 1.0.0 and their results – the program's `examples` folder, the power-curve table, the whole-flight video and the pictures made from them – and the data and videos of `paper2/` belong to the paper *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I* by Y. Tian, W. Shi, Y. Yi, D. Zou, Y. Yang and S. Wang, submitted to Applied Energy. Until that paper is published they may be used to check an installation, to learn the program and to compare with your own simulations, citing this repository (see `CITATION.cff`). They may not be republished, or used as the data of a publication or a thesis, without the author's written permission. Contact: yinong.tian@tecnico.ulisboa.pt.
+The example flights distributed with OpenFAWE Studio 1.0.0 and their results – the program's `examples` folder, the power-curve table, the whole-flight video and the pictures made from them – and the data and videos of `paper2/` belong to the paper *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I* by Y. Tian, W. Shi, Y. Yi, D. Zou, Y. Yang and S. Wang, submitted to Energy. Until that paper is published they may be used to check an installation, to learn the program and to compare with your own simulations, citing this repository (see `CITATION.cff`). They may not be republished, or used as the data of a publication or a thesis, without the author's written permission. Contact: yinong.tian@tecnico.ulisboa.pt.
 
 The files of the repository covered by these terms are the whole-flight video and the pictures made from the example
 flights: `docs/media/openfawe-v1-whole-flight-12ms.mp4`, `docs/media/openfawe-v1-crosswind-12ms.gif` and
@@ -12,7 +12,7 @@ code, the models, `paper2/scripts/` and the code and data of paper 1 (`paper1/`)
 
 ## 数据使用
 
-随 OpenFAWE Studio 1.0.0 发布的示例飞行及其结果——程序的 `examples` 文件夹、功率曲线表、整次飞行视频以及用它们做的图——以及 `paper2/` 中的数据与视频，属于 Y. Tian、W. Shi、Y. Yi、D. Zou、Y. Yang 与 S. Wang 投稿 Applied Energy 的论文 *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I*。在该论文发表之前，它们可用于检查安装、学习使用本程序以及与您自己的仿真结果对比，并请引用本仓库（见 `CITATION.cff`）；未经作者书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。
+随 OpenFAWE Studio 1.0.0 发布的示例飞行及其结果——程序的 `examples` 文件夹、功率曲线表、整次飞行视频以及用它们做的图——以及 `paper2/` 中的数据与视频，属于 Y. Tian、W. Shi、Y. Yi、D. Zou、Y. Yang 与 S. Wang 投稿 Energy 的论文 *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I*。在该论文发表之前，它们可用于检查安装、学习使用本程序以及与您自己的仿真结果对比，并请引用本仓库（见 `CITATION.cff`）；未经作者书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。
 
 本条款涵盖的仓库文件是整次飞行视频和用示例飞行做的图：`docs/media/openfawe-v1-whole-flight-12ms.mp4`、
 `docs/media/openfawe-v1-crosswind-12ms.gif`、`docs/media/openfawe-land-system.png` 以及 `paper2/data/`、`paper2/videos/` 两个文件夹，它们不适用本仓库的 Apache 2.0 许可。

@@ -5,7 +5,7 @@ supplementary videos of
 
 > Y. Tian, W. Shi, Y. Yi, D. Zou, Y. Yang, S. Wang, *OpenFAWE: An open framework for coupled floating airborne
 > wind energy kite dynamics—Part I: Whole-flight simulation of land-based on-board generation and a cycle-energy
-> model*, submitted to Applied Energy (2026).
+> model*, submitted to Energy (2026).
 
 The paper calls the land-based whole-flight simulation of this repository OpenFAWE-I. Its code is the OpenFAWE
 v1.0.0 source in [`../src/openfawe`](../src/openfawe) and [`../apps/studio`](../apps/studio), with the M600

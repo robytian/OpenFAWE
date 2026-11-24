@@ -13,7 +13,7 @@ is published that says so and the archived record is annotated; the original is 
 
 - `paper2/`: figure data, figure scripts, the data of Tables 10 and 11 and the two supplementary videos of
   OpenFAWE-I, *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I*,
-  submitted to Applied Energy. The data and videos are covered by `DATA-USE.md`, the scripts by the Apache License
+  submitted to Energy. The data and videos are covered by `DATA-USE.md`, the scripts by the Apache License
   2.0. `paper2/MANIFEST.json` lists every file with its SHA-256.
 - `DATA-USE.md` names the submitted paper and covers `paper2/data/` and `paper2/videos/`.
 
