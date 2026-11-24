@@ -1,0 +1,10 @@
+{
+ "what": "Vortex-method anchors at 8 and 12 m/s: mean ground power of the periodic crosswind loops, vortex-method against table-based; report only",
+ "source": "repository robytian/openfawe-dev, branch task/of-0006-accel-20261001 (065a3d12), docs/tasks/OF-0010-platform20261022/contract.zh.md, revision 18 addendum 11 (2026-11-11 15:15 GMT); receipts results/anchors-node2-82feac70/; transcribed by the paper 2 session on 2026-11-11 22:05 GMT",
+ "rows": [
+  {"U_m_s": 8,  "P_bar_table_kW": -93.56, "P_bar_vortex_kW": -66.58, "tension_kN": [77.6, 76.3], "loop_s": [19.77, 19.76]},
+  {"U_m_s": 10, "P_bar_table_kW": 56.64,  "P_bar_vortex_kW": 87.9,   "note": "B'-6 against E4, revision 25 addendum 6"},
+  {"U_m_s": 12, "P_bar_table_kW": 201.01, "P_bar_vortex_kW": 238.04, "tension_kN": [95.5, 96.9], "loop_s": [17.69, 17.53]}
+ ],
+ "T_star_12_estimate": {"value_s": 2159, "value_h": 0.60, "table_h": 0.71, "note": "E_oh of the table-based flight at 12 m/s (513.88 MJ) with the vortex-method P_bar; the anchors stop at the end of the crosswind window, so their own E_oh does not cover the whole flight"}
+}

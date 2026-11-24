@@ -1,0 +1,5 @@
+V_m_s,crosswind_h,P_bar_kW,periodic,E_oh_MJ,T_star_h,reference,E_pred_MJ,E_sim_MJ,difference_MJ,bound_MJ,model_check_passed,net_ground_MJ,net_positive
+11,1.5007,133.178,True,-525.037,1.0951,node1-e18-w11,194.477,194.452,-0.024,14.391,True,194.452,True
+12,1.5024,200.954,True,-516.57,0.7141,node1-s6c-w12,573.321,570.316,-3.005,21.744,True,570.316,True
+13,1.5049,241.21,True,-509.195,0.5864,node1-e18-w13,800.767,797.549,-3.217,26.137,True,797.549,True
+14,1.5051,259.844,True,-503.593,0.5383,node1-e18-w14,904.935,904.316,-0.619,28.159,True,904.316,True

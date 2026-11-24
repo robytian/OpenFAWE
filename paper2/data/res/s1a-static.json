@@ -1,0 +1,592 @@
+{
+ "what": "OF-0010 revision 17: S1a - the static rows of B''s lifting-surface aerodynamics against Makani's database",
+ "settings": {
+  "model": "OF-0010 revision 17: P1 tables at the sample's flaps, P2's one vortex system with the AVL inter-surface cores, TAKEOFF_LANDING_SOLVE, a straight wake along the apparent wind at the body origin",
+  "length_m": 2000.0,
+  "core_radius_m": 0.15,
+  "core_model": "2",
+  "parasitic": {
+   "coefficient": 0.075,
+   "area_m2": 32.9
+  },
+  "p1": {
+   "model": "OF-0010 P1: one full-circle section table per panel at its flap's deflection (Makani's XFOIL tables with the hover model's post-stall blend, every flap row), the elevator as the whole horizontal tail turned, no database flap increments",
+   "case": "cases/qualification/m600_makani_xfoil_polars_pylons.json",
+   "case_sha256": "6a3e266d776c44d9d2bfd1d24b4a9b84dba1e862252d0649cec1e7034ed6b793",
+   "tables_dir": "cases/polars/makani",
+   "avl": "cases/polars/makani/m600_low_tail_no_winglets.avl",
+   "avl_sha256": "2585234786d393a95c9039193a692d92ade7a252270669e420683d272f528eb2",
+   "high_aoa_sha256": "42521ea5dd29fe2f7d2c659b02b30d443df091e348f14b7a53e0ccda27a7cfe0",
+   "tables": {
+    "oref": {
+     "stall_deg": [
+      0.0,
+      25.0
+     ],
+     "flap_rows_rad": [
+      -0.349066,
+      -0.261799,
+      -0.174533,
+      -0.087266,
+      0.0,
+      0.087266,
+      0.174533
+     ],
+     "source_sha256": "26e2cf25ed0d386247f20fa50044a2176c889897e738cd903cf0f3af73f95473"
+    },
+    "ref": {
+     "stall_deg": [
+      0.0,
+      25.0
+     ],
+     "flap_rows_rad": [
+      -0.349066,
+      -0.261799,
+      -0.174533,
+      -0.087266,
+      0.0,
+      0.087266,
+      0.174533
+     ],
+     "source_sha256": "f756d9170eeff4cc2539c50e803e7933736f784bc232ea1bf2995818a3231c4c"
+    },
+    "f8": {
+     "stall_deg": [
+      -10.0,
+      10.0
+     ],
+     "flap_rows_rad": [
+      0.0
+     ],
+     "source_sha256": "2d80d70185496cbaa443d71f03a6a8a4f5b9acc84b7540615388ad318b19bbe3"
+    },
+    "approx_blade_rj8": {
+     "stall_deg": [
+      -10.0,
+      10.0
+     ],
+     "flap_rows_rad": [
+      -0.3490658503988659,
+      -0.17453292519943295,
+      0.0,
+      0.17453292519943295,
+      0.3490658503988659
+     ],
+     "source_sha256": "a693b4f094c07fae5d0a504ecf5348f131a9d279915116bf7d4b8d69fd9b87da"
+    },
+    "mp6d": {
+     "stall_deg": [
+      -10.0,
+      10.0
+     ],
+     "flap_rows_rad": [
+      0.0
+     ],
+     "source_sha256": "779dc6ea4ca37db3c3e7aa07d15f1a0e84264d30089300cffc8bb5766dfdb774"
+    }
+   },
+   "flaps": [
+    "A1",
+    "A2",
+    "A4",
+    "A5",
+    "A7",
+    "A8",
+    "Ele",
+    "Rud"
+   ],
+   "panel_flaps": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    2,
+    2,
+    2,
+    2,
+    -1,
+    -1,
+    3,
+    3,
+    3,
+    3,
+    -1,
+    -1,
+    -1,
+    -1,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "panel_airfoils": [
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "ref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "oref",
+    "f8",
+    "f8",
+    "f8",
+    "f8",
+    "f8",
+    "f8",
+    "f8",
+    "f8",
+    "approx_blade_rj8",
+    "approx_blade_rj8",
+    "approx_blade_rj8",
+    "approx_blade_rj8",
+    "approx_blade_rj8",
+    "approx_blade_rj8",
+    "approx_blade_rj8",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d",
+    "mp6d"
+   ],
+   "out_of_table": "clamped at the table edge; excess max(0, d - dmax, dmin - d) per flap recorded",
+   "elevator": {
+    "axis_point_m": [
+     6.3079,
+     0.0318,
+     -0.8165
+    ],
+    "axis": "body +y",
+    "positive": "trailing edge down",
+    "hinge_line_angle_deg": {
+     "port": 9.771896767431137,
+     "starboard": 15.772332315222709
+    },
+    "tail_fin_overlap_onset_deg": -4.282361791821691
+   },
+   "solve": {
+    "relaxation": 0.1,
+    "relative_tolerance": 1e-08,
+    "absolute_tolerance": 1e-10,
+    "max_iterations": 60,
+    "solver": "newton_picard",
+    "fallback_relaxations": [
+     0.1,
+     0.03
+    ],
+    "fallback_max_iterations": 2000,
+    "closure": "full_incidence",
+    "span_flow_fraction": 0.05,
+    "reverse_flow": "strip",
+    "reverse_fade": 0.2
+   },
+   "solve_name": "TAKEOFF_LANDING_SOLVE",
+   "seeding": "'start' on a state's first step; then zero, one retry from the previous circulation on FAILURES",
+   "handover_weight": "None (no hand-over on this path)"
+  },
+  "p2": {
+   "rule": "AVL inter-surface finite core (aic.f 92-101, avl.f 670), Rosenhead-Moore kernel, only between different classes (option (b), decision 0053 addendum 5)",
+   "vrcore": 0.25,
+   "model": "ROSENHEAD_MOORE",
+   "radius": "max(VRCORE c, 2 VRCORE ds, material core)",
+   "classes": {
+    "0": [
+     "Wing",
+     "Horizontal tail",
+     "Vertical tail"
+    ],
+    "1": [
+     "Pylon 1"
+    ],
+    "2": [
+     "Pylon 2"
+    ],
+    "3": [
+     "Pylon 3"
+    ],
+    "4": [
+     "Pylon 4"
+    ]
+   },
+   "strip_radius_m": {
+    "min": 0.21615457856399584,
+    "max": 0.4185178436751259
+   }
+  },
+  "start": "zero; once more from the strip-theory circulation on failure"
+ },
+ "speed_m_s": 40.0,
+ "density_kg_m3": 1.026,
+ "criterion": "alpha (2.0, 3.0, 4.0, 5.0) deg: |[CL/(CD+0.075)] / [database CL/CD with offsets] - 1| <= 0.1",
+ "rows": [
+  {
+   "alpha_deg": 0.0,
+   "ours": {
+    "alpha_deg": 0.0,
+    "CL": 2.0868022591646938,
+    "CD_lifting_surfaces": 0.09559224837105407,
+    "Cm_origin": -0.09187046061133905,
+    "flap_part_is_zero": true,
+    "CD_parasitic": 0.075,
+    "CD_total": 0.17059224837105408,
+    "lift_to_drag": 12.232690987375369
+   },
+   "database": {
+    "CL_with_offsets": 1.9839174468,
+    "CD_with_offsets": 0.1793205778,
+    "lift_to_drag": 11.063523613071919,
+    "CL_without_offsets": 2.1089174468,
+    "CD_without_offsets": 0.10432057780000001
+   },
+   "difference": {
+    "CL": 0.10288481236469371,
+    "CD_total": -0.008728329428945913,
+    "CD_lifting_surfaces_minus_database_without_offsets": -0.008728329428945941,
+    "lift_to_drag_relative": 0.10567766791061395
+   }
+  },
+  {
+   "alpha_deg": 1.0,
+   "ours": {
+    "alpha_deg": 1.0,
+    "CL": 2.1962411588267035,
+    "CD_lifting_surfaces": 0.10320146134280643,
+    "Cm_origin": -0.13450467703364186,
+    "flap_part_is_zero": true,
+    "CD_parasitic": 0.075,
+    "CD_total": 0.17820146134280643,
+    "lift_to_drag": 12.32448455965123
+   },
+   "database": {
+    "CL_with_offsets": 2.1166459707246177,
+    "CD_with_offsets": 0.18994348481906423,
+    "lift_to_drag": 11.14355658337471,
+    "CL_without_offsets": 2.2416459707246172,
+    "CD_without_offsets": 0.11494348481906418
+   },
+   "difference": {
+    "CL": 0.07959518810208577,
+    "CD_total": -0.011742023476257801,
+    "CD_lifting_surfaces_minus_database_without_offsets": -0.011742023476257746,
+    "lift_to_drag_relative": 0.10597406379560814
+   }
+  },
+  {
+   "alpha_deg": 2.0,
+   "ours": {
+    "alpha_deg": 2.0,
+    "CL": 2.3043971671369827,
+    "CD_lifting_surfaces": 0.11115479022598039,
+    "Cm_origin": -0.1774964582862801,
+    "flap_part_is_zero": true,
+    "CD_parasitic": 0.075,
+    "CD_total": 0.1861547902259804,
+    "lift_to_drag": 12.378930267330684
+   },
+   "database": {
+    "CL_with_offsets": 2.2505237985991546,
+    "CD_with_offsets": 0.19921631627451628,
+    "lift_to_drag": 11.296884917287477,
+    "CL_without_offsets": 2.375504760493704,
+    "CD_without_offsets": 0.12422773913778692
+   },
+   "difference": {
+    "CL": 0.05387336853782809,
+    "CD_total": -0.013061526048535888,
+    "CD_lifting_surfaces_minus_database_without_offsets": -0.013072948911806534,
+    "lift_to_drag_relative": 0.0957826301644773
+   }
+  },
+  {
+   "alpha_deg": 3.0,
+   "ours": {
+    "alpha_deg": 3.0,
+    "CL": 2.411283720555983,
+    "CD_lifting_surfaces": 0.1194224815844218,
+    "Cm_origin": -0.2207541645628997,
+    "flap_part_is_zero": true,
+    "CD_parasitic": 0.075,
+    "CD_total": 0.1944224815844218,
+    "lift_to_drag": 12.402288567173542
+   },
+   "database": {
+    "CL_with_offsets": 2.3846808224398126,
+    "CD_with_offsets": 0.21322840593322745,
+    "lift_to_drag": 11.183692022659384,
+    "CL_without_offsets": 2.5096808224398126,
+    "CD_without_offsets": 0.13822840593322744
+   },
+   "difference": {
+    "CL": 0.026602898116170337,
+    "CD_total": -0.018805924348805653,
+    "CD_lifting_surfaces_minus_database_without_offsets": -0.01880592434880564,
+    "lift_to_drag_relative": 0.10896191901968932
+   }
+  },
+  {
+   "alpha_deg": 4.0,
+   "ours": {
+    "alpha_deg": 4.0,
+    "CL": 2.5164633694483145,
+    "CD_lifting_surfaces": 0.12802509732180845,
+    "Cm_origin": -0.2643148405020418,
+    "flap_part_is_zero": true,
+    "CD_parasitic": 0.075,
+    "CD_total": 0.20302509732180846,
+    "lift_to_drag": 12.394838877774557
+   },
+   "database": {
+    "CL_with_offsets": 2.5202219419867617,
+    "CD_with_offsets": 0.22367670009369423,
+    "lift_to_drag": 11.267252874041352,
+    "CL_without_offsets": 2.645202903881311,
+    "CD_without_offsets": 0.1486881229569649
+   },
+   "difference": {
+    "CL": -0.003758572538447247,
+    "CD_total": -0.02065160277188577,
+    "CD_lifting_surfaces_minus_database_without_offsets": -0.020663025635156457,
+    "lift_to_drag_relative": 0.10007639096580956
+   }
+  },
+  {
+   "alpha_deg": 5.0,
+   "ours": {
+    "alpha_deg": 5.0,
+    "CL": 2.620030212778685,
+    "CD_lifting_surfaces": 0.13692465096878115,
+    "Cm_origin": -0.3079444050371168,
+    "flap_part_is_zero": true,
+    "CD_parasitic": 0.075,
+    "CD_total": 0.21192465096878116,
+    "lift_to_drag": 12.363027145740798
+   },
+   "database": {
+    "CL_with_offsets": 2.65608223132993,
+    "CD_with_offsets": 0.23893046793633363,
+    "lift_to_drag": 11.116548903414362,
+    "CL_without_offsets": 2.78108223132993,
+    "CD_without_offsets": 0.16393046793633367
+   },
+   "difference": {
+    "CL": -0.036052018551244736,
+    "CD_total": -0.02700581696755247,
+    "CD_lifting_surfaces_minus_database_without_offsets": -0.027005816967552526,
+    "lift_to_drag_relative": 0.11212816613828691
+   }
+  },
+  {
+   "alpha_deg": 6.0,
+   "ours": {
+    "alpha_deg": 6.0,
+    "CL": 2.7213976677192,
+    "CD_lifting_surfaces": 0.1460604697044169,
+    "Cm_origin": -0.35178083235360713,
+    "flap_part_is_zero": true,
+    "CD_parasitic": 0.075,
+    "CD_total": 0.2210604697044169,
+    "lift_to_drag": 12.310648174040432
+   },
+   "database": {
+    "CL_with_offsets": 2.7701081703451087,
+    "CD_with_offsets": 0.24775608926100498,
+    "lift_to_drag": 11.180787437385112,
+    "CL_without_offsets": 2.895089132239657,
+    "CD_without_offsets": 0.17276751212427566
+   },
+   "difference": {
+    "CL": -0.0487105026259087,
+    "CD_total": -0.026695619556588085,
+    "CD_lifting_surfaces_minus_database_without_offsets": -0.026707042419858745,
+    "lift_to_drag_relative": 0.1010537713003481
+   }
+  }
+ ],
+ "verdict": "fail",
+ "lift_line": {
+  "lift_zero": 2.0905775219602063,
+  "lift_slope_per_rad": 6.064002235215991,
+  "note": "least squares over alpha 0-6 deg; FL3's sensitivity 'upwash correction redone with our lift model' uses it in place of OwnModel's 1.949 and 6.12 (revision 17)"
+ },
+ "wake_length_report": {
+  "alpha_deg": 4.0,
+  "at_m": [
+   2000.0,
+   4000.0
+  ],
+  "CL": [
+   2.5164633694483145,
+   2.5164651906249547
+  ],
+  "CD_lifting_surfaces": [
+   0.12802509732180845,
+   0.1280244744398188
+  ]
+ },
+ "fl2_rows": {
+  "speed_m_s": 10.0,
+  "density_kg_m3": 1.225,
+  "rows": [
+   {
+    "alpha_deg": 0.0,
+    "CL": 2.0868022591646924,
+    "CD_lifting_surfaces": 0.09559224837105403,
+    "Cm_origin": -0.09187046061133654,
+    "flap_part_is_zero": true
+   },
+   {
+    "alpha_deg": 1.0,
+    "CL": 2.196241158826701,
+    "CD_lifting_surfaces": 0.10320146134280699,
+    "Cm_origin": -0.1345046770336375,
+    "flap_part_is_zero": true
+   },
+   {
+    "alpha_deg": 2.0,
+    "CL": 2.3043971671369823,
+    "CD_lifting_surfaces": 0.1111547902259802,
+    "Cm_origin": -0.17749645828627977,
+    "flap_part_is_zero": true
+   },
+   {
+    "alpha_deg": 3.0,
+    "CL": 2.411283720555982,
+    "CD_lifting_surfaces": 0.1194224815844217,
+    "Cm_origin": -0.2207541645629009,
+    "flap_part_is_zero": true
+   },
+   {
+    "alpha_deg": 4.0,
+    "CL": 2.516463369448313,
+    "CD_lifting_surfaces": 0.12802509732180808,
+    "Cm_origin": -0.2643148405020412,
+    "flap_part_is_zero": true
+   },
+   {
+    "alpha_deg": 5.0,
+    "CL": 2.620030212778684,
+    "CD_lifting_surfaces": 0.1369246509687817,
+    "Cm_origin": -0.3079444050371092,
+    "flap_part_is_zero": true
+   }
+  ]
+ },
+ "retries": 0,
+ "seconds": 4.140461206436157,
+ "provenance": {
+  "git_commit": "b2ca0a8517824d8214e8601cb37b785ffd94a378",
+  "tree_clean": true
+ }
+}

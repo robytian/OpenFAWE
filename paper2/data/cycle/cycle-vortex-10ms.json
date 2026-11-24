@@ -1,0 +1,10 @@
+{
+ "what": "Cycle-energy model at 10 m/s for the vortex-method flight (B'-6) and the table-based flight (E4), same machine (node 2)",
+ "source": "repository robytian/openfawe-dev, branch task/of-0006-accel-20261001 (438bf6eb), docs/tasks/OF-0010-platform20261022/contract.zh.md, revision 25 addendum 6 (2026-11-07 05:51 GMT); receipts node2-ec-bp6 and node2-ec-s0b-e4; transcribed by the paper 2 session on 2026-11-09 and checked against the contract text",
+ "vortex": {"P_bar_kW": 87.9, "E_oh_MJ": -520.27, "T_oh_s": 992.8, "T_star_h": 1.64, "net_ground_MJ": -483.32, "P_cycle_kW": {"1h": -44.4, "3h": 36.4, "8h": 67.5}},
+ "tables": {"P_bar_kW": 56.6, "E_oh_MJ": -538.59, "T_oh_s": 1014.7, "T_star_h": 2.64, "net_ground_MJ": -514.73, "P_cycle_kW": {"1h": -72.5, "3h": 6.2, "8h": 36.6}},
+ "stage_difference_MJ": {"launch": 0.0, "transition_in": -0.32, "crosswind_residual": 1.53, "transition_out": 4.31, "landing": 12.80},
+ "crosswind_mean_kW": {"aero_shaft": [112.8, 78.1], "motor_and_conduction_losses": [22.5, 23.9], "tether_loss": [8.9, 7.7], "ground": [82.1, 47.2]},
+ "last_five_loops": {"airspeed_m_s": [47.84, 47.77], "height_m": [229.0, 225.7], "tension_kN": [84.9, 85.4]},
+ "periodicity_spread_W": [244, 239]
+}

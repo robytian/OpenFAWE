@@ -1,0 +1,67 @@
+{
+ "what": "OF-0010 revision 24 S8 (report only)",
+ "sources": {
+  "tables": {
+   "trajectory": "node2-s0b-e4-trajectory.json",
+   "loads": "node2-s0b-e4-loads.json",
+   "account": "node2-s0b-e4-account.json",
+   "label": "E4",
+   "provenance": {
+    "git_commit": "f0bb30904d5e4a5f11a12232a73f953b3945b99d",
+    "tree_clean": true
+   }
+  },
+  "vortex": {
+   "trajectory": "node2-bp7-trajectory.json",
+   "loads": "node2-bp7-loads.json",
+   "account": "node2-bp7-account.json",
+   "label": "Bprime",
+   "provenance": {
+    "git_commit": "8c2a65f59e377e9ba278544d81e3a10d57bd2ed2",
+    "tree_clean": true
+   }
+  }
+ },
+ "provenance": {
+  "git_commit": "7b8b473c2d8a315ef3b9dc23ce023fecb4f228ee",
+  "tree_clean": true
+ },
+ "tables": {
+  "periods": 143602,
+  "duration_s": 1436.02,
+  "net_ground_energy_J": -514730201.7173756,
+  "net_motor_electrical_energy_J": -491254084.1201997,
+  "receipt_totals": {
+   "ground_J": -514730201.7173756,
+   "motor_electrical_J": -491254084.1201997
+  },
+  "crosswind_energy_J": 19886953.19351861,
+  "crosswind_duration_s": 421.28000000000003,
+  "crosswind_mean_power_W": 47206.02258241219,
+  "mode_durations_sum_s": 1436.02
+ },
+ "vortex": {
+  "periods": 141298,
+  "duration_s": 1412.98,
+  "net_ground_energy_J": -483324342.81202453,
+  "net_motor_electrical_energy_J": -459886772.15183157,
+  "receipt_totals": {
+   "ground_J": -483324342.81202453,
+   "motor_electrical_J": -459886772.15183157
+  },
+  "crosswind_energy_J": 34500875.772904664,
+  "crosswind_duration_s": 420.22,
+  "crosswind_mean_power_W": 82101.93654015673,
+  "mode_durations_sum_s": 1412.98
+ },
+ "diff": {
+  "periods": -2304,
+  "duration_s": -23.039999999999964,
+  "net_ground_energy_J": 31405858.905351043,
+  "net_motor_electrical_energy_J": 31367311.968368113,
+  "crosswind_energy_J": 14613922.579386055,
+  "crosswind_duration_s": -1.0600000000000023,
+  "crosswind_mean_power_W": 34895.913957744546,
+  "mode_durations_sum_s": -23.039999999999964
+ }
+}

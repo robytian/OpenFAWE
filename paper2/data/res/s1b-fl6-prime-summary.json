@@ -1,0 +1,686 @@
+{
+ "what": "FL6: the median over the judged flights of |sum L_ours / sum L_flight - 1| (flight-force contract revision 8, item 5)",
+ "committed": [
+  "CW-01",
+  "CW-02",
+  "CW-03",
+  "CW-04",
+  "CW-05",
+  "CW-06",
+  "CW-07",
+  "CW-08",
+  "CW-09",
+  "CW-10"
+ ],
+ "judged_flights": [
+  "CW-01",
+  "CW-02",
+  "CW-03",
+  "CW-04",
+  "CW-05",
+  "CW-06",
+  "CW-07",
+  "CW-08",
+  "CW-09",
+  "CW-10"
+ ],
+ "not_in_FL6": {},
+ "results_not_in_the_committed_set": [],
+ "bound": 0.1,
+ "floor": {
+  "flights": 6,
+  "share_of_the_committed_set": 0.6666666666666666
+ },
+ "enough_flights": true,
+ "median_of_absolute_ratios": 0.10103670062728076,
+ "report_signed_median_ours": 0.10103670062728076,
+ "report_signed_median_simulator": 0.11496692732007852,
+ "report_median_of_absolute_ratios_simulator": 0.11496692732007852,
+ "flights_passing_FL3a": 5,
+ "verdict": "failed",
+ "rows": [
+  {
+   "flight": "CW-01",
+   "status": "complete",
+   "verdict": "indeterminate",
+   "reasons": null,
+   "a_passed": true,
+   "ours_ratio_minus_one": 0.06519058231103325,
+   "simulator_ratio_minus_one": 0.07320836968962707,
+   "FL3b": {
+    "slope_per_rad": 5.928914918711981,
+    "interval_95_per_rad": [
+     5.387940724647267,
+     6.443490645081089
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": false,
+    "dynamic pressure -3 per cent": false,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": true,
+    "incidence -1 deg": false,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.05428536593022959,
+    0.05435525815155078,
+    0.06413439904417073,
+    0.08163863369907119,
+    0.08465513484234721
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    4.821446716361821,
+    5.095974714512036,
+    7.107930228401678,
+    9.043052233958486,
+    9.183679271394348
+   ],
+   "airspeed_m_s": [
+    37.31069923570141,
+    38.08665977055517,
+    46.623050943287126,
+    56.00605362190787,
+    56.73001528540203
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    1833.3000000289028
+   ],
+   "whole_loops": 77
+  },
+  {
+   "flight": "CW-02",
+   "status": "complete",
+   "verdict": "indeterminate",
+   "reasons": null,
+   "a_passed": true,
+   "ours_ratio_minus_one": 0.07612975387989351,
+   "simulator_ratio_minus_one": 0.08201760423716098,
+   "FL3b": {
+    "slope_per_rad": 5.906396244324308,
+    "interval_95_per_rad": [
+     5.036392897334413,
+     6.661040015736695
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": true,
+    "dynamic pressure -3 per cent": false,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": true,
+    "incidence -1 deg": false,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.04405174889229335,
+    0.04809305681933214,
+    0.07960470017784549,
+    0.12533123343532993,
+    0.12759673263533666
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    7.412622936654282,
+    7.789763620104675,
+    10.49865709568005,
+    13.266506497300165,
+    14.165066184756487
+   ],
+   "airspeed_m_s": [
+    33.19840681948746,
+    35.86017882310794,
+    47.51341875403177,
+    58.32647618428127,
+    60.20401239074724
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    4923.800000107476
+   ],
+   "whole_loops": 216
+  },
+  {
+   "flight": "CW-03",
+   "status": "complete",
+   "verdict": "failed",
+   "reasons": null,
+   "a_passed": false,
+   "ours_ratio_minus_one": 0.11698465963778792,
+   "simulator_ratio_minus_one": 0.12985383645386395,
+   "FL3b": {
+    "slope_per_rad": 7.342754195702906,
+    "interval_95_per_rad": [
+     6.541084984918159,
+     8.087452956358561
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": false,
+    "dynamic pressure -3 per cent": true,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": false,
+    "incidence -1 deg": true,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.07653795574167788,
+    0.08319921108298531,
+    0.1168387545190328,
+    0.14646575209259022,
+    0.1538480959722115
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    5.827351917978981,
+    6.2901674535467595,
+    8.103435672813443,
+    10.093543266056837,
+    10.83845918102007
+   ],
+   "airspeed_m_s": [
+    36.76346672972522,
+    37.98503632977837,
+    46.75526860181709,
+    56.7076749954336,
+    58.35047245206768
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    4148.450000084005
+   ],
+   "whole_loops": 180
+  },
+  {
+   "flight": "CW-04",
+   "status": "complete",
+   "verdict": "failed",
+   "reasons": null,
+   "a_passed": false,
+   "ours_ratio_minus_one": 0.14426879812866455,
+   "simulator_ratio_minus_one": 0.14938543529717108,
+   "FL3b": {
+    "slope_per_rad": 4.107242782704992,
+    "interval_95_per_rad": [
+     3.7343494445441405,
+     4.3918974358083425
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": false,
+    "dynamic pressure -3 per cent": false,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": false,
+    "incidence -1 deg": true,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.12338949307777947,
+    0.12698899808345632,
+    0.14421265656842386,
+    0.15849726559799676,
+    0.15956087622697512
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    4.884437790956574,
+    4.977825473764394,
+    6.2275162984612225,
+    7.137385179204031,
+    7.290260821671055
+   ],
+   "airspeed_m_s": [
+    31.157415591163918,
+    31.629292815716507,
+    39.775032262974776,
+    51.05458420005881,
+    51.92582626762717
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    1187.1200000259123
+   ],
+   "whole_loops": 41
+  },
+  {
+   "flight": "CW-05",
+   "status": "complete",
+   "verdict": "failed",
+   "reasons": null,
+   "a_passed": false,
+   "ours_ratio_minus_one": 0.10257205001552006,
+   "simulator_ratio_minus_one": 0.11629450590488966,
+   "FL3b": {
+    "slope_per_rad": 6.9681515568164905,
+    "interval_95_per_rad": [
+     6.453706774637167,
+     7.442214541433127
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": false,
+    "dynamic pressure -3 per cent": true,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": false,
+    "incidence -1 deg": true,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.07540344160732193,
+    0.07749079294487331,
+    0.10161564461211237,
+    0.13316846255240236,
+    0.1348871663895812
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    6.5560178302994085,
+    6.820978766554826,
+    8.958649413007345,
+    10.596801900182136,
+    10.831879395477452
+   ],
+   "airspeed_m_s": [
+    35.92705596133302,
+    36.79033383006838,
+    46.524327652167116,
+    58.37625992403284,
+    59.39692243329367
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    2648.079999576119
+   ],
+   "whole_loops": 125
+  },
+  {
+   "flight": "CW-06",
+   "status": "complete",
+   "verdict": "failed",
+   "reasons": null,
+   "a_passed": false,
+   "ours_ratio_minus_one": 0.11750680533824598,
+   "simulator_ratio_minus_one": 0.12811470272276537,
+   "FL3b": {
+    "slope_per_rad": 6.627890362947918,
+    "interval_95_per_rad": [
+     4.252579540783847,
+     8.527005991394425
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": false,
+    "dynamic pressure -3 per cent": true,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": false,
+    "incidence -1 deg": true,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": null,
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    5.159924517335814,
+    5.707259659502128,
+    7.842352103815905,
+    9.972960596485285,
+    10.452148207127706
+   ],
+   "airspeed_m_s": [
+    33.44090928858786,
+    33.915078280052235,
+    43.33377978743456,
+    56.613492465083446,
+    58.305410173624715
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    15796.019999864753
+   ],
+   "whole_loops": 676
+  },
+  {
+   "flight": "CW-07",
+   "status": "complete",
+   "verdict": "indeterminate",
+   "reasons": null,
+   "a_passed": true,
+   "ours_ratio_minus_one": 0.07264903068057005,
+   "simulator_ratio_minus_one": 0.08618857975694971,
+   "FL3b": {
+    "slope_per_rad": 5.988409462947458,
+    "interval_95_per_rad": [
+     5.542798415274608,
+     6.450326924736098
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": true,
+    "dynamic pressure -3 per cent": false,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": true,
+    "incidence -1 deg": false,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.04208861162812072,
+    0.053267112410871446,
+    0.07359821142423217,
+    0.09199842073542032,
+    0.09484959492870026
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000004,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    3.8708240808557144,
+    4.285827223292043,
+    6.52613717950992,
+    8.560039017823344,
+    8.83363811020621
+   ],
+   "airspeed_m_s": [
+    36.644822297553084,
+    37.99992646770693,
+    49.37042183680694,
+    58.80343952460837,
+    59.870930491560536
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    4098.1100000851875
+   ],
+   "whole_loops": 195
+  },
+  {
+   "flight": "CW-08",
+   "status": "complete",
+   "verdict": "indeterminate",
+   "reasons": null,
+   "a_passed": true,
+   "ours_ratio_minus_one": 0.09950135123904147,
+   "simulator_ratio_minus_one": 0.11363934873526738,
+   "FL3b": {
+    "slope_per_rad": 7.585963025248157,
+    "interval_95_per_rad": [
+     5.599538748104705,
+     9.44862883718356
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": true,
+    "dynamic pressure -3 per cent": false,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": true,
+    "incidence -1 deg": false,
+    "upwash correction redone with our lift model": true
+   },
+   "per_loop_lift_ratio_ours": null,
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    5.500305139149817,
+    5.9479390507664816,
+    8.812377642233926,
+    11.288577032418843,
+    11.867066442527879
+   ],
+   "airspeed_m_s": [
+    33.498093092915134,
+    35.27201925689172,
+    45.17476408305729,
+    57.55852344039725,
+    59.37707999448181
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    13117.300000259902
+   ],
+   "whole_loops": 635
+  },
+  {
+   "flight": "CW-09",
+   "status": "complete",
+   "verdict": "indeterminate",
+   "reasons": null,
+   "a_passed": true,
+   "ours_ratio_minus_one": 0.06145642835354792,
+   "simulator_ratio_minus_one": 0.07407209939120807,
+   "FL3b": {
+    "slope_per_rad": 3.9829451829584213,
+    "interval_95_per_rad": [
+     3.646066633114838,
+     4.309384765770915
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": false,
+    "dynamic pressure -3 per cent": false,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": true,
+    "incidence -1 deg": false,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.031356627500849665,
+    0.03233710058005152,
+    0.06531651230662883,
+    0.1118371598625917,
+    0.12731677439746325
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    4.954249315821885,
+    5.492489574772617,
+    7.912943691102047,
+    9.806499246356275,
+    10.223597999959575
+   ],
+   "airspeed_m_s": [
+    36.89613551055161,
+    37.945812240453094,
+    43.77924280612465,
+    56.53134741155402,
+    58.6462480405418
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    4826.300000105346,
+    107.68000000235043
+   ],
+   "whole_loops": 223
+  },
+  {
+   "flight": "CW-10",
+   "status": "complete",
+   "verdict": "failed",
+   "reasons": null,
+   "a_passed": false,
+   "ours_ratio_minus_one": 0.26538205255541203,
+   "simulator_ratio_minus_one": 0.27716708534732915,
+   "FL3b": {
+    "slope_per_rad": 5.604172248573505,
+    "interval_95_per_rad": [
+     4.547004687105407,
+     6.167424991352805
+    ],
+    "verdict": "indeterminate"
+   },
+   "sensitivity_flips_a": {
+    "dynamic pressure +3 per cent": false,
+    "dynamic pressure -3 per cent": false,
+    "unfiltered apparent wind (sph)": false,
+    "incidence +1 deg": false,
+    "incidence -1 deg": false,
+    "upwash correction redone with our lift model": false
+   },
+   "per_loop_lift_ratio_ours": [
+    0.10257900745973814,
+    0.10260459621619439,
+    0.22579041951722978,
+    0.4805891040076868,
+    0.4864122572642804
+   ],
+   "mass_check": {
+    "mass_of_the_gravity_force_kg": [
+     1730.7999999999988,
+     1730.800000000001
+    ],
+    "mass_of_the_log_kg": 1730.7999999999997,
+    "note": "gravity uses the mass compiled into the replay, the inertial force the log's (not part of FL1)"
+   },
+   "r_db": {
+    "k": 1.0000000000000002,
+    "reading": "same model"
+   },
+   "k_is_one": true,
+   "wind_speed_m_s": [
+    8.245221553741649,
+    8.268489769792932,
+    9.199283911574362,
+    9.778050143953154,
+    9.792306859888846
+   ],
+   "airspeed_m_s": [
+    37.61658365149973,
+    37.8234374933531,
+    44.81617153860414,
+    56.79232883672285,
+    57.548581620490324
+   ],
+   "test_site": 2.0,
+   "crosswind_segments_s": [
+    185.80000000405562,
+    247.19000000539563
+   ],
+   "whole_loops": 13
+  }
+ ],
+ "inputs": {
+  "local/accel-20261001/runs/node1-s1b-cw01/history.json": "899f46cc364193b009f3771f649dcc15a424a04554060245f328bba8f4ee28d0",
+  "local/accel-20261001/runs/node1-s1b-cw02/history.json": "b5bff2112993e13787570004dc2136356e98fc02783ba0c15c1e1512de057a02",
+  "local/accel-20261001/runs/node1-s1b-cw03/history.json": "5192b610d6cd0017de2342fb29fa43832469454f590fd2f79eec2b6be6487621",
+  "local/accel-20261001/runs/node1-s1b-cw04/history.json": "37e0f3010d98d9150e6148b27f2fa8566d129273ca4832a70f1b7a7b8315ff53",
+  "local/accel-20261001/runs/node1-s1b-cw05/history.json": "2af9c5782566d5417b49f6ad00920c750de93e7a33644c24beeff3a45907b3ea",
+  "local/accel-20261001/runs/node1-s1b-cw06/history.json": "ae60f0e67d8ab945839afe9e3a0be33a9ed447c10de36ac6d50f9f277c76d7cc",
+  "local/accel-20261001/runs/node1-s1b-cw07/history.json": "296347c1c65b48ad86bad9836c23eb3a5a79b3214a8e25a1f0cad3c9760b52f5",
+  "local/accel-20261001/runs/node1-s1b-cw08/history.json": "7d76b45b4ba046ea05c89e179c8abff7d6e873bdc7ae8a69af6bd869fb4de58c",
+  "local/accel-20261001/runs/node1-s1b-cw09/history.json": "039bb3650c130e85d9263abb4494ce503a7cf4ed428fdfbafaee0da941280c2b",
+  "local/accel-20261001/runs/node1-s1b-cw10/history.json": "4d6c6cd273b7fba99a7cf2af7e9732dbe3d68ab15b8e2978edcaa3d9b66720e8"
+ },
+ "script_sha256": "cd988319c88f5d0ebf0e0526c9131af55784a6a43b06bf894fb7d48ead3ada94"
+}

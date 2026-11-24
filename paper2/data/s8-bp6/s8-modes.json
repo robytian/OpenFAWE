@@ -1,0 +1,3179 @@
+{
+ "what": "OF-0010 revision 24 S8 (report only)",
+ "sources": {
+  "tables": {
+   "trajectory": "node2-s0b-e4-trajectory.json",
+   "loads": "node2-s0b-e4-loads.json",
+   "account": "node2-s0b-e4-account.json",
+   "label": "E4",
+   "provenance": {
+    "git_commit": "f0bb30904d5e4a5f11a12232a73f953b3945b99d",
+    "tree_clean": true
+   }
+  },
+  "vortex": {
+   "trajectory": "node2-bp7-trajectory.json",
+   "loads": "node2-bp7-loads.json",
+   "account": "node2-bp7-account.json",
+   "label": "Bprime",
+   "provenance": {
+    "git_commit": "8c2a65f59e377e9ba278544d81e3a10d57bd2ed2",
+    "tree_clean": true
+   }
+  }
+ },
+ "provenance": {
+  "git_commit": "7b8b473c2d8a315ef3b9dc23ce023fecb4f228ee",
+  "tree_clean": true
+ },
+ "tables": [
+  {
+   "mode": "PilotHover",
+   "first_k": 0,
+   "last_k": 1020,
+   "periods": 1021,
+   "duration_s": 10.21,
+   "sampled_rows": 52,
+   "sampled_load_rows": 12,
+   "models": {
+    "table": 52
+   },
+   "height_m": {
+    "mean": 10.234076078121479,
+    "max": 10.482000350952148,
+    "min": 10.22458553314209
+   },
+   "x_g_m": {
+    "mean": -4.9034540836627665,
+    "max": -4.389463901519775,
+    "min": -6.186298847198486
+   },
+   "y_g_m": {
+    "mean": -5.937326302895179,
+    "max": -4.653786659240723,
+    "min": -6.395317077636719
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 2.850165843963623
+   },
+   "speed_m_s": {
+    "mean": 0.27620020207438045,
+    "max": 2.072457315692716,
+    "min": 0.0
+   },
+   "tension_N": {
+    "mean": 4696.6429211176355,
+    "max": 7413.228515625,
+    "min": 17.08528709411621
+   },
+   "aero_force_N": {
+    "mean": 3090.8882028665107,
+    "max": 3392.836883469563,
+    "min": 2931.4048485446406
+   },
+   "aero_moment_Nm": {
+    "mean": 1098.5078410338085,
+    "max": 3102.51235337051,
+    "min": 93.22963168785185
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 0.0,
+    "max": 0.0,
+    "min": 0.0
+   },
+   "shaft_power_sum_W": {
+    "mean": 0.0,
+    "max": 0.0,
+    "min": 0.0
+   },
+   "ground_energy_J": -28416.56876543008,
+   "motor_electrical_energy_J": -28412.055441625907,
+   "mean_ground_power_W": -2783.2094775151886
+  },
+  {
+   "mode": "Perched",
+   "first_k": 1021,
+   "last_k": 1294,
+   "periods": 274,
+   "duration_s": 2.74,
+   "sampled_rows": 15,
+   "sampled_load_rows": 4,
+   "models": {
+    "table": 15
+   },
+   "height_m": {
+    "mean": 10.223722775777182,
+    "max": 10.224578857421875,
+    "min": 10.22280216217041
+   },
+   "x_g_m": {
+    "mean": -4.817570082346598,
+    "max": -4.389375686645508,
+    "min": -5.287272930145264
+   },
+   "y_g_m": {
+    "mean": -6.071410338083903,
+    "max": -5.686084270477295,
+    "min": -6.395403861999512
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 2.850165843963623
+   },
+   "speed_m_s": {
+    "mean": 0.3981162807099698,
+    "max": 0.7035442376963248,
+    "min": 0.011807275018423527
+   },
+   "tension_N": {
+    "mean": 4986.003694661458,
+    "max": 6043.73193359375,
+    "min": 3299.262939453125
+   },
+   "aero_force_N": {
+    "mean": 3064.365547994266,
+    "max": 3187.9677595388616,
+    "min": 2931.2998133591286
+   },
+   "aero_moment_Nm": {
+    "mean": 1284.2206485869535,
+    "max": 1764.2703963931087,
+    "min": 601.9851907283775
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 445.98193359375,
+    "max": 892.1908569335938,
+    "min": 0.0
+   },
+   "shaft_power_sum_W": {
+    "mean": -2400.5826416015625,
+    "max": 0.0,
+    "min": -4802.998046875
+   },
+   "ground_energy_J": -26089.168842571802,
+   "motor_electrical_energy_J": -26028.023412523613,
+   "mean_ground_power_W": -9521.594468091898
+  },
+  {
+   "mode": "HoverAscend",
+   "first_k": 1295,
+   "last_k": 1781,
+   "periods": 487,
+   "duration_s": 4.87,
+   "sampled_rows": 27,
+   "sampled_load_rows": 7,
+   "models": {
+    "table": 27
+   },
+   "height_m": {
+    "mean": 10.491824821189597,
+    "max": 11.168060302734375,
+    "min": 10.222759246826172
+   },
+   "x_g_m": {
+    "mean": -5.971169507061994,
+    "max": -5.290255546569824,
+    "min": -6.5452561378479
+   },
+   "y_g_m": {
+    "mean": -4.981367058224148,
+    "max": -4.328212738037109,
+    "min": -5.6833415031433105
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 2.850165843963623
+   },
+   "speed_m_s": {
+    "mean": 0.44761253290742403,
+    "max": 0.6301621274609271,
+    "min": 0.3493888279016129
+   },
+   "tension_N": {
+    "mean": 12617.947934751157,
+    "max": 22865.1484375,
+    "min": 5589.48583984375
+   },
+   "aero_force_N": {
+    "mean": 3309.4886431796303,
+    "max": 3422.7398216842203,
+    "min": 3188.688417478222
+   },
+   "aero_moment_Nm": {
+    "mean": 1551.7734769608044,
+    "max": 2983.0399207095143,
+    "min": 584.5806308436199
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 13181.182042803082,
+    "max": 22489.601928710938,
+    "min": 891.73681640625
+   },
+   "shaft_power_sum_W": {
+    "mean": -314471.83063616074,
+    "max": -4799.33154296875,
+    "min": -582407.84375
+   },
+   "ground_energy_J": -2150254.156434542,
+   "motor_electrical_energy_J": -2082293.125896205,
+   "mean_ground_power_W": -441530.62760462874
+  },
+  {
+   "mode": "HoverPayOut",
+   "first_k": 1782,
+   "last_k": 27648,
+   "periods": 25867,
+   "duration_s": 258.67,
+   "sampled_rows": 1295,
+   "sampled_load_rows": 261,
+   "models": {
+    "table": 1295
+   },
+   "height_m": {
+    "mean": 77.7650003941363,
+    "max": 149.08563232421875,
+    "min": 10.598737716674805
+   },
+   "x_g_m": {
+    "mean": -180.33564872410307,
+    "max": -6.547002792358398,
+    "min": -304.633056640625
+   },
+   "y_g_m": {
+    "mean": -150.25397100651125,
+    "max": -3.7447752952575684,
+    "min": -258.1993103027344
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 420.7012634277344
+   },
+   "speed_m_s": {
+    "mean": 1.6253918631928264,
+    "max": 2.061326652536351,
+    "min": 0.13789981466539428
+   },
+   "tension_N": {
+    "mean": 8990.086572831202,
+    "max": 17657.845703125,
+    "min": 7152.9453125
+   },
+   "aero_force_N": {
+    "mean": 2510.988577129809,
+    "max": 3427.331550255203,
+    "min": 2200.1198460568394
+   },
+   "aero_moment_Nm": {
+    "mean": 1061.5196683602549,
+    "max": 3764.2673305103663,
+    "min": 138.9037480264586
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 21395.810037079442,
+    "max": 24094.3984375,
+    "min": 19646.7822265625
+   },
+   "shaft_power_sum_W": {
+    "mean": -534870.7152179119,
+    "max": -467289.26953125,
+    "min": -631017.765625
+   },
+   "ground_energy_J": -151483174.68054447,
+   "motor_electrical_energy_J": -146267419.5265022,
+   "mean_ground_power_W": -585623.2832587638
+  },
+  {
+   "mode": "HoverPrepTransformGsUp",
+   "first_k": 27649,
+   "last_k": 28650,
+   "periods": 1002,
+   "duration_s": 10.02,
+   "sampled_rows": 52,
+   "sampled_load_rows": 12,
+   "models": {
+    "table": 52
+   },
+   "height_m": {
+    "mean": 149.04416685837967,
+    "max": 149.1179962158203,
+    "min": 148.94203186035156
+   },
+   "x_g_m": {
+    "mean": -304.6611310518705,
+    "max": -304.62237548828125,
+    "min": -304.71978759765625
+   },
+   "y_g_m": {
+    "mean": -258.2327446570763,
+    "max": -258.2002258300781,
+    "min": -258.2697448730469
+   },
+   "free_length_m": {
+    "first": 420.7027587890625,
+    "last": 420.7454833984375
+   },
+   "speed_m_s": {
+    "mean": 0.04142816007346995,
+    "max": 0.15369138225598522,
+    "min": 0.007491742394041651
+   },
+   "tension_N": {
+    "mean": 9139.708420973559,
+    "max": 9836.9482421875,
+    "min": 8626.095703125
+   },
+   "aero_force_N": {
+    "mean": 3417.7965906244062,
+    "max": 3460.3995687627803,
+    "min": 3331.06275093777
+   },
+   "aero_moment_Nm": {
+    "mean": 157.9065293282042,
+    "max": 227.43694101368035,
+    "min": 122.79271434842089
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22487.396341959637,
+    "max": 22528.6728515625,
+    "min": 22422.196533203125
+   },
+   "shaft_power_sum_W": {
+    "mean": -575970.4485677084,
+    "max": -573572.609375,
+    "min": -577597.1171875
+   },
+   "ground_energy_J": -6335748.715673685,
+   "motor_electrical_energy_J": -6102379.230181366,
+   "mean_ground_power_W": -632310.251065238
+  },
+  {
+   "mode": "HoverTransformGsUp",
+   "first_k": 28651,
+   "last_k": 35445,
+   "periods": 6795,
+   "duration_s": 67.95,
+   "sampled_rows": 342,
+   "sampled_load_rows": 70,
+   "models": {
+    "table": 342
+   },
+   "height_m": {
+    "mean": 150.12273634525766,
+    "max": 151.37745666503906,
+    "min": 147.04151916503906
+   },
+   "x_g_m": {
+    "mean": -308.54336021378725,
+    "max": -304.65399169921875,
+    "min": -311.3369445800781
+   },
+   "y_g_m": {
+    "mean": -260.269702130591,
+    "max": -258.2507019042969,
+    "min": -261.8123474121094
+   },
+   "free_length_m": {
+    "first": 420.7454833984375,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 0.19967457075369752,
+    "max": 0.3600590325879425,
+    "min": 0.014544252913467155
+   },
+   "tension_N": {
+    "mean": 9170.859223661368,
+    "max": 9570.630859375,
+    "min": 8705.2744140625
+   },
+   "aero_force_N": {
+    "mean": 3362.5739502593824,
+    "max": 3472.9946984216595,
+    "min": 3255.1429460377262
+   },
+   "aero_moment_Nm": {
+    "mean": 204.87617644557633,
+    "max": 302.17887801490764,
+    "min": 110.13009280464405
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22553.518669782366,
+    "max": 22718.01953125,
+    "min": 22286.981689453125
+   },
+   "shaft_power_sum_W": {
+    "mean": -577963.5555803571,
+    "max": -571035.46875,
+    "min": -583251.234375
+   },
+   "ground_energy_J": -43146342.70259774,
+   "motor_electrical_energy_J": -41550819.71191427,
+   "mean_ground_power_W": -634971.9308697239
+  },
+  {
+   "mode": "HoverFullLength",
+   "first_k": 35446,
+   "last_k": 38658,
+   "periods": 3213,
+   "duration_s": 32.13,
+   "sampled_rows": 162,
+   "sampled_load_rows": 34,
+   "models": {
+    "table": 162
+   },
+   "height_m": {
+    "mean": 133.8315239423587,
+    "max": 147.04058837890625,
+    "min": 130.24624633789062
+   },
+   "x_g_m": {
+    "mean": -331.61115161283516,
+    "max": -310.7200012207031,
+    "min": -350.92401123046875
+   },
+   "y_g_m": {
+    "mean": -240.47368037847826,
+    "max": -213.76051330566406,
+    "min": -261.305419921875
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 2.2176453395805424,
+    "max": 3.3510872485389456,
+    "min": 0.12678207708112899
+   },
+   "tension_N": {
+    "mean": 9208.289776837384,
+    "max": 9871.1083984375,
+    "min": 7921.94189453125
+   },
+   "aero_force_N": {
+    "mean": 3609.8088434100223,
+    "max": 3839.942999638898,
+    "min": 3272.7019455831105
+   },
+   "aero_moment_Nm": {
+    "mean": 315.80399658565034,
+    "max": 544.3513616481658,
+    "min": 106.5894312083571
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22329.430800494025,
+    "max": 24283.330322265625,
+    "min": 20016.325439453125
+   },
+   "shaft_power_sum_W": {
+    "mean": -569694.4227941176,
+    "max": -478040.6171875,
+    "min": -645044.2265625
+   },
+   "ground_energy_J": -20084492.485109597,
+   "motor_electrical_energy_J": -19350903.39790994,
+   "mean_ground_power_W": -625100.9176815934
+  },
+  {
+   "mode": "HoverAccel",
+   "first_k": 38659,
+   "last_k": 39131,
+   "periods": 473,
+   "duration_s": 4.73,
+   "sampled_rows": 50,
+   "sampled_load_rows": 26,
+   "models": {
+    "table": 50
+   },
+   "height_m": {
+    "mean": 140.88117309570313,
+    "max": 157.829345703125,
+    "min": 131.9805145263672
+   },
+   "x_g_m": {
+    "mean": -350.5603692626953,
+    "max": -345.0918884277344,
+    "min": -352.388916015625
+   },
+   "y_g_m": {
+    "mean": -206.79548217773439,
+    "max": -195.78846740722656,
+    "min": -213.74342346191406
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 7.051155432942597,
+    "max": 12.347028998969444,
+    "min": 1.9965390015392908
+   },
+   "tension_N": {
+    "mean": 8776.060654296874,
+    "max": 12982.5556640625,
+    "min": 6360.70361328125
+   },
+   "aero_force_N": {
+    "mean": 6919.595319655531,
+    "max": 11262.138940341554,
+    "min": 3725.7462410413823
+   },
+   "aero_moment_Nm": {
+    "mean": 3661.2504984951474,
+    "max": 8364.375214779864,
+    "min": 186.0038808923286
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 25136.950303297777,
+    "max": 28081.747802734375,
+    "min": 21611.062866210938
+   },
+   "shaft_power_sum_W": {
+    "mean": -784686.4695012019,
+    "max": -575322.2734375,
+    "min": -858132.5703125
+   },
+   "ground_energy_J": -4275798.677815199,
+   "motor_electrical_energy_J": -4056035.915206909,
+   "mean_ground_power_W": -903974.3504894711
+  },
+  {
+   "mode": "TransIn",
+   "first_k": 39132,
+   "last_k": 39872,
+   "periods": 741,
+   "duration_s": 7.41,
+   "sampled_rows": 76,
+   "sampled_load_rows": 39,
+   "models": {
+    "table": 76
+   },
+   "height_m": {
+    "mean": 221.5636877762644,
+    "max": 307.3010559082031,
+    "min": 157.9239044189453
+   },
+   "x_g_m": {
+    "mean": -304.1358534160413,
+    "max": -255.09378051757812,
+    "min": -345.04193115234375
+   },
+   "y_g_m": {
+    "mean": -165.86581260279604,
+    "max": -138.364013671875,
+    "min": -195.7265167236328
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 25.051385201522084,
+    "max": 30.008170613394892,
+    "min": 12.357015692513754
+   },
+   "tension_N": {
+    "mean": 7101.844732987253,
+    "max": 11170.05859375,
+    "min": 2284.57958984375
+   },
+   "aero_force_N": {
+    "mean": 21489.640599867205,
+    "max": 39603.81201669591,
+    "min": 10963.621452388204
+   },
+   "aero_moment_Nm": {
+    "mean": 5695.076970922037,
+    "max": 17547.175278759616,
+    "min": 2843.6895169853765
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 20025.510710887418,
+    "max": 25621.758544921875,
+    "min": 18423.59619140625
+   },
+   "shaft_power_sum_W": {
+    "mean": -905847.022636218,
+    "max": -736928.5546875,
+    "min": -940693.7578125
+   },
+   "ground_energy_J": -7726650.450255811,
+   "motor_electrical_energy_J": -7275926.681292862,
+   "mean_ground_power_W": -1042732.8542855346
+  },
+  {
+   "mode": "CrosswindNormal",
+   "first_k": 39873,
+   "last_k": 82000,
+   "periods": 42128,
+   "duration_s": 421.28000000000003,
+   "sampled_rows": 4214,
+   "sampled_load_rows": 2108,
+   "models": {
+    "table": 4214
+   },
+   "height_m": {
+    "mean": 230.85699299946745,
+    "max": 393.000732421875,
+    "min": 103.06082153320312
+   },
+   "x_g_m": {
+    "mean": -266.15065172446185,
+    "max": -51.34977340698242,
+    "min": -374.5439147949219
+   },
+   "y_g_m": {
+    "mean": -222.2005889631868,
+    "max": -118.03289794921875,
+    "min": -365.8687744140625
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 46.2298998426779,
+    "max": 60.580592374811005,
+    "min": 28.605540105331674
+   },
+   "tension_N": {
+    "mean": 84334.29587804417,
+    "max": 136083.015625,
+    "min": 10558.1083984375
+   },
+   "aero_force_N": {
+    "mean": 90181.18401182006,
+    "max": 137545.6656855463,
+    "min": 21836.703385859255
+   },
+   "aero_moment_Nm": {
+    "mean": 83738.98556003421,
+    "max": 196089.34706468365,
+    "min": 4230.997035270365
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": -2995.67819078094,
+    "max": 18573.83203125,
+    "min": -14397.080688476562
+   },
+   "shaft_power_sum_W": {
+    "mean": 77656.51149595802,
+    "max": 660625.9453125,
+    "min": -920025.375
+   },
+   "ground_energy_J": 19886953.19351861,
+   "motor_electrical_energy_J": 23124700.745466918,
+   "mean_ground_power_W": 47206.02258241219
+  },
+  {
+   "mode": "CrosswindPrepTransOut",
+   "first_k": 82001,
+   "last_k": 91502,
+   "periods": 9502,
+   "duration_s": 95.02,
+   "sampled_rows": 952,
+   "sampled_load_rows": 477,
+   "models": {
+    "table": 952
+   },
+   "height_m": {
+    "mean": 215.16712254035372,
+    "max": 355.25189208984375,
+    "min": 63.796287536621094
+   },
+   "x_g_m": {
+    "mean": -274.201991217477,
+    "max": -134.3919219970703,
+    "min": -396.16302490234375
+   },
+   "y_g_m": {
+    "mean": -214.1236406214097,
+    "max": -79.06105041503906,
+    "min": -363.61175537109375
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 44.63241514913184,
+    "max": 61.34686520284347,
+    "min": 25.83445902920519
+   },
+   "tension_N": {
+    "mean": 68348.30482034122,
+    "max": 125241.8828125,
+    "min": 2081.806640625
+   },
+   "aero_force_N": {
+    "mean": 73838.62052621218,
+    "max": 121651.81136797847,
+    "min": 15451.961169323191
+   },
+   "aero_moment_Nm": {
+    "mean": 73632.23828332694,
+    "max": 191072.83718970738,
+    "min": 4416.196368441685
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": -2704.691850827519,
+    "max": 12758.400512695312,
+    "min": -15215.373901367188
+   },
+   "shaft_power_sum_W": {
+    "mean": 62380.08357521873,
+    "max": 714937.62109375,
+    "min": -753666.890625
+   },
+   "ground_energy_J": 1926043.8659394383,
+   "motor_electrical_energy_J": 3210117.653177619,
+   "mean_ground_power_W": 20269.87861439106
+  },
+  {
+   "mode": "HoverTransOut",
+   "first_k": 91503,
+   "last_k": 92704,
+   "periods": 1202,
+   "duration_s": 12.02,
+   "sampled_rows": 122,
+   "sampled_load_rows": 62,
+   "models": {
+    "table": 122
+   },
+   "height_m": {
+    "mean": 149.75792337636477,
+    "max": 156.540771484375,
+    "min": 122.30335998535156
+   },
+   "x_g_m": {
+    "mean": -398.80199845110786,
+    "max": -396.1534118652344,
+    "min": -401.1415710449219
+   },
+   "y_g_m": {
+    "mean": -59.69276790931577,
+    "max": -38.170536041259766,
+    "min": -127.43952941894531
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 8.341648770359852,
+    "max": 25.78662786020629,
+    "min": 0.6874490364394519
+   },
+   "tension_N": {
+    "mean": 9411.759662565637,
+    "max": 27209.416015625,
+    "min": 1339.5648193359375
+   },
+   "aero_force_N": {
+    "mean": 7093.567281003277,
+    "max": 20513.121208118333,
+    "min": 2330.287176321209
+   },
+   "aero_moment_Nm": {
+    "mean": 4695.627333460005,
+    "max": 14497.442492496553,
+    "min": 940.3723185022138
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 19512.468716221472,
+    "max": 22902.940673828125,
+    "min": 4654.798771858215
+   },
+   "shaft_power_sum_W": {
+    "mean": -529913.1623604067,
+    "max": -152205.1030883789,
+    "min": -706827.42578125
+   },
+   "ground_energy_J": -6987400.770697296,
+   "motor_electrical_energy_J": -6737639.722383022,
+   "mean_ground_power_W": -581314.5399914556
+  },
+  {
+   "mode": "HoverPrepTransformGsDown",
+   "first_k": 92705,
+   "last_k": 104968,
+   "periods": 12264,
+   "duration_s": 122.64,
+   "sampled_rows": 615,
+   "sampled_load_rows": 124,
+   "models": {
+    "table": 615
+   },
+   "height_m": {
+    "mean": 146.86435467479674,
+    "max": 156.56640625,
+    "min": 143.7533416748047
+   },
+   "x_g_m": {
+    "mean": -370.6566947626874,
+    "max": -314.6618347167969,
+    "min": -404.0828857421875
+   },
+   "y_g_m": {
+    "mean": -149.8004794919394,
+    "max": -38.762874603271484,
+    "min": -255.0265655517578
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 2.0045100583208653,
+    "max": 2.9336196807646173,
+    "min": 0.6563422641662622
+   },
+   "tension_N": {
+    "mean": 9225.218102134146,
+    "max": 11022.234375,
+    "min": 7634.93994140625
+   },
+   "aero_force_N": {
+    "mean": 3114.3940630763013,
+    "max": 3316.81923288715,
+    "min": 2233.522311456145
+   },
+   "aero_moment_Nm": {
+    "mean": 496.14436204700235,
+    "max": 1559.7189221216336,
+    "min": 280.5145144713761
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22622.889508647302,
+    "max": 25528.8857421875,
+    "min": 20176.72412109375
+   },
+   "shaft_power_sum_W": {
+    "mean": -580404.9033833166,
+    "max": -483719.5390625,
+    "min": -685848.34375
+   },
+   "ground_energy_J": -78200983.60742977,
+   "motor_electrical_energy_J": -75295230.40158165,
+   "mean_ground_power_W": -637646.6373730412
+  },
+  {
+   "mode": "HoverTransformGsDown",
+   "first_k": 104969,
+   "last_k": 111652,
+   "periods": 6684,
+   "duration_s": 66.84,
+   "sampled_rows": 336,
+   "sampled_load_rows": 69,
+   "models": {
+    "table": 336
+   },
+   "height_m": {
+    "mean": 149.33599599202475,
+    "max": 150.44593811035156,
+    "min": 147.60214233398438
+   },
+   "x_g_m": {
+    "mean": -309.1466115315755,
+    "max": -305.4460754394531,
+    "min": -314.6496276855469
+   },
+   "y_g_m": {
+    "mean": -260.1062534877232,
+    "max": -255.0415802001953,
+    "min": -262.712646484375
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 420.7611999511719
+   },
+   "speed_m_s": {
+    "mean": 0.36965793693546434,
+    "max": 1.9344011892539277,
+    "min": 0.04335003669523698
+   },
+   "tension_N": {
+    "mean": 9325.483148484003,
+    "max": 9684.41015625,
+    "min": 9012.0419921875
+   },
+   "aero_force_N": {
+    "mean": 3459.550179624639,
+    "max": 3597.742043557785,
+    "min": 3226.019758138672
+   },
+   "aero_moment_Nm": {
+    "mean": 178.04635777031945,
+    "max": 656.8176254330752,
+    "min": 91.4262582684966
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22618.665842249775,
+    "max": 22778.978759765625,
+    "min": 22503.736083984375
+   },
+   "shaft_power_sum_W": {
+    "mean": -580324.8068953805,
+    "max": -576151.2578125,
+    "min": -586110.59375
+   },
+   "ground_energy_J": -42628170.7414583,
+   "motor_electrical_energy_J": -41045344.91956687,
+   "mean_ground_power_W": -637764.3737501241
+  },
+  {
+   "mode": "HoverReelIn",
+   "first_k": 111653,
+   "last_k": 141434,
+   "periods": 29782,
+   "duration_s": 297.82,
+   "sampled_rows": 1491,
+   "sampled_load_rows": 300,
+   "models": {
+    "table": 1491
+   },
+   "height_m": {
+    "mean": 70.26248570882899,
+    "max": 147.62960815429688,
+    "min": 10.804485321044922
+   },
+   "x_g_m": {
+    "mean": -158.39801162237453,
+    "max": -6.131143093109131,
+    "min": -305.445556640625
+   },
+   "y_g_m": {
+    "mean": -133.58708671720774,
+    "max": -5.158351898193359,
+    "min": -258.1498107910156
+   },
+   "free_length_m": {
+    "first": 420.7612609863281,
+    "last": 3.018110752105713
+   },
+   "speed_m_s": {
+    "mean": 1.403107180743107,
+    "max": 2.0867437319355266,
+    "min": 0.03549849382103924
+   },
+   "tension_N": {
+    "mean": 9301.646958901849,
+    "max": 17986.509765625,
+    "min": 7118.92822265625
+   },
+   "aero_force_N": {
+    "mean": 4412.308830565136,
+    "max": 5028.30250049199,
+    "min": 3110.8019887808814
+   },
+   "aero_moment_Nm": {
+    "mean": 924.6868617328563,
+    "max": 1481.88410884179,
+    "min": 91.64743735327266
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 20806.70094889323,
+    "max": 22572.265625,
+    "min": 18872.4033203125
+   },
+   "shaft_power_sum_W": {
+    "mean": -513058.3967578125,
+    "max": -447343.66015625,
+    "min": -579414.1484375
+   },
+   "ground_energy_J": -166998181.26746804,
+   "motor_electrical_energy_J": -161472795.70428365,
+   "mean_ground_power_W": -560735.2805972333
+  },
+  {
+   "mode": "HoverDescend",
+   "first_k": 141435,
+   "last_k": 143601,
+   "periods": 2167,
+   "duration_s": 21.67,
+   "sampled_rows": 111,
+   "sampled_load_rows": 24,
+   "models": {
+    "table": 111
+   },
+   "height_m": {
+    "mean": 10.339412182301015,
+    "max": 11.108782768249512,
+    "min": 10.18671703338623
+   },
+   "x_g_m": {
+    "mean": -6.575154411900151,
+    "max": -6.124570846557617,
+    "min": -6.761699199676514
+   },
+   "y_g_m": {
+    "mean": -4.451423851219383,
+    "max": -4.171024322509766,
+    "min": -5.157250881195068
+   },
+   "free_length_m": {
+    "first": 3.017110586166382,
+    "last": 2.9963510036468506
+   },
+   "speed_m_s": {
+    "mean": 0.08445521151292963,
+    "max": 0.28533935245742686,
+    "min": 0.0048462173227739195
+   },
+   "tension_N": {
+    "mean": 14279.262545748874,
+    "max": 21310.138671875,
+    "min": 9385.587890625
+   },
+   "aero_force_N": {
+    "mean": 3177.58557649973,
+    "max": 3311.8714113062206,
+    "min": 3119.6837528479746
+   },
+   "aero_moment_Nm": {
+    "mean": 753.3044782421288,
+    "max": 2312.6063336308325,
+    "min": 208.45797923620165
+   },
+   "aero_force_source": "table (aero_force_body_N; moment about the body origin)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 11976.063985506693,
+    "max": 21774.161376953125,
+    "min": 857.0979309082031
+   },
+   "shaft_power_sum_W": {
+    "mean": -272340.8200734456,
+    "max": -4526.1536865234375,
+    "min": -543149.03125
+   },
+   "ground_energy_J": -6471494.783741176,
+   "motor_electrical_energy_J": -6297674.103271127,
+   "mean_ground_power_W": -298638.4302603219
+  }
+ ],
+ "vortex": [
+  {
+   "mode": "PilotHover",
+   "first_k": 0,
+   "last_k": 1020,
+   "periods": 1021,
+   "duration_s": 10.21,
+   "sampled_rows": 52,
+   "sampled_load_rows": 12,
+   "models": {
+    "table": 52
+   },
+   "height_m": {
+    "mean": 10.234076078121479,
+    "max": 10.482000350952148,
+    "min": 10.22458553314209
+   },
+   "x_g_m": {
+    "mean": -4.9034540836627665,
+    "max": -4.389463901519775,
+    "min": -6.186298847198486
+   },
+   "y_g_m": {
+    "mean": -5.937326302895179,
+    "max": -4.653786659240723,
+    "min": -6.395317077636719
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 2.850165843963623
+   },
+   "speed_m_s": {
+    "mean": 0.27620020207438045,
+    "max": 2.072457315692716,
+    "min": 0.0
+   },
+   "tension_N": {
+    "mean": 4696.6429211176355,
+    "max": 7413.228515625,
+    "min": 17.08528709411621
+   },
+   "aero_force_N": {
+    "mean": 3090.8882028665107,
+    "max": 3392.836883469563,
+    "min": 2931.4048485446406
+   },
+   "aero_moment_Nm": {
+    "mean": 1302.8767447821624,
+    "max": 3162.597180135887,
+    "min": 266.1891662425716
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 0.0,
+    "max": 0.0,
+    "min": 0.0
+   },
+   "shaft_power_sum_W": {
+    "mean": 0.0,
+    "max": 0.0,
+    "min": 0.0
+   },
+   "ground_energy_J": -28416.56876543008,
+   "motor_electrical_energy_J": -28412.055441625907,
+   "mean_ground_power_W": -2783.2094775151886
+  },
+  {
+   "mode": "Perched",
+   "first_k": 1021,
+   "last_k": 1294,
+   "periods": 274,
+   "duration_s": 2.74,
+   "sampled_rows": 15,
+   "sampled_load_rows": 4,
+   "models": {
+    "table": 15
+   },
+   "height_m": {
+    "mean": 10.223722775777182,
+    "max": 10.224578857421875,
+    "min": 10.22280216217041
+   },
+   "x_g_m": {
+    "mean": -4.817570082346598,
+    "max": -4.389375686645508,
+    "min": -5.287272930145264
+   },
+   "y_g_m": {
+    "mean": -6.071410338083903,
+    "max": -5.686084270477295,
+    "min": -6.395403861999512
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 2.850165843963623
+   },
+   "speed_m_s": {
+    "mean": 0.3981162807099698,
+    "max": 0.7035442376963248,
+    "min": 0.011807275018423527
+   },
+   "tension_N": {
+    "mean": 4986.003694661458,
+    "max": 6043.73193359375,
+    "min": 3299.262939453125
+   },
+   "aero_force_N": {
+    "mean": 3064.365547994266,
+    "max": 3187.9677595388616,
+    "min": 2931.2998133591286
+   },
+   "aero_moment_Nm": {
+    "mean": 1390.2758431349705,
+    "max": 1809.0764340613464,
+    "min": 870.3682899530436
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 445.98193359375,
+    "max": 892.1908569335938,
+    "min": 0.0
+   },
+   "shaft_power_sum_W": {
+    "mean": -2400.5826416015625,
+    "max": 0.0,
+    "min": -4802.998046875
+   },
+   "ground_energy_J": -26089.168842571802,
+   "motor_electrical_energy_J": -26028.023412523613,
+   "mean_ground_power_W": -9521.594468091898
+  },
+  {
+   "mode": "HoverAscend",
+   "first_k": 1295,
+   "last_k": 1781,
+   "periods": 487,
+   "duration_s": 4.87,
+   "sampled_rows": 27,
+   "sampled_load_rows": 7,
+   "models": {
+    "table": 27
+   },
+   "height_m": {
+    "mean": 10.491824821189597,
+    "max": 11.168060302734375,
+    "min": 10.222759246826172
+   },
+   "x_g_m": {
+    "mean": -5.971169507061994,
+    "max": -5.290255546569824,
+    "min": -6.5452561378479
+   },
+   "y_g_m": {
+    "mean": -4.981367058224148,
+    "max": -4.328212738037109,
+    "min": -5.6833415031433105
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 2.850165843963623
+   },
+   "speed_m_s": {
+    "mean": 0.44761253290742403,
+    "max": 0.6301621274609271,
+    "min": 0.3493888279016129
+   },
+   "tension_N": {
+    "mean": 12617.947934751157,
+    "max": 22865.1484375,
+    "min": 5589.48583984375
+   },
+   "aero_force_N": {
+    "mean": 3309.4886431796303,
+    "max": 3422.7398216842203,
+    "min": 3188.688417478222
+   },
+   "aero_moment_Nm": {
+    "mean": 1611.6682524925313,
+    "max": 2995.1484935598896,
+    "min": 755.2385228637904
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 13181.182042803082,
+    "max": 22489.601928710938,
+    "min": 891.73681640625
+   },
+   "shaft_power_sum_W": {
+    "mean": -314471.83063616074,
+    "max": -4799.33154296875,
+    "min": -582407.84375
+   },
+   "ground_energy_J": -2150254.156434542,
+   "motor_electrical_energy_J": -2082293.125896205,
+   "mean_ground_power_W": -441530.62760462874
+  },
+  {
+   "mode": "HoverPayOut",
+   "first_k": 1782,
+   "last_k": 27648,
+   "periods": 25867,
+   "duration_s": 258.67,
+   "sampled_rows": 1295,
+   "sampled_load_rows": 261,
+   "models": {
+    "table": 1295
+   },
+   "height_m": {
+    "mean": 77.7650003941363,
+    "max": 149.08563232421875,
+    "min": 10.598737716674805
+   },
+   "x_g_m": {
+    "mean": -180.33564872410307,
+    "max": -6.547002792358398,
+    "min": -304.633056640625
+   },
+   "y_g_m": {
+    "mean": -150.25397100651125,
+    "max": -3.7447752952575684,
+    "min": -258.1993103027344
+   },
+   "free_length_m": {
+    "first": 2.850165843963623,
+    "last": 420.7012634277344
+   },
+   "speed_m_s": {
+    "mean": 1.6253918631928264,
+    "max": 2.061326652536351,
+    "min": 0.13789981466539428
+   },
+   "tension_N": {
+    "mean": 8990.086572831202,
+    "max": 17657.845703125,
+    "min": 7152.9453125
+   },
+   "aero_force_N": {
+    "mean": 2510.988577129809,
+    "max": 3427.331550255203,
+    "min": 2200.1198460568394
+   },
+   "aero_moment_Nm": {
+    "mean": 1316.5049934598596,
+    "max": 3747.4695674031955,
+    "min": 473.37510709374374
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 21395.810037079442,
+    "max": 24094.3984375,
+    "min": 19646.7822265625
+   },
+   "shaft_power_sum_W": {
+    "mean": -534870.7152179119,
+    "max": -467289.26953125,
+    "min": -631017.765625
+   },
+   "ground_energy_J": -151483174.68054447,
+   "motor_electrical_energy_J": -146267419.5265022,
+   "mean_ground_power_W": -585623.2832587638
+  },
+  {
+   "mode": "HoverPrepTransformGsUp",
+   "first_k": 27649,
+   "last_k": 28650,
+   "periods": 1002,
+   "duration_s": 10.02,
+   "sampled_rows": 52,
+   "sampled_load_rows": 12,
+   "models": {
+    "table": 52
+   },
+   "height_m": {
+    "mean": 149.04416685837967,
+    "max": 149.1179962158203,
+    "min": 148.94203186035156
+   },
+   "x_g_m": {
+    "mean": -304.6611310518705,
+    "max": -304.62237548828125,
+    "min": -304.71978759765625
+   },
+   "y_g_m": {
+    "mean": -258.2327446570763,
+    "max": -258.2002258300781,
+    "min": -258.2697448730469
+   },
+   "free_length_m": {
+    "first": 420.7027587890625,
+    "last": 420.7454833984375
+   },
+   "speed_m_s": {
+    "mean": 0.04142816007346995,
+    "max": 0.15369138225598522,
+    "min": 0.007491742394041651
+   },
+   "tension_N": {
+    "mean": 9139.708420973559,
+    "max": 9836.9482421875,
+    "min": 8626.095703125
+   },
+   "aero_force_N": {
+    "mean": 3417.7965906244062,
+    "max": 3460.3995687627803,
+    "min": 3331.06275093777
+   },
+   "aero_moment_Nm": {
+    "mean": 495.9100916539869,
+    "max": 567.2407621845738,
+    "min": 456.0829404985537
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22487.396341959637,
+    "max": 22528.6728515625,
+    "min": 22422.196533203125
+   },
+   "shaft_power_sum_W": {
+    "mean": -575970.4485677084,
+    "max": -573572.609375,
+    "min": -577597.1171875
+   },
+   "ground_energy_J": -6335748.715673685,
+   "motor_electrical_energy_J": -6102379.230181366,
+   "mean_ground_power_W": -632310.251065238
+  },
+  {
+   "mode": "HoverTransformGsUp",
+   "first_k": 28651,
+   "last_k": 35445,
+   "periods": 6795,
+   "duration_s": 67.95,
+   "sampled_rows": 342,
+   "sampled_load_rows": 70,
+   "models": {
+    "table": 342
+   },
+   "height_m": {
+    "mean": 150.12273634525766,
+    "max": 151.37745666503906,
+    "min": 147.04151916503906
+   },
+   "x_g_m": {
+    "mean": -308.54336021378725,
+    "max": -304.65399169921875,
+    "min": -311.3369445800781
+   },
+   "y_g_m": {
+    "mean": -260.269702130591,
+    "max": -258.2507019042969,
+    "min": -261.8123474121094
+   },
+   "free_length_m": {
+    "first": 420.7454833984375,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 0.19967457075369752,
+    "max": 0.3600590325879425,
+    "min": 0.014544252913467155
+   },
+   "tension_N": {
+    "mean": 9170.859223661368,
+    "max": 9570.630859375,
+    "min": 8705.2744140625
+   },
+   "aero_force_N": {
+    "mean": 3362.5739502593824,
+    "max": 3472.9946984216595,
+    "min": 3255.1429460377262
+   },
+   "aero_moment_Nm": {
+    "mean": 541.80305943079,
+    "max": 638.5699657586637,
+    "min": 443.3152545356159
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22553.518669782366,
+    "max": 22718.01953125,
+    "min": 22286.981689453125
+   },
+   "shaft_power_sum_W": {
+    "mean": -577963.5555803571,
+    "max": -571035.46875,
+    "min": -583251.234375
+   },
+   "ground_energy_J": -43146342.70259774,
+   "motor_electrical_energy_J": -41550819.71191427,
+   "mean_ground_power_W": -634971.9308697239
+  },
+  {
+   "mode": "HoverFullLength",
+   "first_k": 35446,
+   "last_k": 38658,
+   "periods": 3213,
+   "duration_s": 32.13,
+   "sampled_rows": 162,
+   "sampled_load_rows": 34,
+   "models": {
+    "table": 162
+   },
+   "height_m": {
+    "mean": 133.8315239423587,
+    "max": 147.04058837890625,
+    "min": 130.24624633789062
+   },
+   "x_g_m": {
+    "mean": -331.61115161283516,
+    "max": -310.7200012207031,
+    "min": -350.92401123046875
+   },
+   "y_g_m": {
+    "mean": -240.47368037847826,
+    "max": -213.76051330566406,
+    "min": -261.305419921875
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 2.2176453395805424,
+    "max": 3.3510872485389456,
+    "min": 0.12678207708112899
+   },
+   "tension_N": {
+    "mean": 9208.289776837384,
+    "max": 9871.1083984375,
+    "min": 7921.94189453125
+   },
+   "aero_force_N": {
+    "mean": 3609.8088434100223,
+    "max": 3839.942999638898,
+    "min": 3272.7019455831105
+   },
+   "aero_moment_Nm": {
+    "mean": 383.32304826486666,
+    "max": 765.7042540239811,
+    "min": 139.57154441249926
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22329.430800494025,
+    "max": 24283.330322265625,
+    "min": 20016.325439453125
+   },
+   "shaft_power_sum_W": {
+    "mean": -569694.4227941176,
+    "max": -478040.6171875,
+    "min": -645044.2265625
+   },
+   "ground_energy_J": -20084492.485109597,
+   "motor_electrical_energy_J": -19350903.39790994,
+   "mean_ground_power_W": -625100.9176815934
+  },
+  {
+   "mode": "HoverAccel",
+   "first_k": 38659,
+   "last_k": 39160,
+   "periods": 502,
+   "duration_s": 5.0200000000000005,
+   "sampled_rows": 52,
+   "sampled_load_rows": 27,
+   "models": {
+    "vsm": 52
+   },
+   "height_m": {
+    "mean": 137.75191204364484,
+    "max": 150.19740295410156,
+    "min": 131.9805145263672
+   },
+   "x_g_m": {
+    "mean": -351.26185725285455,
+    "max": -348.5728454589844,
+    "min": -352.3171691894531
+   },
+   "y_g_m": {
+    "mean": -211.3303422194261,
+    "max": -208.16004943847656,
+    "min": -213.74342346191406
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 4.062558574772137,
+    "max": 7.534326687027107,
+    "min": 1.228401919557213
+   },
+   "tension_N": {
+    "mean": 11832.034405048076,
+    "max": 15027.529296875,
+    "min": 9280.2900390625
+   },
+   "aero_force_N": {
+    "mean": 16945.805643306692,
+    "max": 20787.77374241552,
+    "min": 4207.496842395881
+   },
+   "aero_moment_Nm": {
+    "mean": 7511.944489262842,
+    "max": 11381.494065985209,
+    "min": 3414.4065860504616
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": {
+    "mean": 16791.417490966658,
+    "max": 20590.45388828018,
+    "min": 4069.8103786293723
+   },
+   "thrust_sum_N": {
+    "mean": 23740.948658130786,
+    "max": 25460.633544921875,
+    "min": 21681.075927734375
+   },
+   "shaft_power_sum_W": {
+    "mean": -705416.9518229166,
+    "max": -574725.7890625,
+    "min": -764452.0
+   },
+   "ground_energy_J": -4011452.934330672,
+   "motor_electrical_energy_J": -3827408.7116232216,
+   "mean_ground_power_W": -799094.2100260302
+  },
+  {
+   "mode": "TransIn",
+   "first_k": 39161,
+   "last_k": 39978,
+   "periods": 818,
+   "duration_s": 8.18,
+   "sampled_rows": 83,
+   "sampled_load_rows": 42,
+   "models": {
+    "vsm": 83
+   },
+   "height_m": {
+    "mean": 214.1120581569442,
+    "max": 307.3616943359375,
+    "min": 150.267578125
+   },
+   "x_g_m": {
+    "mean": -314.33226141872177,
+    "max": -262.8191223144531,
+    "min": -348.5539245605469
+   },
+   "y_g_m": {
+    "mean": -183.54130480662886,
+    "max": -160.48373413085938,
+    "min": -208.13995361328125
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 22.9099837243533,
+    "max": 29.828918619329166,
+    "min": 7.547295771650693
+   },
+   "tension_N": {
+    "mean": 10400.127787027015,
+    "max": 20641.578125,
+    "min": 1360.5458984375
+   },
+   "aero_force_N": {
+    "mean": 23957.383479438544,
+    "max": 37510.929673603714,
+    "min": 12347.534044434276
+   },
+   "aero_moment_Nm": {
+    "mean": 8526.485147072584,
+    "max": 20229.25551011486,
+    "min": 1146.9039034083842
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": {
+    "mean": 23836.943790175585,
+    "max": 37403.47751161124,
+    "min": 12296.433961695058
+   },
+   "thrust_sum_N": {
+    "mean": 20360.842476981026,
+    "max": 25383.072509765625,
+    "min": 18548.685791015625
+   },
+   "shaft_power_sum_W": {
+    "mean": -889364.2955729166,
+    "max": -739919.40625,
+    "min": -912280.4375
+   },
+   "ground_energy_J": -8310950.686653197,
+   "motor_electrical_energy_J": -7837049.891800135,
+   "mean_ground_power_W": -1016008.6414001463
+  },
+  {
+   "mode": "CrosswindNormal",
+   "first_k": 39979,
+   "last_k": 82000,
+   "periods": 42022,
+   "duration_s": 420.22,
+   "sampled_rows": 4204,
+   "sampled_load_rows": 2103,
+   "models": {
+    "vsm": 4204
+   },
+   "height_m": {
+    "mean": 232.78337410219956,
+    "max": 383.6326599121094,
+    "min": 107.14253234863281
+   },
+   "x_g_m": {
+    "mean": -263.583194490391,
+    "max": -59.39300537109375,
+    "min": -372.882080078125
+   },
+   "y_g_m": {
+    "mean": -223.92539188228938,
+    "max": -117.86933135986328,
+    "min": -371.06927490234375
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 46.31401777977516,
+    "max": 60.86631166949644,
+    "min": 28.655474261518965
+   },
+   "tension_N": {
+    "mean": 84020.7475386165,
+    "max": 140542.921875,
+    "min": 20765.771484375
+   },
+   "aero_force_N": {
+    "mean": 89998.68095664064,
+    "max": 141755.93832025718,
+    "min": 26338.87750910837
+   },
+   "aero_moment_Nm": {
+    "mean": 80145.0641713684,
+    "max": 192640.55413490432,
+    "min": 1601.928268742319
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": {
+    "mean": 89810.47567445174,
+    "max": 141484.4236923871,
+    "min": 26219.61675213232
+   },
+   "thrust_sum_N": {
+    "mean": -3664.939580425411,
+    "max": 18719.7763671875,
+    "min": -15543.770263671875
+   },
+   "shaft_power_sum_W": {
+    "mean": 112271.01388795955,
+    "max": 712217.203125,
+    "min": -922076.8203125
+   },
+   "ground_energy_J": 34500875.772904664,
+   "motor_electrical_energy_J": 38237515.24535534,
+   "mean_ground_power_W": 82101.93654015673
+  },
+  {
+   "mode": "CrosswindPrepTransOut",
+   "first_k": 82001,
+   "last_k": 91288,
+   "periods": 9288,
+   "duration_s": 92.88,
+   "sampled_rows": 930,
+   "sampled_load_rows": 466,
+   "models": {
+    "vsm": 930
+   },
+   "height_m": {
+    "mean": 218.3034088709021,
+    "max": 356.4189453125,
+    "min": 65.12908172607422
+   },
+   "x_g_m": {
+    "mean": -272.2962935088783,
+    "max": -130.22544860839844,
+    "min": -393.83575439453125
+   },
+   "y_g_m": {
+    "mean": -214.24158879762055,
+    "max": -81.85552215576172,
+    "min": -364.9212341308594
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 44.79323980985802,
+    "max": 62.04193926630531,
+    "min": 26.419455594702168
+   },
+   "tension_N": {
+    "mean": 71371.77857442877,
+    "max": 132172.59375,
+    "min": 32811.59375
+   },
+   "aero_force_N": {
+    "mean": 76692.99491579714,
+    "max": 134367.38339083022,
+    "min": 43411.76489851795
+   },
+   "aero_moment_Nm": {
+    "mean": 70824.98864686007,
+    "max": 190545.21146829493,
+    "min": 2767.533696544426
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": {
+    "mean": 76516.61756684011,
+    "max": 134099.1699683838,
+    "min": 43311.00574892975
+   },
+   "thrust_sum_N": {
+    "mean": -3428.844731904406,
+    "max": 11650.973266601562,
+    "min": -16417.664306640625
+   },
+   "shaft_power_sum_W": {
+    "mean": 98581.21654393438,
+    "max": 762866.5078125,
+    "min": -685042.40625
+   },
+   "ground_energy_J": 5392016.051436424,
+   "motor_electrical_energy_J": 6649383.691853315,
+   "mean_ground_power_W": 58053.5750585317
+  },
+  {
+   "mode": "HoverTransOut",
+   "first_k": 91289,
+   "last_k": 92490,
+   "periods": 1202,
+   "duration_s": 12.02,
+   "sampled_rows": 122,
+   "sampled_load_rows": 62,
+   "models": {
+    "vsm": 122
+   },
+   "height_m": {
+    "mean": 148.47840155929816,
+    "max": 157.76809692382812,
+    "min": 133.1674346923828
+   },
+   "x_g_m": {
+    "mean": -393.0338267341989,
+    "max": -391.1099853515625,
+    "min": -395.2650146484375
+   },
+   "y_g_m": {
+    "mean": -88.21231316738441,
+    "max": -77.82151794433594,
+    "min": -128.23121643066406
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 6.960594414616713,
+    "max": 26.34406116165672,
+    "min": 2.0457816919730596
+   },
+   "tension_N": {
+    "mean": 11193.474073066087,
+    "max": 49451.22265625,
+    "min": 4776.6611328125
+   },
+   "aero_force_N": {
+    "mean": 14083.395226028679,
+    "max": 46043.17211996071,
+    "min": 8070.888448331723
+   },
+   "aero_moment_Nm": {
+    "mean": 17134.799212952348,
+    "max": 33782.91192083296,
+    "min": 5358.889108221367
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": {
+    "mean": 13881.002917979671,
+    "max": 45609.5722206028,
+    "min": 7999.879004281771
+   },
+   "thrust_sum_N": {
+    "mean": 17319.92731066673,
+    "max": 26256.218505859375,
+    "min": -13.210540771484375
+   },
+   "shaft_power_sum_W": {
+    "mean": -462054.7416770689,
+    "max": -20846.1982421875,
+    "min": -723989.3125
+   },
+   "ground_energy_J": -6144361.373114079,
+   "motor_electrical_energy_J": -5938100.480237424,
+   "mean_ground_power_W": -511178.1508414376
+  },
+  {
+   "mode": "HoverPrepTransformGsDown",
+   "first_k": 92491,
+   "last_k": 102665,
+   "periods": 10175,
+   "duration_s": 101.75,
+   "sampled_rows": 511,
+   "sampled_load_rows": 104,
+   "models": {
+    "table": 511
+   },
+   "height_m": {
+    "mean": 146.52972023921004,
+    "max": 150.094482421875,
+    "min": 130.607421875
+   },
+   "x_g_m": {
+    "mean": -364.3579900633332,
+    "max": -314.3394775390625,
+    "min": -402.8475646972656
+   },
+   "y_g_m": {
+    "mean": -168.93842284320152,
+    "max": -85.11336517333984,
+    "min": -254.8068084716797
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 425.79998779296875
+   },
+   "speed_m_s": {
+    "mean": 2.032421613929866,
+    "max": 5.0880352444589,
+    "min": 1.1447899288816348
+   },
+   "tension_N": {
+    "mean": 9234.155820962267,
+    "max": 13027.86328125,
+    "min": 4814.45458984375
+   },
+   "aero_force_N": {
+    "mean": 3185.5394542647164,
+    "max": 3648.3876412797504,
+    "min": 1256.3288213986896
+   },
+   "aero_moment_Nm": {
+    "mean": 903.1058803425756,
+    "max": 7950.542392499213,
+    "min": 449.6383523397618
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22632.68631568322,
+    "max": 27275.7919921875,
+    "min": 19876.56298828125
+   },
+   "shaft_power_sum_W": {
+    "mean": -583324.3598820613,
+    "max": -508854.966796875,
+    "min": -760896.15625
+   },
+   "ground_energy_J": -65413731.40779248,
+   "motor_electrical_energy_J": -62961765.78068519,
+   "mean_ground_power_W": -642886.7951625796
+  },
+  {
+   "mode": "HoverTransformGsDown",
+   "first_k": 102666,
+   "last_k": 109348,
+   "periods": 6683,
+   "duration_s": 66.83,
+   "sampled_rows": 336,
+   "sampled_load_rows": 69,
+   "models": {
+    "table": 336
+   },
+   "height_m": {
+    "mean": 149.8980659303211,
+    "max": 151.01400756835938,
+    "min": 147.98199462890625
+   },
+   "x_g_m": {
+    "mean": -308.9940100170317,
+    "max": -305.35662841796875,
+    "min": -314.3273010253906
+   },
+   "y_g_m": {
+    "mean": -259.9540184565953,
+    "max": -254.82186889648438,
+    "min": -262.4749755859375
+   },
+   "free_length_m": {
+    "first": 425.79998779296875,
+    "last": 420.7611999511719
+   },
+   "speed_m_s": {
+    "mean": 0.36734944451801416,
+    "max": 1.9367592737965447,
+    "min": 0.04520180942630222
+   },
+   "tension_N": {
+    "mean": 9306.445158458891,
+    "max": 9682.052734375,
+    "min": 8967.25390625
+   },
+   "aero_force_N": {
+    "mean": 3456.941464828488,
+    "max": 3596.9764520697704,
+    "min": 3220.8657588211777
+   },
+   "aero_moment_Nm": {
+    "mean": 478.95932953846636,
+    "max": 914.2206857692421,
+    "min": 351.1781769514421
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 22614.59291850657,
+    "max": 22774.881103515625,
+    "min": 22492.956298828125
+   },
+   "shaft_power_sum_W": {
+    "mean": -580182.9667685688,
+    "max": -575690.2265625,
+    "min": -585945.515625
+   },
+   "ground_energy_J": -42612589.180745125,
+   "motor_electrical_energy_J": -41030658.923534214,
+   "mean_ground_power_W": -637626.6524127657
+  },
+  {
+   "mode": "HoverReelIn",
+   "first_k": 109349,
+   "last_k": 139130,
+   "periods": 29782,
+   "duration_s": 297.82,
+   "sampled_rows": 1491,
+   "sampled_load_rows": 300,
+   "models": {
+    "table": 1491
+   },
+   "height_m": {
+    "mean": 70.27994117634478,
+    "max": 148.00851440429688,
+    "min": 10.804439544677734
+   },
+   "x_g_m": {
+    "mean": -158.35259332535333,
+    "max": -6.131394386291504,
+    "min": -305.3561096191406
+   },
+   "y_g_m": {
+    "mean": -133.5398100946351,
+    "max": -5.15806770324707,
+    "min": -258.05389404296875
+   },
+   "free_length_m": {
+    "first": 420.7612609863281,
+    "last": 3.018110752105713
+   },
+   "speed_m_s": {
+    "mean": 1.4030360032353697,
+    "max": 2.099733818954693,
+    "min": 0.035556331491937404
+   },
+   "tension_N": {
+    "mean": 9298.067904169811,
+    "max": 15677.8564453125,
+    "min": 7025.15283203125
+   },
+   "aero_force_N": {
+    "mean": 4412.13962307076,
+    "max": 5024.571489628976,
+    "min": 3110.9945880718783
+   },
+   "aero_moment_Nm": {
+    "mean": 642.0492368594518,
+    "max": 957.0171889020542,
+    "min": 62.196287904233806
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 20807.371534016926,
+    "max": 22577.608154296875,
+    "min": 18871.091064453125
+   },
+   "shaft_power_sum_W": {
+    "mean": -513071.27498697914,
+    "max": -447286.4140625,
+    "min": -579645.109375
+   },
+   "ground_energy_J": -166998075.33999616,
+   "motor_electrical_energy_J": -161472702.37843537,
+   "mean_ground_power_W": -560734.9249210804
+  },
+  {
+   "mode": "HoverDescend",
+   "first_k": 139131,
+   "last_k": 141297,
+   "periods": 2167,
+   "duration_s": 21.67,
+   "sampled_rows": 110,
+   "sampled_load_rows": 23,
+   "models": {
+    "table": 110
+   },
+   "height_m": {
+    "mean": 10.339113452217795,
+    "max": 11.108506202697754,
+    "min": 10.18670654296875
+   },
+   "x_g_m": {
+    "mean": -6.575044558264993,
+    "max": -6.125336170196533,
+    "min": -6.761471748352051
+   },
+   "y_g_m": {
+    "mean": -4.4517589872533625,
+    "max": -4.171430587768555,
+    "min": -5.156966686248779
+   },
+   "free_length_m": {
+    "first": 3.017110586166382,
+    "last": 2.9963510036468506
+   },
+   "speed_m_s": {
+    "mean": 0.08355958151804244,
+    "max": 0.275025856392449,
+    "min": 0.004995071206804287
+   },
+   "tension_N": {
+    "mean": 14442.120356889205,
+    "max": 23031.615234375,
+    "min": 9385.521484375
+   },
+   "aero_force_N": {
+    "mean": 3180.6001534130187,
+    "max": 3311.9031371144724,
+    "min": 3141.4024881589858
+   },
+   "aero_moment_Nm": {
+    "mean": 963.9954832794064,
+    "max": 2344.9371042877237,
+    "min": 500.5754932849514
+   },
+   "aero_force_source": "acting (held_aero_force_body_N)",
+   "vsm_main_force_N": null,
+   "thrust_sum_N": {
+    "mean": 12428.766497072966,
+    "max": 21774.275390625,
+    "min": 861.5644607543945
+   },
+   "shaft_power_sum_W": {
+    "mean": -283209.15611996857,
+    "max": -4560.6832275390625,
+    "min": -543152.14453125
+   },
+   "ground_energy_J": -6471555.235765874,
+   "motor_electrical_energy_J": -6297729.8514665365,
+   "mean_ground_power_W": -298641.2199245904
+  }
+ ],
+ "side_by_side": [
+  {
+   "mode": "PilotHover",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 10.21,
+    "vortex": 10.21,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -28416.56876543008,
+    "vortex": -28416.56876543008,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "motor_electrical_energy_J": {
+    "tables": -28412.055441625907,
+    "vortex": -28412.055441625907,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "mean_ground_power_W": {
+    "tables": -2783.2094775151886,
+    "vortex": -2783.2094775151886,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "height_m_mean": {
+    "tables": 10.234076078121479,
+    "vortex": 10.234076078121479,
+    "diff": 0.0
+   },
+   "speed_m_s_mean": {
+    "tables": 0.27620020207438045,
+    "vortex": 0.27620020207438045,
+    "diff": 0.0
+   },
+   "tension_N_mean": {
+    "tables": 4696.6429211176355,
+    "vortex": 4696.6429211176355,
+    "diff": 0.0
+   },
+   "aero_force_N_mean": {
+    "tables": 3090.8882028665107,
+    "vortex": 3090.8882028665107,
+    "diff": 0.0
+   },
+   "thrust_sum_N_mean": {
+    "tables": 0.0,
+    "vortex": 0.0,
+    "diff": 0.0
+   }
+  },
+  {
+   "mode": "Perched",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 2.74,
+    "vortex": 2.74,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -26089.168842571802,
+    "vortex": -26089.168842571802,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "motor_electrical_energy_J": {
+    "tables": -26028.023412523613,
+    "vortex": -26028.023412523613,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "mean_ground_power_W": {
+    "tables": -9521.594468091898,
+    "vortex": -9521.594468091898,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "height_m_mean": {
+    "tables": 10.223722775777182,
+    "vortex": 10.223722775777182,
+    "diff": 0.0
+   },
+   "speed_m_s_mean": {
+    "tables": 0.3981162807099698,
+    "vortex": 0.3981162807099698,
+    "diff": 0.0
+   },
+   "tension_N_mean": {
+    "tables": 4986.003694661458,
+    "vortex": 4986.003694661458,
+    "diff": 0.0
+   },
+   "aero_force_N_mean": {
+    "tables": 3064.365547994266,
+    "vortex": 3064.365547994266,
+    "diff": 0.0
+   },
+   "thrust_sum_N_mean": {
+    "tables": 445.98193359375,
+    "vortex": 445.98193359375,
+    "diff": 0.0
+   }
+  },
+  {
+   "mode": "HoverAscend",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 4.87,
+    "vortex": 4.87,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -2150254.156434542,
+    "vortex": -2150254.156434542,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "motor_electrical_energy_J": {
+    "tables": -2082293.125896205,
+    "vortex": -2082293.125896205,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "mean_ground_power_W": {
+    "tables": -441530.62760462874,
+    "vortex": -441530.62760462874,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "height_m_mean": {
+    "tables": 10.491824821189597,
+    "vortex": 10.491824821189597,
+    "diff": 0.0
+   },
+   "speed_m_s_mean": {
+    "tables": 0.44761253290742403,
+    "vortex": 0.44761253290742403,
+    "diff": 0.0
+   },
+   "tension_N_mean": {
+    "tables": 12617.947934751157,
+    "vortex": 12617.947934751157,
+    "diff": 0.0
+   },
+   "aero_force_N_mean": {
+    "tables": 3309.4886431796303,
+    "vortex": 3309.4886431796303,
+    "diff": 0.0
+   },
+   "thrust_sum_N_mean": {
+    "tables": 13181.182042803082,
+    "vortex": 13181.182042803082,
+    "diff": 0.0
+   }
+  },
+  {
+   "mode": "HoverPayOut",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 258.67,
+    "vortex": 258.67,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -151483174.68054447,
+    "vortex": -151483174.68054447,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "motor_electrical_energy_J": {
+    "tables": -146267419.5265022,
+    "vortex": -146267419.5265022,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "mean_ground_power_W": {
+    "tables": -585623.2832587638,
+    "vortex": -585623.2832587638,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "height_m_mean": {
+    "tables": 77.7650003941363,
+    "vortex": 77.7650003941363,
+    "diff": 0.0
+   },
+   "speed_m_s_mean": {
+    "tables": 1.6253918631928264,
+    "vortex": 1.6253918631928264,
+    "diff": 0.0
+   },
+   "tension_N_mean": {
+    "tables": 8990.086572831202,
+    "vortex": 8990.086572831202,
+    "diff": 0.0
+   },
+   "aero_force_N_mean": {
+    "tables": 2510.988577129809,
+    "vortex": 2510.988577129809,
+    "diff": 0.0
+   },
+   "thrust_sum_N_mean": {
+    "tables": 21395.810037079442,
+    "vortex": 21395.810037079442,
+    "diff": 0.0
+   }
+  },
+  {
+   "mode": "HoverPrepTransformGsUp",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 10.02,
+    "vortex": 10.02,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -6335748.715673685,
+    "vortex": -6335748.715673685,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "motor_electrical_energy_J": {
+    "tables": -6102379.230181366,
+    "vortex": -6102379.230181366,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "mean_ground_power_W": {
+    "tables": -632310.251065238,
+    "vortex": -632310.251065238,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "height_m_mean": {
+    "tables": 149.04416685837967,
+    "vortex": 149.04416685837967,
+    "diff": 0.0
+   },
+   "speed_m_s_mean": {
+    "tables": 0.04142816007346995,
+    "vortex": 0.04142816007346995,
+    "diff": 0.0
+   },
+   "tension_N_mean": {
+    "tables": 9139.708420973559,
+    "vortex": 9139.708420973559,
+    "diff": 0.0
+   },
+   "aero_force_N_mean": {
+    "tables": 3417.7965906244062,
+    "vortex": 3417.7965906244062,
+    "diff": 0.0
+   },
+   "thrust_sum_N_mean": {
+    "tables": 22487.396341959637,
+    "vortex": 22487.396341959637,
+    "diff": 0.0
+   }
+  },
+  {
+   "mode": "HoverTransformGsUp",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 67.95,
+    "vortex": 67.95,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -43146342.70259774,
+    "vortex": -43146342.70259774,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "motor_electrical_energy_J": {
+    "tables": -41550819.71191427,
+    "vortex": -41550819.71191427,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "mean_ground_power_W": {
+    "tables": -634971.9308697239,
+    "vortex": -634971.9308697239,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "height_m_mean": {
+    "tables": 150.12273634525766,
+    "vortex": 150.12273634525766,
+    "diff": 0.0
+   },
+   "speed_m_s_mean": {
+    "tables": 0.19967457075369752,
+    "vortex": 0.19967457075369752,
+    "diff": 0.0
+   },
+   "tension_N_mean": {
+    "tables": 9170.859223661368,
+    "vortex": 9170.859223661368,
+    "diff": 0.0
+   },
+   "aero_force_N_mean": {
+    "tables": 3362.5739502593824,
+    "vortex": 3362.5739502593824,
+    "diff": 0.0
+   },
+   "thrust_sum_N_mean": {
+    "tables": 22553.518669782366,
+    "vortex": 22553.518669782366,
+    "diff": 0.0
+   }
+  },
+  {
+   "mode": "HoverFullLength",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 32.13,
+    "vortex": 32.13,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -20084492.485109597,
+    "vortex": -20084492.485109597,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "motor_electrical_energy_J": {
+    "tables": -19350903.39790994,
+    "vortex": -19350903.39790994,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "mean_ground_power_W": {
+    "tables": -625100.9176815934,
+    "vortex": -625100.9176815934,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "height_m_mean": {
+    "tables": 133.8315239423587,
+    "vortex": 133.8315239423587,
+    "diff": 0.0
+   },
+   "speed_m_s_mean": {
+    "tables": 2.2176453395805424,
+    "vortex": 2.2176453395805424,
+    "diff": 0.0
+   },
+   "tension_N_mean": {
+    "tables": 9208.289776837384,
+    "vortex": 9208.289776837384,
+    "diff": 0.0
+   },
+   "aero_force_N_mean": {
+    "tables": 3609.8088434100223,
+    "vortex": 3609.8088434100223,
+    "diff": 0.0
+   },
+   "thrust_sum_N_mean": {
+    "tables": 22329.430800494025,
+    "vortex": 22329.430800494025,
+    "diff": 0.0
+   }
+  },
+  {
+   "mode": "HoverAccel",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 4.73,
+    "vortex": 5.0200000000000005,
+    "diff": 0.29000000000000004,
+    "rel": 0.0613107822410148
+   },
+   "ground_energy_J": {
+    "tables": -4275798.677815199,
+    "vortex": -4011452.934330672,
+    "diff": 264345.7434845269,
+    "rel": 0.061823711405327296
+   },
+   "motor_electrical_energy_J": {
+    "tables": -4056035.915206909,
+    "vortex": -3827408.7116232216,
+    "diff": 228627.20358368754,
+    "rel": 0.05636715462171263
+   },
+   "mean_ground_power_W": {
+    "tables": -903974.3504894711,
+    "vortex": -799094.2100260302,
+    "diff": 104880.14046344091,
+    "rel": 0.1160211464038243
+   },
+   "height_m_mean": {
+    "tables": 140.88117309570313,
+    "vortex": 137.75191204364484,
+    "diff": -3.129261052058297
+   },
+   "speed_m_s_mean": {
+    "tables": 7.051155432942597,
+    "vortex": 4.062558574772137,
+    "diff": -2.9885968581704603
+   },
+   "tension_N_mean": {
+    "tables": 8776.060654296874,
+    "vortex": 11832.034405048076,
+    "diff": 3055.973750751202
+   },
+   "aero_force_N_mean": {
+    "tables": 6919.595319655531,
+    "vortex": 16945.805643306692,
+    "diff": 10026.210323651161
+   },
+   "thrust_sum_N_mean": {
+    "tables": 25136.950303297777,
+    "vortex": 23740.948658130786,
+    "diff": -1396.0016451669908
+   }
+  },
+  {
+   "mode": "TransIn",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 7.41,
+    "vortex": 8.18,
+    "diff": 0.7699999999999996,
+    "rel": 0.10391363022941964
+   },
+   "ground_energy_J": {
+    "tables": -7726650.450255811,
+    "vortex": -8310950.686653197,
+    "diff": -584300.2363973856,
+    "rel": -0.07562141450025617
+   },
+   "motor_electrical_energy_J": {
+    "tables": -7275926.681292862,
+    "vortex": -7837049.891800135,
+    "diff": -561123.2105072737,
+    "rel": -0.07712051468989893
+   },
+   "mean_ground_power_W": {
+    "tables": -1042732.8542855346,
+    "vortex": -1016008.6414001463,
+    "diff": 26724.21288538829,
+    "rel": 0.025629012048056482
+   },
+   "height_m_mean": {
+    "tables": 221.5636877762644,
+    "vortex": 214.1120581569442,
+    "diff": -7.451629619320215
+   },
+   "speed_m_s_mean": {
+    "tables": 25.051385201522084,
+    "vortex": 22.9099837243533,
+    "diff": -2.1414014771687846
+   },
+   "tension_N_mean": {
+    "tables": 7101.844732987253,
+    "vortex": 10400.127787027015,
+    "diff": 3298.2830540397617
+   },
+   "aero_force_N_mean": {
+    "tables": 21489.640599867205,
+    "vortex": 23957.383479438544,
+    "diff": 2467.7428795713386
+   },
+   "thrust_sum_N_mean": {
+    "tables": 20025.510710887418,
+    "vortex": 20360.842476981026,
+    "diff": 335.33176609360817
+   }
+  },
+  {
+   "mode": "CrosswindNormal",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 421.28000000000003,
+    "vortex": 420.22,
+    "diff": -1.0600000000000023,
+    "rel": -0.0025161412837068037
+   },
+   "ground_energy_J": {
+    "tables": 19886953.19351861,
+    "vortex": 34500875.772904664,
+    "diff": 14613922.579386055,
+    "rel": 0.7348497498424698
+   },
+   "motor_electrical_energy_J": {
+    "tables": 23124700.745466918,
+    "vortex": 38237515.24535534,
+    "diff": 15112814.49988842,
+    "rel": 0.6535355707403457
+   },
+   "mean_ground_power_W": {
+    "tables": 47206.02258241219,
+    "vortex": 82101.93654015673,
+    "diff": 34895.913957744546,
+    "rel": 0.7392258879007085
+   },
+   "height_m_mean": {
+    "tables": 230.85699299946745,
+    "vortex": 232.78337410219956,
+    "diff": 1.9263811027321083
+   },
+   "speed_m_s_mean": {
+    "tables": 46.2298998426779,
+    "vortex": 46.31401777977516,
+    "diff": 0.08411793709726112
+   },
+   "tension_N_mean": {
+    "tables": 84334.29587804417,
+    "vortex": 84020.7475386165,
+    "diff": -313.5483394276671
+   },
+   "aero_force_N_mean": {
+    "tables": 90181.18401182006,
+    "vortex": 89998.68095664064,
+    "diff": -182.50305517941888
+   },
+   "thrust_sum_N_mean": {
+    "tables": -2995.67819078094,
+    "vortex": -3664.939580425411,
+    "diff": -669.2613896444709
+   }
+  },
+  {
+   "mode": "CrosswindPrepTransOut",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 95.02,
+    "vortex": 92.88,
+    "diff": -2.1400000000000006,
+    "rel": -0.022521574405388347
+   },
+   "ground_energy_J": {
+    "tables": 1926043.8659394383,
+    "vortex": 5392016.051436424,
+    "diff": 3465972.185496986,
+    "rel": 1.7995292042875872
+   },
+   "motor_electrical_energy_J": {
+    "tables": 3210117.653177619,
+    "vortex": 6649383.691853315,
+    "diff": 3439266.0386756957,
+    "rel": 1.071383173532985
+   },
+   "mean_ground_power_W": {
+    "tables": 20269.87861439106,
+    "vortex": 58053.5750585317,
+    "diff": 37783.696444140645,
+    "rel": 1.8640317074871506
+   },
+   "height_m_mean": {
+    "tables": 215.16712254035372,
+    "vortex": 218.3034088709021,
+    "diff": 3.136286330548387
+   },
+   "speed_m_s_mean": {
+    "tables": 44.63241514913184,
+    "vortex": 44.79323980985802,
+    "diff": 0.16082466072618473
+   },
+   "tension_N_mean": {
+    "tables": 68348.30482034122,
+    "vortex": 71371.77857442877,
+    "diff": 3023.4737540875503
+   },
+   "aero_force_N_mean": {
+    "tables": 73838.62052621218,
+    "vortex": 76692.99491579714,
+    "diff": 2854.374389584962
+   },
+   "thrust_sum_N_mean": {
+    "tables": -2704.691850827519,
+    "vortex": -3428.844731904406,
+    "diff": -724.1528810768873
+   }
+  },
+  {
+   "mode": "HoverTransOut",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 12.02,
+    "vortex": 12.02,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -6987400.770697296,
+    "vortex": -6144361.373114079,
+    "diff": 843039.3975832164,
+    "rel": 0.12065135881694772
+   },
+   "motor_electrical_energy_J": {
+    "tables": -6737639.722383022,
+    "vortex": -5938100.480237424,
+    "diff": 799539.2421455979,
+    "rel": 0.11866755645741332
+   },
+   "mean_ground_power_W": {
+    "tables": -581314.5399914556,
+    "vortex": -511178.1508414376,
+    "diff": 70136.38915001805,
+    "rel": 0.12065135881694777
+   },
+   "height_m_mean": {
+    "tables": 149.75792337636477,
+    "vortex": 148.47840155929816,
+    "diff": -1.279521817066609
+   },
+   "speed_m_s_mean": {
+    "tables": 8.341648770359852,
+    "vortex": 6.960594414616713,
+    "diff": -1.3810543557431387
+   },
+   "tension_N_mean": {
+    "tables": 9411.759662565637,
+    "vortex": 11193.474073066087,
+    "diff": 1781.71441050045
+   },
+   "aero_force_N_mean": {
+    "tables": 7093.567281003277,
+    "vortex": 14083.395226028679,
+    "diff": 6989.827945025402
+   },
+   "thrust_sum_N_mean": {
+    "tables": 19512.468716221472,
+    "vortex": 17319.92731066673,
+    "diff": -2192.541405554741
+   }
+  },
+  {
+   "mode": "HoverPrepTransformGsDown",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 122.64,
+    "vortex": 101.75,
+    "diff": -20.89,
+    "rel": -0.17033594259621657
+   },
+   "ground_energy_J": {
+    "tables": -78200983.60742977,
+    "vortex": -65413731.40779248,
+    "diff": 12787252.199637294,
+    "rel": 0.16351779235705666
+   },
+   "motor_electrical_energy_J": {
+    "tables": -75295230.40158165,
+    "vortex": -62961765.78068519,
+    "diff": 12333464.620896459,
+    "rel": 0.16380140621280817
+   },
+   "mean_ground_power_W": {
+    "tables": -637646.6373730412,
+    "vortex": -642886.7951625796,
+    "diff": -5240.157789538382,
+    "rel": -0.008217965064673809
+   },
+   "height_m_mean": {
+    "tables": 146.86435467479674,
+    "vortex": 146.52972023921004,
+    "diff": -0.33463443558670747
+   },
+   "speed_m_s_mean": {
+    "tables": 2.0045100583208653,
+    "vortex": 2.032421613929866,
+    "diff": 0.027911555609000605
+   },
+   "tension_N_mean": {
+    "tables": 9225.218102134146,
+    "vortex": 9234.155820962267,
+    "diff": 8.937718828121433
+   },
+   "aero_force_N_mean": {
+    "tables": 3114.3940630763013,
+    "vortex": 3185.5394542647164,
+    "diff": 71.14539118841503
+   },
+   "thrust_sum_N_mean": {
+    "tables": 22622.889508647302,
+    "vortex": 22632.68631568322,
+    "diff": 9.796807035916572
+   }
+  },
+  {
+   "mode": "HoverTransformGsDown",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 66.84,
+    "vortex": 66.83,
+    "diff": -0.010000000000005116,
+    "rel": -0.0001496110113705134
+   },
+   "ground_energy_J": {
+    "tables": -42628170.7414583,
+    "vortex": -42612589.180745125,
+    "diff": 15581.560713171959,
+    "rel": 0.0003655226213593541
+   },
+   "motor_electrical_energy_J": {
+    "tables": -41045344.91956687,
+    "vortex": -41030658.923534214,
+    "diff": 14685.99603265524,
+    "rel": 0.0003577993085801607
+   },
+   "mean_ground_power_W": {
+    "tables": -637764.3737501241,
+    "vortex": -637626.6524127657,
+    "diff": 137.72133735846728,
+    "rel": 0.00021594391757672317
+   },
+   "height_m_mean": {
+    "tables": 149.33599599202475,
+    "vortex": 149.8980659303211,
+    "diff": 0.5620699382963608
+   },
+   "speed_m_s_mean": {
+    "tables": 0.36965793693546434,
+    "vortex": 0.36734944451801416,
+    "diff": -0.002308492417450181
+   },
+   "tension_N_mean": {
+    "tables": 9325.483148484003,
+    "vortex": 9306.445158458891,
+    "diff": -19.037990025111867
+   },
+   "aero_force_N_mean": {
+    "tables": 3459.550179624639,
+    "vortex": 3456.941464828488,
+    "diff": -2.608714796151162
+   },
+   "thrust_sum_N_mean": {
+    "tables": 22618.665842249775,
+    "vortex": 22614.59291850657,
+    "diff": -4.072923743206047
+   }
+  },
+  {
+   "mode": "HoverReelIn",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 297.82,
+    "vortex": 297.82,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -166998181.26746804,
+    "vortex": -166998075.33999616,
+    "diff": 105.92747187614441,
+    "rel": 6.343031467300149e-07
+   },
+   "motor_electrical_energy_J": {
+    "tables": -161472795.70428365,
+    "vortex": -161472702.37843537,
+    "diff": 93.32584828138351,
+    "rel": 5.779663866865699e-07
+   },
+   "mean_ground_power_W": {
+    "tables": -560735.2805972333,
+    "vortex": -560734.9249210804,
+    "diff": 0.3556761529762298,
+    "rel": 6.343031467493945e-07
+   },
+   "height_m_mean": {
+    "tables": 70.26248570882899,
+    "vortex": 70.27994117634478,
+    "diff": 0.01745546751578786
+   },
+   "speed_m_s_mean": {
+    "tables": 1.403107180743107,
+    "vortex": 1.4030360032353697,
+    "diff": -7.117750773733e-05
+   },
+   "tension_N_mean": {
+    "tables": 9301.646958901849,
+    "vortex": 9298.067904169811,
+    "diff": -3.579054732037548
+   },
+   "aero_force_N_mean": {
+    "tables": 4412.308830565136,
+    "vortex": 4412.13962307076,
+    "diff": -0.16920749437667837
+   },
+   "thrust_sum_N_mean": {
+    "tables": 20806.70094889323,
+    "vortex": 20807.371534016926,
+    "diff": 0.6705851236947638
+   }
+  },
+  {
+   "mode": "HoverDescend",
+   "same_mode": true,
+   "duration_s": {
+    "tables": 21.67,
+    "vortex": 21.67,
+    "diff": 0.0,
+    "rel": 0.0
+   },
+   "ground_energy_J": {
+    "tables": -6471494.783741176,
+    "vortex": -6471555.235765874,
+    "diff": -60.452024698257446,
+    "rel": -9.34127689481194e-06
+   },
+   "motor_electrical_energy_J": {
+    "tables": -6297674.103271127,
+    "vortex": -6297729.8514665365,
+    "diff": -55.74819540977478,
+    "rel": -8.852188045236916e-06
+   },
+   "mean_ground_power_W": {
+    "tables": -298638.4302603219,
+    "vortex": -298641.2199245904,
+    "diff": -2.7896642684936523,
+    "rel": -9.341276894811942e-06
+   },
+   "height_m_mean": {
+    "tables": 10.339412182301015,
+    "vortex": 10.339113452217795,
+    "diff": -0.0002987300832195672
+   },
+   "speed_m_s_mean": {
+    "tables": 0.08445521151292963,
+    "vortex": 0.08355958151804244,
+    "diff": -0.0008956299948871954
+   },
+   "tension_N_mean": {
+    "tables": 14279.262545748874,
+    "vortex": 14442.120356889205,
+    "diff": 162.85781114033125
+   },
+   "aero_force_N_mean": {
+    "tables": 3177.58557649973,
+    "vortex": 3180.6001534130187,
+    "diff": 3.0145769132886926
+   },
+   "thrust_sum_N_mean": {
+    "tables": 11976.063985506693,
+    "vortex": 12428.766497072966,
+    "diff": 452.70251156627273
+   }
+  }
+ ],
+ "tables_account_check": {
+  "PilotHover": {
+   "trajectory_J": -28416.56876543008,
+   "account_J": -28416.56876543008,
+   "diff_J": 0.0
+  },
+  "Perched": {
+   "trajectory_J": -26089.168842571802,
+   "account_J": -26089.168842571817,
+   "diff_J": 1.4551915228366852e-11
+  },
+  "HoverAscend": {
+   "trajectory_J": -2150254.156434542,
+   "account_J": -2150254.1564345425,
+   "diff_J": 4.656612873077393e-10
+  },
+  "HoverPayOut": {
+   "trajectory_J": -151483174.68054447,
+   "account_J": -151483174.6805447,
+   "diff_J": 2.384185791015625e-07
+  },
+  "HoverPrepTransformGsUp": {
+   "trajectory_J": -6335748.715673685,
+   "account_J": -6335748.715673689,
+   "diff_J": 3.725290298461914e-09
+  },
+  "HoverTransformGsUp": {
+   "trajectory_J": -43146342.70259774,
+   "account_J": -43146342.70259693,
+   "diff_J": -8.046627044677734e-07
+  },
+  "HoverFullLength": {
+   "trajectory_J": -20084492.485109597,
+   "account_J": -20084492.48510893,
+   "diff_J": -6.668269634246826e-07
+  },
+  "HoverAccel": {
+   "trajectory_J": -4275798.677815199,
+   "account_J": -4275798.677815232,
+   "diff_J": 3.3527612686157227e-08
+  },
+  "TransIn": {
+   "trajectory_J": -7726650.450255811,
+   "account_J": -7726650.450255542,
+   "diff_J": -2.691522240638733e-07
+  },
+  "CrosswindNormal": {
+   "trajectory_J": 19886953.19351861,
+   "account_J": 19886953.193517957,
+   "diff_J": 6.51925802230835e-07
+  },
+  "CrosswindPrepTransOut": {
+   "trajectory_J": 1926043.8659394383,
+   "account_J": 1926043.8659402921,
+   "diff_J": -8.537899702787399e-07
+  },
+  "HoverTransOut": {
+   "trajectory_J": -6987400.770697296,
+   "account_J": -6987400.770697613,
+   "diff_J": 3.175809979438782e-07
+  },
+  "HoverPrepTransformGsDown": {
+   "trajectory_J": -78200983.60742977,
+   "account_J": -78200983.60743128,
+   "diff_J": 1.5050172805786133e-06
+  },
+  "HoverTransformGsDown": {
+   "trajectory_J": -42628170.7414583,
+   "account_J": -42628170.74145771,
+   "diff_J": -5.885958671569824e-07
+  },
+  "HoverReelIn": {
+   "trajectory_J": -166998181.26746804,
+   "account_J": -166998181.26746845,
+   "diff_J": 4.172325134277344e-07
+  },
+  "HoverDescend": {
+   "trajectory_J": -6471494.783741176,
+   "account_J": -6471494.783742825,
+   "diff_J": 1.648440957069397e-06
+  }
+ },
+ "vortex_account_check": {
+  "PilotHover": {
+   "trajectory_J": -28416.56876543008,
+   "account_J": -28416.56876543008,
+   "diff_J": 0.0
+  },
+  "Perched": {
+   "trajectory_J": -26089.168842571802,
+   "account_J": -26089.168842571817,
+   "diff_J": 1.4551915228366852e-11
+  },
+  "HoverAscend": {
+   "trajectory_J": -2150254.156434542,
+   "account_J": -2150254.1564345425,
+   "diff_J": 4.656612873077393e-10
+  },
+  "HoverPayOut": {
+   "trajectory_J": -151483174.68054447,
+   "account_J": -151483174.6805447,
+   "diff_J": 2.384185791015625e-07
+  },
+  "HoverPrepTransformGsUp": {
+   "trajectory_J": -6335748.715673685,
+   "account_J": -6335748.715673689,
+   "diff_J": 3.725290298461914e-09
+  },
+  "HoverTransformGsUp": {
+   "trajectory_J": -43146342.70259774,
+   "account_J": -43146342.70259693,
+   "diff_J": -8.046627044677734e-07
+  },
+  "HoverFullLength": {
+   "trajectory_J": -20084492.485109597,
+   "account_J": -20084492.48510893,
+   "diff_J": -6.668269634246826e-07
+  },
+  "HoverAccel": {
+   "trajectory_J": -4011452.934330672,
+   "account_J": -4011452.9343307335,
+   "diff_J": 6.146728992462158e-08
+  },
+  "TransIn": {
+   "trajectory_J": -8310950.686653197,
+   "account_J": -8310950.686653046,
+   "diff_J": -1.5087425708770752e-07
+  },
+  "CrosswindNormal": {
+   "trajectory_J": 34500875.772904664,
+   "account_J": 34500875.77290383,
+   "diff_J": 8.344650268554688e-07
+  },
+  "CrosswindPrepTransOut": {
+   "trajectory_J": 5392016.051436424,
+   "account_J": 5392016.051436122,
+   "diff_J": 3.026798367500305e-07
+  },
+  "HoverTransOut": {
+   "trajectory_J": -6144361.373114079,
+   "account_J": -6144361.373113836,
+   "diff_J": -2.430751919746399e-07
+  },
+  "HoverPrepTransformGsDown": {
+   "trajectory_J": -65413731.40779248,
+   "account_J": -65413731.407792345,
+   "diff_J": -1.341104507446289e-07
+  },
+  "HoverTransformGsDown": {
+   "trajectory_J": -42612589.180745125,
+   "account_J": -42612589.18074489,
+   "diff_J": -2.384185791015625e-07
+  },
+  "HoverReelIn": {
+   "trajectory_J": -166998075.33999616,
+   "account_J": -166998075.33999753,
+   "diff_J": 1.3709068298339844e-06
+  },
+  "HoverDescend": {
+   "trajectory_J": -6471555.235765874,
+   "account_J": -6471555.235766286,
+   "diff_J": 4.116445779800415e-07
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "what": "Cycle-energy model results of the table-based flight, transcribed by the paper-2 session from the repository contract docs/tasks/OF-0010-platform20261022/contract.zh.md (branch task/of-0006-accel-20261001, read 2026-11-06 at a8e31326). Batch 1: revision 18 addendum 2 (table), confirmed number by number by the official receipts node1-ec-* (code 22060a95) in addendum 4. Batch 2: revision 18 addendum 6, preview only (not yet the official receipts). L30 model check: addendum 4.",
+ "units": {"V": "m/s (uniform wind; batch 2: at 21 m above ground)", "P": "kW", "loop": "s", "E": "MJ", "T": "s", "E_oh": "MJ", "T_oh": "s", "T_star": "h"},
+ "batch1": [
+  {"V": 6, "loops": 18, "P": -243.0, "loop": 22.09, "E": -651.2, "T": 419.7, "E_oh": -549.2, "T_oh": 949.1, "T_star": null},
+  {"V": 7, "loops": 19, "P": -166.9, "loop": 21.08, "E": -619.7, "T": 421.1, "E_oh": -549.5, "T_oh": 971.9, "T_star": null},
+  {"V": 8, "loops": 21, "P": -93.6, "loop": 19.77, "E": -585.8, "T": 421.6, "E_oh": -546.3, "T_oh": 984.9, "T_star": null},
+  {"V": 9, "loops": 22, "P": -17.6, "loop": 18.40, "E": -547.4, "T": 422.0, "E_oh": -540.0, "T_oh": 986.5, "T_star": null},
+  {"V": 10, "loops": 23, "P": 56.6, "loop": 17.73, "E": -514.7, "T": 421.3, "E_oh": -538.6, "T_oh": 1014.7, "T_star": 2.64},
+  {"V": 11, "loops": 24, "P": 133.2, "loop": 17.25, "E": -468.8, "T": 422.5, "E_oh": -525.1, "T_oh": 1009.2, "T_star": 1.10},
+  {"V": 12, "loops": 23, "P": 201.0, "loop": 17.69, "E": -427.7, "T": 428.6, "E_oh": -513.9, "T_oh": 984.2, "T_star": 0.71},
+  {"V": 13, "loops": 23, "P": 241.2, "loop": 18.27, "E": -400.5, "T": 437.5, "E_oh": -506.1, "T_oh": 963.3, "T_star": 0.58},
+  {"V": 14, "loops": 22, "P": 259.9, "loop": 19.22, "E": -389.1, "T": 438.3, "E_oh": -503.0, "T_oh": 939.9, "T_star": 0.54}
+ ],
+ "batch2_preview": [
+  {"run": "s7-w06", "shear": 0.142857, "rho": 1.026, "V": 6, "loops": 22, "P": -68.32, "E_oh": -547.22, "T_star": null},
+  {"run": "s7-w08", "shear": 0.142857, "rho": 1.026, "V": 8, "loops": 23, "P": 130.85, "E_oh": -529.15, "T_star": 1.12},
+  {"run": "s7-w10", "shear": 0.142857, "rho": 1.026, "V": 10, "loops": 20, "P": 249.73, "E_oh": -498.18, "T_star": 0.55},
+  {"run": "s20-w06", "shear": 0.2, "rho": 1.026, "V": 6, "loops": 23, "P": 14.04, "E_oh": -543.64, "T_star": 10.76},
+  {"run": "s20-w08", "shear": 0.2, "rho": 1.026, "V": 8, "loops": 21, "P": 214.17, "E_oh": -504.58, "T_star": 0.65},
+  {"run": "s20-w10", "shear": 0.2, "rho": 1.026, "V": 10, "loops": 18, "P": 253.91, "E_oh": -485.63, "T_star": 0.53},
+  {"run": "rho1225", "shear": 0.0, "rho": 1.225, "V": 10, "loops": 23, "P": 102.10, "E_oh": -478.76, "T_star": 1.30}
+ ],
+ "check_L30": {"periods": 278906, "crosswind_periods": 180128, "crosswind_s": 1801.3, "E_sim_MJ": -431.821, "E_pred_MJ": -436.564, "diff_MJ": 4.744, "bound_MJ": 2.041, "P_L30_kW": 56.683, "loops_L30": 101, "verdict": "failed",
+  "by_mode_MJ": {"CrosswindPrepTransOut": 1.029, "HoverPrepTransformGsDown": 4.123, "HoverTransOut": 0.163, "incomplete_loops": -0.747},
+  "shorter_s": {"CrosswindPrepTransOut": 20.5, "HoverPrepTransformGsDown": 6.4}},
+ "wind_direction_10ms": {"P_kW": [56.63, 56.65], "T_star_h": 2.64}
+}
