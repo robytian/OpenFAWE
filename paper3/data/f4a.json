@@ -1,0 +1,151 @@
+{
+ "what": "OF-0011 revision 7 addendum 22: F4a-R', the FAST.Farm run in f4b-r87/ref2-still replayed through our farm-level MoorDyn-C",
+ "inputs": {
+  "SharedMooring2.dat": "52a1c338b8b56926b15b6648ed91505afc5f0b8a5bade1fb3f331a8655d7f492",
+  "FAST.Farm.fstf": "3c7a42de6803d35d820fa622dd104b76ae41a581a10029ce7e50c5e1ca10e5ca",
+  "FAST.Farm.T1.out": "99ea76edbb598bf2689f521d1c58dcca61edc556fc643880b96b6d0fbea8f1ff",
+  "FAST.Farm.T2.out": "55eccb9db6342f7475c48e96c510ced5583ec47b5527e2bb859d558f2fb37b29",
+  "FAST.Farm.FarmMD.MD.out": "a524d8cc8b84cfc8012f2211b6839e7a2a195474e68c0fdf04d760d08575647a"
+ },
+ "samples": 12000,
+ "dt_s": 0.05,
+ "turbine_positions": {
+  "1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "2": [
+   1600.0,
+   0.0,
+   0.0
+  ]
+ },
+ "checks": {
+  "a_t0": {
+   "worst": 9.653435288845382e-05,
+   "bound": 0.005,
+   "passed": true
+  },
+  "b_run": {
+   "worst": 0.0011367696402514286,
+   "bound": 0.01,
+   "passed": true
+  }
+ },
+ "channels": {
+  "ANCHTEN1": {
+   "t0_ours": 2711116.0372972246,
+   "t0_fast_farm": 2711196.6,
+   "t0_relative": 2.9714814032839664e-05,
+   "max_abs_difference_N": 1164.521377693396,
+   "mean_fast_farm_N": 2701017.7054083333,
+   "max_relative_to_mean": 0.0004311417046106873,
+   "rms_relative_to_mean": 4.011552070646571e-05
+  },
+  "ANCHTEN2": {
+   "t0_ours": 2519874.9518172555,
+   "t0_fast_farm": 2519868.9,
+   "t0_relative": 2.4016397264001747e-06,
+   "max_abs_difference_N": 259.89148164354265,
+   "mean_fast_farm_N": 2503443.067725,
+   "max_relative_to_mean": 0.00010381361773076734,
+   "rms_relative_to_mean": 2.5823820091992162e-05
+  },
+  "ANCHTEN3": {
+   "t0_ours": 2715688.2105187075,
+   "t0_fast_farm": 2715675.9,
+   "t0_relative": 4.533132509521623e-06,
+   "max_abs_difference_N": 1258.554729171563,
+   "mean_fast_farm_N": 2694178.6539749997,
+   "max_relative_to_mean": 0.0004671385571683182,
+   "rms_relative_to_mean": 3.714930965083481e-05
+  },
+  "ANCHTEN4": {
+   "t0_ours": 3037687.009586194,
+   "t0_fast_farm": 3037687.2,
+   "t0_relative": 6.268380961732872e-08,
+   "max_abs_difference_N": 2266.557484783232,
+   "mean_fast_farm_N": 1993858.214125,
+   "max_relative_to_mean": 0.0011367696402514286,
+   "rms_relative_to_mean": 0.00031772963960840736
+  },
+  "FAIRTEN1": {
+   "t0_ours": 2708983.9945724993,
+   "t0_fast_farm": 2709036.3,
+   "t0_relative": 1.9307761767722513e-05,
+   "max_abs_difference_N": 1099.5274726878852,
+   "mean_fast_farm_N": 2698736.0802833335,
+   "max_relative_to_mean": 0.00040742311955619184,
+   "rms_relative_to_mean": 3.824397583521504e-05
+  },
+  "FAIRTEN2": {
+   "t0_ours": 2520029.9463575124,
+   "t0_fast_farm": 2520037.4,
+   "t0_relative": 2.9577507411302468e-06,
+   "max_abs_difference_N": 336.9414112842642,
+   "mean_fast_farm_N": 2502401.5389,
+   "max_relative_to_mean": 0.0001346472202987759,
+   "rms_relative_to_mean": 2.706669200010607e-05
+  },
+  "FAIRTEN3": {
+   "t0_ours": 2717854.1689415015,
+   "t0_fast_farm": 2717828.5,
+   "t0_relative": 9.444650941561627e-06,
+   "max_abs_difference_N": 1333.4588619708084,
+   "mean_fast_farm_N": 2696222.796366667,
+   "max_relative_to_mean": 0.0004945655321094866,
+   "rms_relative_to_mean": 3.8581366597524e-05
+  },
+  "FAIRTEN4": {
+   "t0_ours": 3059660.075645197,
+   "t0_fast_farm": 3059672.2,
+   "t0_relative": 3.962631945671621e-06,
+   "max_abs_difference_N": 2281.206553572323,
+   "mean_fast_farm_N": 2015861.6003416665,
+   "max_relative_to_mean": 0.0011316285568343004,
+   "rms_relative_to_mean": 0.0003142680144027652
+  },
+  "FAIRTEN5": {
+   "t0_ours": 3029820.307264113,
+   "t0_fast_farm": 3029847.3,
+   "t0_relative": 8.908942667488993e-06,
+   "max_abs_difference_N": 2080.5504562566057,
+   "mean_fast_farm_N": 2015890.4472083333,
+   "max_relative_to_mean": 0.0010320751602041745,
+   "rms_relative_to_mean": 0.00029124996739754064
+  },
+  "FAIRTEN6": {
+   "t0_ours": 942040.8837849679,
+   "t0_fast_farm": 942118.19,
+   "t0_relative": 8.205575038520785e-05,
+   "max_abs_difference_N": 2086.770842279773,
+   "mean_fast_farm_N": 1978860.3026658332,
+   "max_relative_to_mean": 0.001054531661213562,
+   "rms_relative_to_mean": 0.0003128012781618073
+  },
+  "FAIRTEN7": {
+   "t0_ours": 928336.8349524793,
+   "t0_fast_farm": 928426.46,
+   "t0_relative": 9.653435288845382e-05,
+   "max_abs_difference_N": 2225.1747043044306,
+   "mean_fast_farm_N": 1978633.0586391669,
+   "max_relative_to_mean": 0.0011246020046965283,
+   "rms_relative_to_mean": 0.00032417880827230905
+  }
+ },
+ "clump_positions_t0_ours": {
+  "2": [
+   221.03339825634785,
+   -0.12624838886612985,
+   -73.85629803958388
+  ],
+  "3": [
+   1419.3460457758117,
+   -0.2107338770430595,
+   -69.54536939635777
+  ]
+ },
+ "passed": true,
+ "case": "f4b-r87/ref2-still"
+}

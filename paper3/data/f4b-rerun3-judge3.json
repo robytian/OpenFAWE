@@ -1,0 +1,752 @@
+{
+ "what": "OF-0011 rev 6 add 88: F4b, ours with ElastoDyn's total mass and FAST.Farm's start",
+ "variants": {
+  "still": {
+   "motions": {
+    "T1_PtfmSurge": {
+     "span": 31.237192,
+     "max_abs_difference": 0.012162961351156465,
+     "rel": 0.00038937435065086723,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmSway": {
+     "span": 0.36481914,
+     "max_abs_difference": 0.0010159954384254405,
+     "rel": 0.0027849290978138935,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmHeave": {
+     "span": 0.43099344,
+     "max_abs_difference": 0.0010150377184680037,
+     "rel": 0.0023551117587033428,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmRoll": {
+     "span": 0.5300097500000001,
+     "max_abs_difference": 0.003285817651014669,
+     "rel": 0.006199541897134286,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmPitch": {
+     "span": 7.8416309,
+     "max_abs_difference": 0.02641155862069533,
+     "rel": 0.003368120606224316,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmYaw": {
+     "span": 0.284150000000011,
+     "max_abs_difference": 0.0042441418271153,
+     "rel": 0.014936272486768029,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmSurge": {
+     "span": 31.975271999999997,
+     "max_abs_difference": 0.01185134101139207,
+     "rel": 0.00037064081929911557,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmSway": {
+     "span": 0.48450772,
+     "max_abs_difference": 0.0020900204798161015,
+     "rel": 0.004313699025922851,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmHeave": {
+     "span": 0.5776859780000001,
+     "max_abs_difference": 0.003357806892936188,
+     "rel": 0.005812512369715485,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmRoll": {
+     "span": 0.54103869,
+     "max_abs_difference": 0.003940036560967683,
+     "rel": 0.0072823563892772305,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmPitch": {
+     "span": 8.114049,
+     "max_abs_difference": 0.02690833675545584,
+     "rel": 0.003316265005973694,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmYaw": {
+     "span": 0.70467976,
+     "max_abs_difference": 0.006585811633243566,
+     "rel": 0.00934582204155199,
+     "judged": true,
+     "passed": true
+    }
+   },
+   "tensions": {
+    "ANCHTEN1": {
+     "max_reference_N": 2742350.4,
+     "max_abs_difference_N": 1366.2121281400323,
+     "rel": 0.0004981902123594535,
+     "passed": true
+    },
+    "ANCHTEN2": {
+     "max_reference_N": 2537908.7,
+     "max_abs_difference_N": 569.6302631027065,
+     "rel": 0.00022444868213844984,
+     "passed": true
+    },
+    "ANCHTEN3": {
+     "max_reference_N": 2719095.0,
+     "max_abs_difference_N": 1357.290314808488,
+     "rel": 0.0004991698763038761,
+     "passed": true
+    },
+    "ANCHTEN4": {
+     "max_reference_N": 3037687.2,
+     "max_abs_difference_N": 1812.548681432847,
+     "rel": 0.0005966870721359483,
+     "passed": true
+    },
+    "FAIRTEN1": {
+     "max_reference_N": 2738801.5,
+     "max_abs_difference_N": 1314.169422463514,
+     "rel": 0.0004798337603011806,
+     "passed": true
+    },
+    "FAIRTEN2": {
+     "max_reference_N": 2533772.0,
+     "max_abs_difference_N": 553.5396044137888,
+     "rel": 0.00021846464654822484,
+     "passed": true
+    },
+    "FAIRTEN3": {
+     "max_reference_N": 2720104.4,
+     "max_abs_difference_N": 1313.1038086456247,
+     "rel": 0.00048274022447286386,
+     "passed": true
+    },
+    "FAIRTEN4": {
+     "max_reference_N": 3059672.2,
+     "max_abs_difference_N": 1803.803609360475,
+     "rel": 0.0005895414578595952,
+     "passed": true
+    },
+    "FAIRTEN5": {
+     "max_reference_N": 3029847.3,
+     "max_abs_difference_N": 1651.0181354009546,
+     "rel": 0.0005449179354355432,
+     "passed": true
+    },
+    "FAIRTEN6": {
+     "max_reference_N": 2603273.9,
+     "max_abs_difference_N": 2063.779689753428,
+     "rel": 0.0007927631778405753,
+     "passed": true
+    },
+    "FAIRTEN7": {
+     "max_reference_N": 2588075.4,
+     "max_abs_difference_N": 2161.508732159389,
+     "rel": 0.0008351799689295719,
+     "passed": true
+    }
+   },
+   "surge_period": {
+    "T1": {
+     "fast_farm": 143.18118383376842,
+     "ours": 143.18926622585008,
+     "rel": 5.644870272236702e-05,
+     "passed": true
+    },
+    "T2": {
+     "fast_farm": 143.37044054040737,
+     "ours": 143.36608379518586,
+     "rel": 3.0388029813477324e-05,
+     "passed": true
+    }
+   },
+   "passed": true,
+   "report_only_t0_fairlead": {
+    "FAIRTEN6": {
+     "reference_N": 942118.19,
+     "ours_N": 942031.7912547522
+    },
+    "FAIRTEN7": {
+     "reference_N": 928426.46,
+     "ours_N": 928327.5912449837
+    }
+   }
+  },
+  "waves-wf1": {
+   "motions": {
+    "T1_PtfmSurge": {
+     "span": 37.508099,
+     "max_abs_difference": 0.042077566935881716,
+     "rel": 0.001121826167086786,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmSway": {
+     "span": 0.35073858999999996,
+     "max_abs_difference": 0.0008842333211784709,
+     "rel": 0.002521060831026523,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmHeave": {
+     "span": 4.1922966,
+     "max_abs_difference": 0.009857695678608502,
+     "rel": 0.0023513831723186054,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmRoll": {
+     "span": 0.52648494,
+     "max_abs_difference": 0.0032711754803882165,
+     "rel": 0.0062132365654907745,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmPitch": {
+     "span": 8.087554,
+     "max_abs_difference": 0.027581427719727714,
+     "rel": 0.0034103546906428953,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmYaw": {
+     "span": 0.2070500000000095,
+     "max_abs_difference": 0.002454969230882398,
+     "rel": 0.01185689075528754,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmSurge": {
+     "span": 30.7465155,
+     "max_abs_difference": 0.0920736556747972,
+     "rel": 0.0029946045650212686,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmSway": {
+     "span": 0.47483819,
+     "max_abs_difference": 0.0016703908019551628,
+     "rel": 0.0035178105660691756,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmHeave": {
+     "span": 4.2283057,
+     "max_abs_difference": 0.008893259617861193,
+     "rel": 0.002103267892352531,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmRoll": {
+     "span": 0.54106104,
+     "max_abs_difference": 0.003683085612254111,
+     "rel": 0.006807153611086304,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmPitch": {
+     "span": 8.028215900000001,
+     "max_abs_difference": 0.026059778740214146,
+     "rel": 0.0032460236576614915,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmYaw": {
+     "span": 0.68441153,
+     "max_abs_difference": 0.004864138718346567,
+     "rel": 0.007107037951781097,
+     "judged": true,
+     "passed": true
+    }
+   },
+   "tensions": {
+    "ANCHTEN1": {
+     "max_reference_N": 2869897.1,
+     "max_abs_difference_N": 8488.317722049542,
+     "rel": 0.0029577080383995447,
+     "passed": true
+    },
+    "ANCHTEN2": {
+     "max_reference_N": 2696985.1,
+     "max_abs_difference_N": 9281.055366287474,
+     "rel": 0.0034412705380862034,
+     "passed": true
+    },
+    "ANCHTEN3": {
+     "max_reference_N": 2866664.9,
+     "max_abs_difference_N": 8402.508860365488,
+     "rel": 0.0029311095483694266,
+     "passed": true
+    },
+    "ANCHTEN4": {
+     "max_reference_N": 3306830.2,
+     "max_abs_difference_N": 5138.286649953108,
+     "rel": 0.0015538404874713883,
+     "passed": true
+    },
+    "FAIRTEN1": {
+     "max_reference_N": 2866812.2,
+     "max_abs_difference_N": 8409.8462734879,
+     "rel": 0.0029335183774814055,
+     "passed": true
+    },
+    "FAIRTEN2": {
+     "max_reference_N": 2693104.4,
+     "max_abs_difference_N": 9491.44980567135,
+     "rel": 0.003524352715650886,
+     "passed": true
+    },
+    "FAIRTEN3": {
+     "max_reference_N": 2877510.9,
+     "max_abs_difference_N": 8673.605588220526,
+     "rel": 0.003014273755911933,
+     "passed": true
+    },
+    "FAIRTEN4": {
+     "max_reference_N": 3327583.3,
+     "max_abs_difference_N": 5152.410975338193,
+     "rel": 0.001548394288232602,
+     "passed": true
+    },
+    "FAIRTEN5": {
+     "max_reference_N": 3329746.4,
+     "max_abs_difference_N": 5204.6521229106,
+     "rel": 0.0015630776334529862,
+     "passed": true
+    },
+    "FAIRTEN6": {
+     "max_reference_N": 2460407.6,
+     "max_abs_difference_N": 7811.912435035221,
+     "rel": 0.0031750480835107246,
+     "passed": true
+    },
+    "FAIRTEN7": {
+     "max_reference_N": 2452852.8,
+     "max_abs_difference_N": 7853.734289469197,
+     "rel": 0.0032018775400909495,
+     "passed": true
+    }
+   },
+   "passed": true,
+   "report_only_t0_fairlead": {
+    "FAIRTEN6": {
+     "reference_N": 941798.91,
+     "ours_N": 942031.7912547522
+    },
+    "FAIRTEN7": {
+     "reference_N": 928107.52,
+     "ours_N": 928327.5912449837
+    }
+   },
+   "report_only_reference_Wave1Elev_T1_minus_T2_max_abs_m": 0.0
+  },
+  "waves-wf2": {
+   "motions": {
+    "T1_PtfmSurge": {
+     "span": 37.000327999999996,
+     "max_abs_difference": 0.019502233730178897,
+     "rel": 0.0005270827255958082,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmSway": {
+     "span": 0.35170897999999995,
+     "max_abs_difference": 0.0009383225836443326,
+     "rel": 0.0026678948704816486,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmHeave": {
+     "span": 4.1775692,
+     "max_abs_difference": 0.009920970499185389,
+     "rel": 0.0023748189495425686,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmRoll": {
+     "span": 0.52650788,
+     "max_abs_difference": 0.003223499998385365,
+     "rel": 0.006122415486707179,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmPitch": {
+     "span": 8.0965271,
+     "max_abs_difference": 0.027728417408578565,
+     "rel": 0.0034247297719263567,
+     "judged": true,
+     "passed": true
+    },
+    "T1_PtfmYaw": {
+     "span": 0.20547999999999433,
+     "max_abs_difference": 0.002866074345661218,
+     "rel": 0.013948191287041547,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmSurge": {
+     "span": 28.619776599999998,
+     "max_abs_difference": 0.04809479319280463,
+     "rel": 0.0016804740954129123,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmSway": {
+     "span": 0.52347342,
+     "max_abs_difference": 0.0018049976673257667,
+     "rel": 0.0034481171313832265,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmHeave": {
+     "span": 3.626207,
+     "max_abs_difference": 0.0072570137418814795,
+     "rel": 0.002001268471954712,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmRoll": {
+     "span": 0.54352197,
+     "max_abs_difference": 0.0038493319420754707,
+     "rel": 0.0070822011888046965,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmPitch": {
+     "span": 8.6878624,
+     "max_abs_difference": 0.01825988620209218,
+     "rel": 0.002101769729006318,
+     "judged": true,
+     "passed": true
+    },
+    "T2_PtfmYaw": {
+     "span": 0.68611953,
+     "max_abs_difference": 0.005345062087627639,
+     "rel": 0.007790278302714454,
+     "judged": true,
+     "passed": true
+    }
+   },
+   "tensions": {
+    "ANCHTEN1": {
+     "max_reference_N": 2936915.4,
+     "max_abs_difference_N": 6357.77351814229,
+     "rel": 0.002164779250414326,
+     "passed": true
+    },
+    "ANCHTEN2": {
+     "max_reference_N": 2749024.8,
+     "max_abs_difference_N": 7184.403642512858,
+     "rel": 0.002613437187803056,
+     "passed": true
+    },
+    "ANCHTEN3": {
+     "max_reference_N": 2886560.3,
+     "max_abs_difference_N": 6135.865836848039,
+     "rel": 0.002125666952756206,
+     "passed": true
+    },
+    "ANCHTEN4": {
+     "max_reference_N": 3297191.8,
+     "max_abs_difference_N": 3189.2547808140516,
+     "rel": 0.0009672639549855885,
+     "passed": true
+    },
+    "FAIRTEN1": {
+     "max_reference_N": 2933744.2,
+     "max_abs_difference_N": 6232.849266749807,
+     "rel": 0.002124537397210638,
+     "passed": true
+    },
+    "FAIRTEN2": {
+     "max_reference_N": 2733720.1,
+     "max_abs_difference_N": 7040.170121366158,
+     "rel": 0.002575307589597837,
+     "passed": true
+    },
+    "FAIRTEN3": {
+     "max_reference_N": 2887477.8,
+     "max_abs_difference_N": 6299.155394393019,
+     "rel": 0.002181542450090186,
+     "passed": true
+    },
+    "FAIRTEN4": {
+     "max_reference_N": 3317952.1,
+     "max_abs_difference_N": 3219.0252553317696,
+     "rel": 0.000970184366233548,
+     "passed": true
+    },
+    "FAIRTEN5": {
+     "max_reference_N": 3320173.7,
+     "max_abs_difference_N": 3263.2377284723334,
+     "rel": 0.0009828515081823379,
+     "passed": true
+    },
+    "FAIRTEN6": {
+     "max_reference_N": 2400358.4,
+     "max_abs_difference_N": 3011.836796867661,
+     "rel": 0.0012547446234977499,
+     "passed": true
+    },
+    "FAIRTEN7": {
+     "max_reference_N": 2401487.6,
+     "max_abs_difference_N": 3120.4727903248277,
+     "rel": 0.0012993915897482992,
+     "passed": true
+    }
+   },
+   "passed": true,
+   "report_only_t0_fairlead": {
+    "FAIRTEN6": {
+     "reference_N": 942267.33,
+     "ours_N": 942031.7912547522
+    },
+    "FAIRTEN7": {
+     "reference_N": 928575.45,
+     "ours_N": 928327.5912449837
+    }
+   },
+   "report_only_reference_Wave1Elev_T1_minus_T2_max_abs_m": 7.1708126
+  }
+ },
+ "bounds": {
+  "motion": 0.02,
+  "tension": 0.02,
+  "period": 0.005,
+  "floor": {
+   "m": 0.1,
+   "deg": 0.1
+  }
+ },
+ "tmaxic": 1000.0,
+ "K1": {
+  "what": "OF-0011 rev 6 add 87 K-1",
+  "production": {
+   "path": "build-openfast-v5/modules/hydrodyn/libhydrodyn_c_binding.so",
+   "sha256": "1cd61ebba95c7e73e68b9faa40664f194f0b91f7a93f721369b3b7127764a36f"
+  },
+  "farm_wave": {
+   "path": "hydrodyn-farmwave/libhydrodyn_c_binding.so",
+   "sha256": "554642da584496f9de18a38061db37d4b91cf22c3948e6400f9ecf70f20f761f"
+  },
+  "K-1": {
+   "farmwave_0_equals_production_0_bitwise": true,
+   "passed": true
+  },
+  "report_only": {
+   "production_1600_equals_production_0_bitwise": true,
+   "farmwave_1600_equals_farmwave_0_bitwise": false,
+   "farmwave_1600_vs_0_max_abs_load_difference": 623482720.0
+  }
+ },
+ "K2": {
+  "what": "OF-0011 rev 6 add 87 K-2",
+  "bound_m": 0.0001,
+  "T1_vs_ref2-waves-wf2": {
+   "max_abs_difference_m": 4.999847402764601e-08,
+   "samples": 6001,
+   "reference_std_m": 1.3766370804006864
+  },
+  "T1_vs_ref2-waves-wf1": {
+   "max_abs_difference_m": 4.999847402764601e-08,
+   "samples": 6001,
+   "reference_std_m": 1.3766370804006864
+  },
+  "T2_vs_ref2-waves-wf2": {
+   "max_abs_difference_m": 4.9961853099134146e-08,
+   "samples": 6001,
+   "reference_std_m": 1.4276793744498169
+  },
+  "T2_vs_ref2-waves-wf1": {
+   "max_abs_difference_m": 7.170812622283935,
+   "samples": 6001,
+   "reference_std_m": 1.3766370804006864
+  },
+  "K-2": {
+   "T1": true,
+   "T2": true
+  },
+  "passed": true
+ },
+ "report_only_still_fix_A_without_B": {
+  "motions": {
+   "T1_PtfmSurge": {
+    "span": 31.237192,
+    "max_abs_difference": 0.04106598430391184,
+    "rel": 0.0013146503150447018,
+    "judged": true,
+    "passed": true
+   },
+   "T1_PtfmSway": {
+    "span": 0.36481914,
+    "max_abs_difference": 0.0015647793342501055,
+    "rel": 0.0042891919931890244,
+    "judged": true,
+    "passed": true
+   },
+   "T1_PtfmHeave": {
+    "span": 0.43099344,
+    "max_abs_difference": 0.013028420945139008,
+    "rel": 0.030228814956299584,
+    "judged": true,
+    "passed": false
+   },
+   "T1_PtfmRoll": {
+    "span": 0.5300097500000001,
+    "max_abs_difference": 0.003497266825075576,
+    "rel": 0.006598495263673123,
+    "judged": true,
+    "passed": true
+   },
+   "T1_PtfmPitch": {
+    "span": 7.8416309,
+    "max_abs_difference": 0.028316674491665972,
+    "rel": 0.0036110695406061477,
+    "judged": true,
+    "passed": true
+   },
+   "T1_PtfmYaw": {
+    "span": 0.284150000000011,
+    "max_abs_difference": 0.004673895946723405,
+    "rel": 0.016448692404445624,
+    "judged": true,
+    "passed": true
+   },
+   "T2_PtfmSurge": {
+    "span": 31.975271999999997,
+    "max_abs_difference": 0.03611017526322691,
+    "rel": 0.0011293156556487435,
+    "judged": true,
+    "passed": true
+   },
+   "T2_PtfmSway": {
+    "span": 0.48450772,
+    "max_abs_difference": 0.002295791104738598,
+    "rel": 0.004738399430949415,
+    "judged": true,
+    "passed": true
+   },
+   "T2_PtfmHeave": {
+    "span": 0.5776859780000001,
+    "max_abs_difference": 0.005991265974783722,
+    "rel": 0.010371146614162271,
+    "judged": true,
+    "passed": true
+   },
+   "T2_PtfmRoll": {
+    "span": 0.54103869,
+    "max_abs_difference": 0.0040059607554479015,
+    "rel": 0.007404203857302518,
+    "judged": true,
+    "passed": true
+   },
+   "T2_PtfmPitch": {
+    "span": 8.114049,
+    "max_abs_difference": 0.02944704576510715,
+    "rel": 0.0036291432015147,
+    "judged": true,
+    "passed": true
+   },
+   "T2_PtfmYaw": {
+    "span": 0.70467976,
+    "max_abs_difference": 0.007232365532587437,
+    "rel": 0.010263336543946483,
+    "judged": true,
+    "passed": true
+   }
+  },
+  "tensions": {
+   "ANCHTEN1": {
+    "max_reference_N": 2742350.4,
+    "max_abs_difference_N": 1176.577707328368,
+    "rel": 0.0004290398875826984,
+    "passed": true
+   },
+   "ANCHTEN2": {
+    "max_reference_N": 2537908.7,
+    "max_abs_difference_N": 625.3194573651999,
+    "rel": 0.00024639162841642013,
+    "passed": true
+   },
+   "ANCHTEN3": {
+    "max_reference_N": 2719095.0,
+    "max_abs_difference_N": 952.5863739377819,
+    "rel": 0.00035033214136975056,
+    "passed": true
+   },
+   "ANCHTEN4": {
+    "max_reference_N": 3037687.2,
+    "max_abs_difference_N": 1022.6142275314778,
+    "rel": 0.0003366423730302046,
+    "passed": true
+   },
+   "FAIRTEN1": {
+    "max_reference_N": 2738801.5,
+    "max_abs_difference_N": 1126.1848789686337,
+    "rel": 0.0004111962400227376,
+    "passed": true
+   },
+   "FAIRTEN2": {
+    "max_reference_N": 2533772.0,
+    "max_abs_difference_N": 688.8925251406617,
+    "rel": 0.0002718841810315458,
+    "passed": true
+   },
+   "FAIRTEN3": {
+    "max_reference_N": 2720104.4,
+    "max_abs_difference_N": 910.7610126235522,
+    "rel": 0.00033482575618184074,
+    "passed": true
+   },
+   "FAIRTEN4": {
+    "max_reference_N": 3059672.2,
+    "max_abs_difference_N": 998.4718374786898,
+    "rel": 0.00032633294425418833,
+    "passed": true
+   },
+   "FAIRTEN5": {
+    "max_reference_N": 3029847.3,
+    "max_abs_difference_N": 948.7672514929436,
+    "rel": 0.00031314028647349445,
+    "passed": true
+   },
+   "FAIRTEN6": {
+    "max_reference_N": 2603273.9,
+    "max_abs_difference_N": 879.9763140748255,
+    "rel": 0.00033802678775937694,
+    "passed": true
+   },
+   "FAIRTEN7": {
+    "max_reference_N": 2588075.4,
+    "max_abs_difference_N": 967.6655957554467,
+    "rel": 0.00037389389650527446,
+    "passed": true
+   }
+  },
+  "surge_period": {
+   "T1": {
+    "fast_farm": 143.18118383376842,
+    "ours": 143.19274295861587,
+    "rel": 8.073075342696079e-05,
+    "passed": true
+   },
+   "T2": {
+    "fast_farm": 143.37044054040737,
+    "ours": 143.36866665645246,
+    "rel": 1.2372731423737626e-05,
+    "passed": true
+   }
+  },
+  "passed": false
+ }
+}

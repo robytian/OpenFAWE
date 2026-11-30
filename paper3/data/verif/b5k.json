@@ -1,0 +1,273 @@
+{
+ "what": "OF-0012 addendum 21: B5-K2 and B5-K3 - the modal structure with second-order kinematics in the static aeroelastic iteration, against A4's nonlinear finite-element structure",
+ "commit": "64f3f008fcb3ff5b054613c4fb2a797b7ab23215",
+ "tree_clean": true,
+ "modal_file_sha256": "5e881ae1ded14be9da77b4b43c5751ef17a57b5df90e42fc72300f8d95778653",
+ "tree_file_sha256": "f891f9caf11476e0a3f58239ad3bada95a03cbc918399dbba8f406c34b431fcc",
+ "checks": {
+  "B5-K2": {
+   "states": {
+    "alpha_2": {
+     "nonlinear_finite_elements": {
+      "lift_rigid_N": 104357.15091087933,
+      "lift_elastic_N": 101315.76875620472,
+      "lift_change": -0.02914397459232987,
+      "tip_m": 1.710622435652294,
+      "twist_rad": -0.01814891467988051,
+      "iterations": 16,
+      "converged": true,
+      "tip_inboard_m": 0.13003011701575667,
+      "same_again": true
+     },
+     "second_order": {
+      "lift_rigid_N": 104357.15091087933,
+      "lift_elastic_N": 101271.05228451164,
+      "lift_change": -0.02957246915454037,
+      "tip_m": 1.7142694566396535,
+      "twist_rad": -0.018976257780252435,
+      "twist_deg": -1.0872594817607566,
+      "tip_inboard_m": 0.1305485638025251,
+      "largest_rotation_rad": 0.17642017905441082,
+      "iterations": 18,
+      "converged": true
+     },
+     "linear": {
+      "lift_rigid_N": 104357.15091087933,
+      "lift_elastic_N": 102775.61233057556,
+      "lift_change": -0.015155057094787816,
+      "tip_m": 1.722219263417584,
+      "twist_rad": -0.019344333520533406,
+      "twist_deg": -1.1083486682200097,
+      "tip_inboard_m": 8.882507637742373e-05,
+      "largest_rotation_rad": 0.1766225658307359,
+      "iterations": 17,
+      "converged": true
+     },
+     "second_order_against_nonlinear": {
+      "lift_change": 0.014702681024271596,
+      "tip": 0.0021319847742840344,
+      "twist": 0.045586367833284167,
+      "passed": true
+     },
+     "linear_against_nonlinear": {
+      "lift_change": 0.4799934701159006,
+      "tip": 0.006779302973930485,
+      "twist": 0.0658672356853443,
+      "passed": false
+     }
+    },
+    "alpha_4": {
+     "nonlinear_finite_elements": {
+      "lift_rigid_N": 113965.20386536981,
+      "lift_elastic_N": 110741.2853009617,
+      "lift_change": -0.02828862192197379,
+      "tip_m": 1.86591819111811,
+      "twist_rad": -0.01905664687880519,
+      "iterations": 16,
+      "converged": true,
+      "tip_inboard_m": 0.15493191869262962,
+      "same_again": true
+     },
+     "second_order": {
+      "lift_rigid_N": 113965.20386536981,
+      "lift_elastic_N": 110724.70941606008,
+      "lift_change": -0.028434068815757274,
+      "tip_m": 1.8702151648136587,
+      "twist_rad": -0.01991676590191875,
+      "twist_deg": -1.1411466277300129,
+      "tip_inboard_m": 0.15560363326892396,
+      "largest_rotation_rad": 0.19263688214353827,
+      "iterations": 18,
+      "converged": true
+     },
+     "linear": {
+      "lift_rigid_N": 113965.20386536981,
+      "lift_elastic_N": 112768.36293354395,
+      "lift_change": -0.010501810124779132,
+      "tip_m": 1.88381350362077,
+      "twist_rad": -0.019652193477714415,
+      "twist_deg": -1.1259877444475597,
+      "tip_inboard_m": 0.00010563467321086104,
+      "largest_rotation_rad": 0.19312542134214514,
+      "iterations": 17,
+      "converged": true
+     },
+     "second_order_against_nonlinear": {
+      "lift_change": 0.005141533376375122,
+      "tip": 0.002302873575059497,
+      "twist": 0.04513485654552309,
+      "passed": true
+     },
+     "linear_against_nonlinear": {
+      "lift_change": 0.6287620459651437,
+      "tip": 0.009590620096766728,
+      "twist": 0.03125138450099497,
+      "passed": false
+     }
+    },
+    "alpha_6": {
+     "nonlinear_finite_elements": {
+      "lift_rigid_N": 123125.48423240706,
+      "lift_elastic_N": 119707.8855571435,
+      "lift_change": -0.027757037436804133,
+      "tip_m": 2.0137439167156144,
+      "twist_rad": -0.020173628787628482,
+      "iterations": 16,
+      "converged": true,
+      "tip_inboard_m": 0.1807545969857322,
+      "same_again": true
+     },
+     "second_order": {
+      "lift_rigid_N": 123125.48423240706,
+      "lift_elastic_N": 119716.84903703009,
+      "lift_change": -0.027684237886471674,
+      "tip_m": 2.0185256082212613,
+      "twist_rad": -0.021114539606448688,
+      "twist_deg": -1.209774005811328,
+      "tip_inboard_m": 0.18156487210135813,
+      "largest_rotation_rad": 0.20815659386775132,
+      "iterations": 19,
+      "converged": true
+     },
+     "linear": {
+      "lift_rigid_N": 123125.48423240706,
+      "lift_elastic_N": 122367.7199427521,
+      "lift_change": -0.0061544065745531285,
+      "tip_m": 2.038806455884119,
+      "twist_rad": -0.01999071217939475,
+      "twist_deg": -1.145383437340091,
+      "tip_inboard_m": 0.00012319089510299408,
+      "largest_rotation_rad": 0.2089903520503051,
+      "iterations": 17,
+      "converged": true
+     },
+     "second_order_against_nonlinear": {
+      "lift_change": 0.0026227420883156213,
+      "tip": 0.0023745280946376518,
+      "twist": 0.04664063311193776,
+      "passed": true
+     },
+     "linear_against_nonlinear": {
+      "lift_change": 0.778275812447017,
+      "tip": 0.012445742956920396,
+      "twist": 0.009067114804149982,
+      "passed": false
+     }
+    }
+   },
+   "bounds": {
+    "lift_change": 0.05,
+    "tip": 0.02,
+    "twist": 0.05
+   },
+   "modes": 160,
+   "speed_m_s": 50.0,
+   "passed": true,
+   "linear_map_would_pass": false
+  },
+  "B5-K3": {
+   "relative": 7.184471966430583e-08,
+   "bound": 1e-06,
+   "iterations": 2,
+   "passed": true
+  }
+ },
+ "verdicts": {
+  "B5-K2": true,
+  "B5-K3": true
+ },
+ "passed": true,
+ "reported": {
+  "the_linear_iteration_is_b5a_s": {
+   "q": true,
+   "force": true,
+   "iterations": [
+    17,
+    17
+   ]
+  },
+  "free_structure_coupled": {
+   "note": "all the aerodynamic force is balanced by inertia here; not the deflections of a flight",
+   "states": {
+    "alpha_2": {
+     "second_order": {
+      "lift_rigid_N": 104357.15091087933,
+      "lift_elastic_N": 95807.7264955549,
+      "lift_change": -0.08192466295506284,
+      "tip_m": 0.8736642058731126,
+      "twist_rad": -0.0454088255107858,
+      "twist_deg": -2.601734054414011,
+      "tip_inboard_m": 0.04197905352022967,
+      "largest_rotation_rad": 0.11144984356629564,
+      "iterations": 18,
+      "converged": true
+     },
+     "linear": {
+      "lift_rigid_N": 104357.15091087933,
+      "lift_elastic_N": 96324.23119871858,
+      "lift_change": -0.07697526850863179,
+      "tip_m": 0.8724011757901478,
+      "twist_rad": -0.04582959226649873,
+      "twist_deg": -2.625842213675774,
+      "tip_inboard_m": 5.652924720504543e-05,
+      "largest_rotation_rad": 0.11128569416171018,
+      "iterations": 19,
+      "converged": true
+     }
+    },
+    "alpha_4": {
+     "second_order": {
+      "lift_rigid_N": 113965.20386536981,
+      "lift_elastic_N": 105151.36037107254,
+      "lift_change": -0.07733802244331789,
+      "tip_m": 0.955660608289953,
+      "twist_rad": -0.048254789923658156,
+      "twist_deg": -2.7647958039160243,
+      "tip_inboard_m": 0.050368712824033296,
+      "largest_rotation_rad": 0.12153212336504478,
+      "iterations": 17,
+      "converged": true
+     },
+     "linear": {
+      "lift_rigid_N": 113965.20386536981,
+      "lift_elastic_N": 105860.89823935655,
+      "lift_change": -0.07111210572296345,
+      "tip_m": 0.9542409788649129,
+      "twist_rad": -0.04846845227703934,
+      "twist_deg": -2.777037755005599,
+      "tip_inboard_m": 6.62989160893835e-05,
+      "largest_rotation_rad": 0.12120080300315172,
+      "iterations": 19,
+      "converged": true
+     }
+    },
+    "alpha_6": {
+     "second_order": {
+      "lift_rigid_N": 123125.48423240706,
+      "lift_elastic_N": 114157.18457060489,
+      "lift_change": -0.072838695560977,
+      "tip_m": 1.0349832633300315,
+      "twist_rad": -0.051179972100272045,
+      "twist_deg": -2.9323963969428917,
+      "tip_inboard_m": 0.05923489946230466,
+      "largest_rotation_rad": 0.13138930741413796,
+      "iterations": 17,
+      "converged": true
+     },
+     "linear": {
+      "lift_rigid_N": 123125.48423240706,
+      "lift_elastic_N": 115090.057737795,
+      "lift_change": -0.06526209049821641,
+      "tip_m": 1.0334097532221618,
+      "twist_rad": -0.051088893837899496,
+      "twist_deg": -2.9271779969035596,
+      "tip_inboard_m": 7.653099747594386e-05,
+      "largest_rotation_rad": 0.13084952020613044,
+      "iterations": 19,
+      "converged": true
+     }
+    }
+   }
+  }
+ }
+}

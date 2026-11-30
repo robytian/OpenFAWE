@@ -1,0 +1,1332 @@
+{
+ "what": "OF-0011 rev 7 add 4, H7-1: tether step, coupling step and event location in whole flights",
+ "limits": {
+  "periods_rel": 0.01,
+  "periods_abs": 50,
+  "energy_rel": 0.01,
+  "energy_abs_J": 100000.0,
+  "tension_mean_rel": 0.01,
+  "tension_max_rel": 0.03,
+  "motion_std_rel": 0.02,
+  "motion_std_abs_m": 0.005,
+  "pitch_std_abs_rad": 0.0001
+ },
+ "p1_e3": {
+  "E": true,
+  "E2": true,
+  "C": true,
+  "B": true
+ },
+ "step": {
+  "passed": true,
+  "modes": {
+   "CrosswindNormal": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 43827,
+     "ground_energy_J": -24438845.41034694,
+     "tension_mean_N": 96304.3148597133,
+     "tension_max_N": 149887.0744578906,
+     "surge_std_m": 0.6458367038676524,
+     "heave_std_m": 0.05010992096850152,
+     "pitch_std_rad": 0.004167340575453338
+    },
+    "b": {
+     "periods": 43827,
+     "ground_energy_J": -24438845.2625527,
+     "tension_mean_N": 96304.3148747553,
+     "tension_max_N": 149887.07448292832,
+     "surge_std_m": 0.6458367059978585,
+     "heave_std_m": 0.05010987718639964,
+     "pitch_std_rad": 0.0041673405763718524
+    }
+   },
+   "CrosswindPrepTransOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 2576,
+     "ground_energy_J": 2242915.556181034,
+     "tension_mean_N": 75162.61598460052,
+     "tension_max_N": 132292.5883125985,
+     "surge_std_m": 0.2502377722891866,
+     "heave_std_m": 0.032861393725751455,
+     "pitch_std_rad": 0.0037939421399396825
+    },
+    "b": {
+     "periods": 2576,
+     "ground_energy_J": 2242915.5455139875,
+     "tension_mean_N": 75162.61601116198,
+     "tension_max_N": 132292.5883557971,
+     "surge_std_m": 0.2502377709246055,
+     "heave_std_m": 0.03286128580609393,
+     "pitch_std_rad": 0.003793942131594595
+    }
+   },
+   "HoverAccel": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 409,
+     "ground_energy_J": -3314457.9193090433,
+     "tension_mean_N": 8273.313296758752,
+     "tension_max_N": 12510.339376468888,
+     "surge_std_m": 0.05448643776017123,
+     "heave_std_m": 0.003056110401106576,
+     "pitch_std_rad": 0.000592194457534561
+    },
+    "b": {
+     "periods": 409,
+     "ground_energy_J": -3314457.9212344876,
+     "tension_mean_N": 8273.313261876814,
+     "tension_max_N": 12510.339419009331,
+     "surge_std_m": 0.054486437310326076,
+     "heave_std_m": 0.0030561541776342664,
+     "pitch_std_rad": 0.0005921944289491075
+    }
+   },
+   "HoverAscend": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 502,
+     "ground_energy_J": -1994543.7210282779,
+     "tension_mean_N": 12835.567004057375,
+     "tension_max_N": 23446.334836846694,
+     "surge_std_m": 0.20513156006021013,
+     "heave_std_m": 0.010190813032535344,
+     "pitch_std_rad": 0.0022170337138148165
+    },
+    "b": {
+     "periods": 502,
+     "ground_energy_J": -1994544.910793222,
+     "tension_mean_N": 12835.573825301852,
+     "tension_max_N": 23445.704685773897,
+     "surge_std_m": 0.20513152890622502,
+     "heave_std_m": 0.010190827531968327,
+     "pitch_std_rad": 0.0022170334782468494
+    }
+   },
+   "HoverDescend": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 2216,
+     "ground_energy_J": -6092524.885926592,
+     "tension_mean_N": 14642.056004962335,
+     "tension_max_N": 23431.462227900127,
+     "surge_std_m": 0.1009953732074282,
+     "heave_std_m": 0.004707817969094883,
+     "pitch_std_rad": 0.0006616880857086199
+    },
+    "b": {
+     "periods": 2216,
+     "ground_energy_J": -6092525.149874125,
+     "tension_mean_N": 14642.066166748376,
+     "tension_max_N": 23432.151458480752,
+     "surge_std_m": 0.10099535728302281,
+     "heave_std_m": 0.004707879903245978,
+     "pitch_std_rad": 0.0006616885324045963
+    }
+   },
+   "HoverFullLength": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1705,
+     "ground_energy_J": -9344014.572370244,
+     "tension_mean_N": 7703.015736698245,
+     "tension_max_N": 8713.40841681504,
+     "surge_std_m": 0.1708505657603419,
+     "heave_std_m": 0.010974635210036313,
+     "pitch_std_rad": 0.0019117802043407614
+    },
+    "b": {
+     "periods": 1705,
+     "ground_energy_J": -9344014.574199844,
+     "tension_mean_N": 7703.015731892301,
+     "tension_max_N": 8713.408399970642,
+     "surge_std_m": 0.1708505649730034,
+     "heave_std_m": 0.010974606813231879,
+     "pitch_std_rad": 0.0019117801964345532
+    }
+   },
+   "HoverPayOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 25859,
+     "ground_energy_J": -136128802.59792343,
+     "tension_mean_N": 8430.344898930996,
+     "tension_max_N": 21851.684282144004,
+     "surge_std_m": 0.20292337777707423,
+     "heave_std_m": 0.008213070257005978,
+     "pitch_std_rad": 0.00156937297185887
+    },
+    "b": {
+     "periods": 25859,
+     "ground_energy_J": -136128808.08644047,
+     "tension_mean_N": 8430.377645317481,
+     "tension_max_N": 21850.614206265902,
+     "surge_std_m": 0.2029233675160635,
+     "heave_std_m": 0.008213069492675125,
+     "pitch_std_rad": 0.001569372924283679
+    }
+   },
+   "HoverPrepTransformGsDown": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 7431,
+     "ground_energy_J": -42355899.61317487,
+     "tension_mean_N": 8002.97286060609,
+     "tension_max_N": 10027.45378687784,
+     "surge_std_m": 0.6519951254248638,
+     "heave_std_m": 0.05656161913264313,
+     "pitch_std_rad": 0.002013194738275932
+    },
+    "b": {
+     "periods": 7431,
+     "ground_energy_J": -42355899.775159806,
+     "tension_mean_N": 8002.972818143481,
+     "tension_max_N": 10027.409027344182,
+     "surge_std_m": 0.651995113939573,
+     "heave_std_m": 0.05656153901261837,
+     "pitch_std_rad": 0.0020131947331909297
+    }
+   },
+   "HoverPrepTransformGsUp": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1002,
+     "ground_energy_J": -5683186.657682652,
+     "tension_mean_N": 7892.857571729166,
+     "tension_max_N": 8752.189595133508,
+     "surge_std_m": 0.24829182360100055,
+     "heave_std_m": 0.01530821516810214,
+     "pitch_std_rad": 0.002769495791964891
+    },
+    "b": {
+     "periods": 1002,
+     "ground_energy_J": -5683186.655295561,
+     "tension_mean_N": 7892.857583308412,
+     "tension_max_N": 8752.18947468184,
+     "surge_std_m": 0.2482918306469373,
+     "heave_std_m": 0.015308132658397425,
+     "pitch_std_rad": 0.002769495857874432
+    }
+   },
+   "HoverReelIn": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 29687,
+     "ground_energy_J": -148800093.48731595,
+     "tension_mean_N": 8908.649886436782,
+     "tension_max_N": 20178.810106926732,
+     "surge_std_m": 0.29686375610942933,
+     "heave_std_m": 0.011765550979869685,
+     "pitch_std_rad": 0.001324549060762376
+    },
+    "b": {
+     "periods": 29687,
+     "ground_energy_J": -148800093.4842713,
+     "tension_mean_N": 8908.649745902641,
+     "tension_max_N": 20178.810228188522,
+     "surge_std_m": 0.2968637532225343,
+     "heave_std_m": 0.011765485379452136,
+     "pitch_std_rad": 0.0013245490599899875
+    }
+   },
+   "HoverTransOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1202,
+     "ground_energy_J": -6164970.520838011,
+     "tension_mean_N": 8843.813244249666,
+     "tension_max_N": 27676.71814424671,
+     "surge_std_m": 0.14327308343188208,
+     "heave_std_m": 0.06756540034643937,
+     "pitch_std_rad": 0.0016556657849138893
+    },
+    "b": {
+     "periods": 1202,
+     "ground_energy_J": -6164970.581286613,
+     "tension_mean_N": 8843.814443224745,
+     "tension_max_N": 27676.6644951658,
+     "surge_std_m": 0.14327308382731274,
+     "heave_std_m": 0.0675653488138112,
+     "pitch_std_rad": 0.0016556657857043661
+    }
+   },
+   "HoverTransformGsDown": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 6684,
+     "ground_energy_J": -38268420.44393296,
+     "tension_mean_N": 8087.693159970836,
+     "tension_max_N": 8774.942727196389,
+     "surge_std_m": 0.3331945825637242,
+     "heave_std_m": 0.03170007665690076,
+     "pitch_std_rad": 0.0016823625155148393
+    },
+    "b": {
+     "periods": 6684,
+     "ground_energy_J": -38268420.44902358,
+     "tension_mean_N": 8087.693238456887,
+     "tension_max_N": 8774.9427024484,
+     "surge_std_m": 0.3331945753037067,
+     "heave_std_m": 0.031699930732981906,
+     "pitch_std_rad": 0.0016823625120967098
+    }
+   },
+   "HoverTransformGsUp": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 6741,
+     "ground_energy_J": -38413737.65385642,
+     "tension_mean_N": 7935.794583871816,
+     "tension_max_N": 8654.165038833316,
+     "surge_std_m": 0.18287167690613634,
+     "heave_std_m": 0.010243416717204972,
+     "pitch_std_rad": 0.0019802382139141694
+    },
+    "b": {
+     "periods": 6741,
+     "ground_energy_J": -38413737.659949206,
+     "tension_mean_N": 7935.794278078469,
+     "tension_max_N": 8654.16538035786,
+     "surge_std_m": 0.1828716893772114,
+     "heave_std_m": 0.010243424268624846,
+     "pitch_std_rad": 0.001980238218515073
+    }
+   },
+   "Perched": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 182,
+     "ground_energy_J": -19248.602826319326,
+     "tension_mean_N": 5130.560334055931,
+     "tension_max_N": 6347.907102132001,
+     "surge_std_m": 0.09901798612300125,
+     "heave_std_m": 0.0021115468915088326,
+     "pitch_std_rad": 0.0012289749603691597
+    },
+    "b": {
+     "periods": 182,
+     "ground_energy_J": -19248.602826319326,
+     "tension_mean_N": 5130.553294507563,
+     "tension_max_N": 6347.902062965647,
+     "surge_std_m": 0.09901797177420639,
+     "heave_std_m": 0.0021115480893302944,
+     "pitch_std_rad": 0.0012289746996267806
+    }
+   },
+   "PilotHover": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1020,
+     "ground_energy_J": -28388.73625331294,
+     "tension_mean_N": 5036.158953204783,
+     "tension_max_N": 8124.78684889339,
+     "surge_std_m": 0.15260408314073504,
+     "heave_std_m": 0.009655802848590316,
+     "pitch_std_rad": 0.0018135292252627945
+    },
+    "b": {
+     "periods": 1020,
+     "ground_energy_J": -28388.73625331294,
+     "tension_mean_N": 5036.139607757122,
+     "tension_max_N": 8124.786634595021,
+     "surge_std_m": 0.15260408787205285,
+     "heave_std_m": 0.00965580466412215,
+     "pitch_std_rad": 0.0018135292408806608
+    }
+   },
+   "TransIn": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 753,
+     "ground_energy_J": -7785648.49368607,
+     "tension_mean_N": 7218.891695772356,
+     "tension_max_N": 15083.619845687972,
+     "surge_std_m": 0.17652014264164284,
+     "heave_std_m": 0.01024562814277505,
+     "pitch_std_rad": 0.0020165404652823958
+    },
+    "b": {
+     "periods": 753,
+     "ground_energy_J": -7785648.491564163,
+     "tension_mean_N": 7218.891671221482,
+     "tension_max_N": 15083.620288295328,
+     "surge_std_m": 0.17652013844858194,
+     "heave_std_m": 0.010245594955614593,
+     "pitch_std_rad": 0.002016540449974917
+    }
+   }
+  }
+ },
+ "couple": {
+  "passed": true,
+  "modes": {
+   "CrosswindNormal": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 43827,
+     "ground_energy_J": -24438845.41034694,
+     "tension_mean_N": 96304.3148597133,
+     "tension_max_N": 149887.0744578906,
+     "surge_std_m": 0.6458367038676524,
+     "heave_std_m": 0.05010992096850152,
+     "pitch_std_rad": 0.004167340575453338
+    },
+    "b": {
+     "periods": 43827,
+     "ground_energy_J": -24438878.873687137,
+     "tension_mean_N": 96304.31657070942,
+     "tension_max_N": 149886.62893329863,
+     "surge_std_m": 0.6457208648503452,
+     "heave_std_m": 0.050108674915631035,
+     "pitch_std_rad": 0.004167227503282275
+    }
+   },
+   "CrosswindPrepTransOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 2576,
+     "ground_energy_J": 2242915.556181034,
+     "tension_mean_N": 75162.61598460052,
+     "tension_max_N": 132292.5883125985,
+     "surge_std_m": 0.2502377722891866,
+     "heave_std_m": 0.032861393725751455,
+     "pitch_std_rad": 0.0037939421399396825
+    },
+    "b": {
+     "periods": 2576,
+     "ground_energy_J": 2242895.4055743683,
+     "tension_mean_N": 75162.55446107301,
+     "tension_max_N": 132292.47912000353,
+     "surge_std_m": 0.2502271814347598,
+     "heave_std_m": 0.032859371151355704,
+     "pitch_std_rad": 0.003793813788994229
+    }
+   },
+   "HoverAccel": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 409,
+     "ground_energy_J": -3314457.9193090433,
+     "tension_mean_N": 8273.313296758752,
+     "tension_max_N": 12510.339376468888,
+     "surge_std_m": 0.05448643776017123,
+     "heave_std_m": 0.003056110401106576,
+     "pitch_std_rad": 0.000592194457534561
+    },
+    "b": {
+     "periods": 409,
+     "ground_energy_J": -3314458.0012713177,
+     "tension_mean_N": 8273.309313080688,
+     "tension_max_N": 12510.334554085339,
+     "surge_std_m": 0.05447800578195987,
+     "heave_std_m": 0.003056190058745427,
+     "pitch_std_rad": 0.0005921244268556209
+    }
+   },
+   "HoverAscend": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 502,
+     "ground_energy_J": -1994543.7210282779,
+     "tension_mean_N": 12835.567004057375,
+     "tension_max_N": 23446.334836846694,
+     "surge_std_m": 0.20513156006021013,
+     "heave_std_m": 0.010190813032535344,
+     "pitch_std_rad": 0.0022170337138148165
+    },
+    "b": {
+     "periods": 502,
+     "ground_energy_J": -1994540.4016319592,
+     "tension_mean_N": 12835.531645150337,
+     "tension_max_N": 23448.61922483294,
+     "surge_std_m": 0.2050938401595538,
+     "heave_std_m": 0.01019066106573643,
+     "pitch_std_rad": 0.0022166606007216197
+    }
+   },
+   "HoverDescend": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 2216,
+     "ground_energy_J": -6092524.885926592,
+     "tension_mean_N": 14642.056004962335,
+     "tension_max_N": 23431.462227900127,
+     "surge_std_m": 0.1009953732074282,
+     "heave_std_m": 0.004707817969094883,
+     "pitch_std_rad": 0.0006616880857086199
+    },
+    "b": {
+     "periods": 2216,
+     "ground_energy_J": -6092533.338378861,
+     "tension_mean_N": 14642.069030744202,
+     "tension_max_N": 23432.09889120096,
+     "surge_std_m": 0.10093050878483682,
+     "heave_std_m": 0.004705847251813566,
+     "pitch_std_rad": 0.0006616078590471608
+    }
+   },
+   "HoverFullLength": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1705,
+     "ground_energy_J": -9344014.572370244,
+     "tension_mean_N": 7703.015736698245,
+     "tension_max_N": 8713.40841681504,
+     "surge_std_m": 0.1708505657603419,
+     "heave_std_m": 0.010974635210036313,
+     "pitch_std_rad": 0.0019117802043407614
+    },
+    "b": {
+     "periods": 1705,
+     "ground_energy_J": -9344016.55893499,
+     "tension_mean_N": 7703.02071734582,
+     "tension_max_N": 8713.41422385429,
+     "surge_std_m": 0.17082775426404329,
+     "heave_std_m": 0.010973906039513896,
+     "pitch_std_rad": 0.0019115478028884326
+    }
+   },
+   "HoverPayOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 25859,
+     "ground_energy_J": -136128802.59792343,
+     "tension_mean_N": 8430.344898930996,
+     "tension_max_N": 21851.684282144004,
+     "surge_std_m": 0.20292337777707423,
+     "heave_std_m": 0.008213070257005978,
+     "pitch_std_rad": 0.00156937297185887
+    },
+    "b": {
+     "periods": 25859,
+     "ground_energy_J": -136128803.76717922,
+     "tension_mean_N": 8430.345711335469,
+     "tension_max_N": 21851.462198446116,
+     "surge_std_m": 0.2028797409822399,
+     "heave_std_m": 0.008212652262285106,
+     "pitch_std_rad": 0.0015691796639638966
+    }
+   },
+   "HoverPrepTransformGsDown": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 7431,
+     "ground_energy_J": -42355899.61317487,
+     "tension_mean_N": 8002.97286060609,
+     "tension_max_N": 10027.45378687784,
+     "surge_std_m": 0.6519951254248638,
+     "heave_std_m": 0.05656161913264313,
+     "pitch_std_rad": 0.002013194738275932
+    },
+    "b": {
+     "periods": 7431,
+     "ground_energy_J": -42355905.49867497,
+     "tension_mean_N": 8002.978425826923,
+     "tension_max_N": 10027.41101043185,
+     "surge_std_m": 0.6519930219854212,
+     "heave_std_m": 0.05656172314858975,
+     "pitch_std_rad": 0.002013014714233032
+    }
+   },
+   "HoverPrepTransformGsUp": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1002,
+     "ground_energy_J": -5683186.657682652,
+     "tension_mean_N": 7892.857571729166,
+     "tension_max_N": 8752.189595133508,
+     "surge_std_m": 0.24829182360100055,
+     "heave_std_m": 0.01530821516810214,
+     "pitch_std_rad": 0.002769495791964891
+    },
+    "b": {
+     "periods": 1002,
+     "ground_energy_J": -5683188.5447971,
+     "tension_mean_N": 7892.871954970064,
+     "tension_max_N": 8752.21213102963,
+     "surge_std_m": 0.24825762381510127,
+     "heave_std_m": 0.015307124307191467,
+     "pitch_std_rad": 0.002769141987087708
+    }
+   },
+   "HoverReelIn": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 29687,
+     "ground_energy_J": -148800093.48731595,
+     "tension_mean_N": 8908.649886436782,
+     "tension_max_N": 20178.810106926732,
+     "surge_std_m": 0.29686375610942933,
+     "heave_std_m": 0.011765550979869685,
+     "pitch_std_rad": 0.001324549060762376
+    },
+    "b": {
+     "periods": 29687,
+     "ground_energy_J": -148800092.9659325,
+     "tension_mean_N": 8908.650981541707,
+     "tension_max_N": 20178.8074295184,
+     "surge_std_m": 0.29668272156132613,
+     "heave_std_m": 0.011765413258266022,
+     "pitch_std_rad": 0.0013243351919827438
+    }
+   },
+   "HoverTransOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1202,
+     "ground_energy_J": -6164970.520838011,
+     "tension_mean_N": 8843.813244249666,
+     "tension_max_N": 27676.71814424671,
+     "surge_std_m": 0.14327308343188208,
+     "heave_std_m": 0.06756540034643937,
+     "pitch_std_rad": 0.0016556657849138893
+    },
+    "b": {
+     "periods": 1202,
+     "ground_energy_J": -6164972.925585233,
+     "tension_mean_N": 8843.822734950676,
+     "tension_max_N": 27676.816777586104,
+     "surge_std_m": 0.14325235576737846,
+     "heave_std_m": 0.06756455952890011,
+     "pitch_std_rad": 0.001655657839542558
+    }
+   },
+   "HoverTransformGsDown": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 6684,
+     "ground_energy_J": -38268420.44393296,
+     "tension_mean_N": 8087.693159970836,
+     "tension_max_N": 8774.942727196389,
+     "surge_std_m": 0.3331945825637242,
+     "heave_std_m": 0.03170007665690076,
+     "pitch_std_rad": 0.0016823625155148393
+    },
+    "b": {
+     "periods": 6684,
+     "ground_energy_J": -38268399.26827989,
+     "tension_mean_N": 8087.678590011366,
+     "tension_max_N": 8774.847293050982,
+     "surge_std_m": 0.33313443778736246,
+     "heave_std_m": 0.031699077773569555,
+     "pitch_std_rad": 0.0016821378740851638
+    }
+   },
+   "HoverTransformGsUp": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 6741,
+     "ground_energy_J": -38413737.65385642,
+     "tension_mean_N": 7935.794583871816,
+     "tension_max_N": 8654.165038833316,
+     "surge_std_m": 0.18287167690613634,
+     "heave_std_m": 0.010243416717204972,
+     "pitch_std_rad": 0.0019802382139141694
+    },
+    "b": {
+     "periods": 6741,
+     "ground_energy_J": -38413730.07990927,
+     "tension_mean_N": 7935.789371894032,
+     "tension_max_N": 8654.06690334052,
+     "surge_std_m": 0.18282918444669527,
+     "heave_std_m": 0.010242705678548472,
+     "pitch_std_rad": 0.0019799237442377784
+    }
+   },
+   "Perched": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 182,
+     "ground_energy_J": -19248.602826319326,
+     "tension_mean_N": 5130.560334055931,
+     "tension_max_N": 6347.907102132001,
+     "surge_std_m": 0.09901798612300125,
+     "heave_std_m": 0.0021115468915088326,
+     "pitch_std_rad": 0.0012289749603691597
+    },
+    "b": {
+     "periods": 182,
+     "ground_energy_J": -19248.602826319326,
+     "tension_mean_N": 5130.5825634246,
+     "tension_max_N": 6347.943781054989,
+     "surge_std_m": 0.09900235464131928,
+     "heave_std_m": 0.002111534178063365,
+     "pitch_std_rad": 0.0012288066489702062
+    }
+   },
+   "PilotHover": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1020,
+     "ground_energy_J": -28388.73625331294,
+     "tension_mean_N": 5036.158953204783,
+     "tension_max_N": 8124.78684889339,
+     "surge_std_m": 0.15260408314073504,
+     "heave_std_m": 0.009655802848590316,
+     "pitch_std_rad": 0.0018135292252627945
+    },
+    "b": {
+     "periods": 1020,
+     "ground_energy_J": -28388.73625331294,
+     "tension_mean_N": 5036.152117942914,
+     "tension_max_N": 8124.810878620007,
+     "surge_std_m": 0.15257799498776153,
+     "heave_std_m": 0.009655416186978565,
+     "pitch_std_rad": 0.0018132983485297932
+    }
+   },
+   "TransIn": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 753,
+     "ground_energy_J": -7785648.49368607,
+     "tension_mean_N": 7218.891695772356,
+     "tension_max_N": 15083.619845687972,
+     "surge_std_m": 0.17652014264164284,
+     "heave_std_m": 0.01024562814277505,
+     "pitch_std_rad": 0.0020165404652823958
+    },
+    "b": {
+     "periods": 753,
+     "ground_energy_J": -7785648.515965423,
+     "tension_mean_N": 7218.908800644604,
+     "tension_max_N": 15083.645900502095,
+     "surge_std_m": 0.17649246860466514,
+     "heave_std_m": 0.010244576559007323,
+     "pitch_std_rad": 0.00201621879822507
+    }
+   }
+  }
+ },
+ "events_report_only": {
+  "passed": true,
+  "modes": {
+   "CrosswindNormal": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 43827,
+     "ground_energy_J": -24438845.633165352,
+     "tension_mean_N": 96304.31503845217,
+     "tension_max_N": 149887.0743959873,
+     "surge_std_m": 0.6458421172947684,
+     "heave_std_m": 0.05010980561207145,
+     "pitch_std_rad": 0.004167340467037609
+    },
+    "b": {
+     "periods": 43827,
+     "ground_energy_J": -24438845.41034694,
+     "tension_mean_N": 96304.3148597133,
+     "tension_max_N": 149887.0744578906,
+     "surge_std_m": 0.6458367038676524,
+     "heave_std_m": 0.05010992096850152,
+     "pitch_std_rad": 0.004167340575453338
+    }
+   },
+   "CrosswindPrepTransOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 2576,
+     "ground_energy_J": 2242915.423070687,
+     "tension_mean_N": 75162.61576599149,
+     "tension_max_N": 132292.58802319126,
+     "surge_std_m": 0.2502377210915912,
+     "heave_std_m": 0.032861402522410335,
+     "pitch_std_rad": 0.003793942212366175
+    },
+    "b": {
+     "periods": 2576,
+     "ground_energy_J": 2242915.556181034,
+     "tension_mean_N": 75162.61598460052,
+     "tension_max_N": 132292.5883125985,
+     "surge_std_m": 0.2502377722891866,
+     "heave_std_m": 0.032861393725751455,
+     "pitch_std_rad": 0.0037939421399396825
+    }
+   },
+   "HoverAccel": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 409,
+     "ground_energy_J": -3314457.9821501267,
+     "tension_mean_N": 8273.316422293758,
+     "tension_max_N": 12510.344704206564,
+     "surge_std_m": 0.05448498939238258,
+     "heave_std_m": 0.003056212785162845,
+     "pitch_std_rad": 0.000592195446027847
+    },
+    "b": {
+     "periods": 409,
+     "ground_energy_J": -3314457.9193090433,
+     "tension_mean_N": 8273.313296758752,
+     "tension_max_N": 12510.339376468888,
+     "surge_std_m": 0.05448643776017123,
+     "heave_std_m": 0.003056110401106576,
+     "pitch_std_rad": 0.000592194457534561
+    }
+   },
+   "HoverAscend": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 502,
+     "ground_energy_J": -1994570.871271757,
+     "tension_mean_N": 12837.138973443703,
+     "tension_max_N": 23457.902334720962,
+     "surge_std_m": 0.2050944514118999,
+     "heave_std_m": 0.01018783263470859,
+     "pitch_std_rad": 0.002216641359102333
+    },
+    "b": {
+     "periods": 502,
+     "ground_energy_J": -1994543.7210282779,
+     "tension_mean_N": 12835.567004057375,
+     "tension_max_N": 23446.334836846694,
+     "surge_std_m": 0.20513156006021013,
+     "heave_std_m": 0.010190813032535344,
+     "pitch_std_rad": 0.0022170337138148165
+    }
+   },
+   "HoverDescend": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 2216,
+     "ground_energy_J": -6092551.592418238,
+     "tension_mean_N": 14642.776515446663,
+     "tension_max_N": 23715.206230068114,
+     "surge_std_m": 0.10099086868346246,
+     "heave_std_m": 0.0047076886118627564,
+     "pitch_std_rad": 0.0006617401644755188
+    },
+    "b": {
+     "periods": 2216,
+     "ground_energy_J": -6092524.885926592,
+     "tension_mean_N": 14642.056004962335,
+     "tension_max_N": 23431.462227900127,
+     "surge_std_m": 0.1009953732074282,
+     "heave_std_m": 0.004707817969094883,
+     "pitch_std_rad": 0.0006616880857086199
+    }
+   },
+   "HoverFullLength": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1705,
+     "ground_energy_J": -9344016.666310195,
+     "tension_mean_N": 7703.021552528151,
+     "tension_max_N": 8713.409535948527,
+     "surge_std_m": 0.17084926002010542,
+     "heave_std_m": 0.010974687344319963,
+     "pitch_std_rad": 0.0019117806941840515
+    },
+    "b": {
+     "periods": 1705,
+     "ground_energy_J": -9344014.572370244,
+     "tension_mean_N": 7703.015736698245,
+     "tension_max_N": 8713.40841681504,
+     "surge_std_m": 0.1708505657603419,
+     "heave_std_m": 0.010974635210036313,
+     "pitch_std_rad": 0.0019117802043407614
+    }
+   },
+   "HoverPayOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 25859,
+     "ground_energy_J": -136128771.95490974,
+     "tension_mean_N": 8430.348831485504,
+     "tension_max_N": 21752.048272695523,
+     "surge_std_m": 0.2028803472973579,
+     "heave_std_m": 0.008212243898262812,
+     "pitch_std_rad": 0.0015692351649476517
+    },
+    "b": {
+     "periods": 25859,
+     "ground_energy_J": -136128802.59792343,
+     "tension_mean_N": 8430.344898930996,
+     "tension_max_N": 21851.684282144004,
+     "surge_std_m": 0.20292337777707423,
+     "heave_std_m": 0.008213070257005978,
+     "pitch_std_rad": 0.00156937297185887
+    }
+   },
+   "HoverPrepTransformGsDown": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 7431,
+     "ground_energy_J": -42355899.625304736,
+     "tension_mean_N": 8002.972878656334,
+     "tension_max_N": 10027.447362960196,
+     "surge_std_m": 0.6519959804323348,
+     "heave_std_m": 0.05656161568311182,
+     "pitch_std_rad": 0.00201319471636172
+    },
+    "b": {
+     "periods": 7431,
+     "ground_energy_J": -42355899.61317487,
+     "tension_mean_N": 8002.97286060609,
+     "tension_max_N": 10027.45378687784,
+     "surge_std_m": 0.6519951254248638,
+     "heave_std_m": 0.05656161913264313,
+     "pitch_std_rad": 0.002013194738275932
+    }
+   },
+   "HoverPrepTransformGsUp": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1002,
+     "ground_energy_J": -5683186.298316225,
+     "tension_mean_N": 7892.855748835624,
+     "tension_max_N": 8752.182978872459,
+     "surge_std_m": 0.24829130036034516,
+     "heave_std_m": 0.015307943500285144,
+     "pitch_std_rad": 0.00276949178896842
+    },
+    "b": {
+     "periods": 1002,
+     "ground_energy_J": -5683186.657682652,
+     "tension_mean_N": 7892.857571729166,
+     "tension_max_N": 8752.189595133508,
+     "surge_std_m": 0.24829182360100055,
+     "heave_std_m": 0.01530821516810214,
+     "pitch_std_rad": 0.002769495791964891
+    }
+   },
+   "HoverReelIn": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 29687,
+     "ground_energy_J": -148800093.49791372,
+     "tension_mean_N": 8908.650007540433,
+     "tension_max_N": 20185.586263656314,
+     "surge_std_m": 0.29686412740451457,
+     "heave_std_m": 0.011765547982196301,
+     "pitch_std_rad": 0.001324549065993628
+    },
+    "b": {
+     "periods": 29687,
+     "ground_energy_J": -148800093.48731595,
+     "tension_mean_N": 8908.649886436782,
+     "tension_max_N": 20178.810106926732,
+     "surge_std_m": 0.29686375610942933,
+     "heave_std_m": 0.011765550979869685,
+     "pitch_std_rad": 0.001324549060762376
+    }
+   },
+   "HoverTransOut": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1202,
+     "ground_energy_J": -6164970.448007234,
+     "tension_mean_N": 8843.817519213635,
+     "tension_max_N": 27676.71755603616,
+     "surge_std_m": 0.1432731935752124,
+     "heave_std_m": 0.06756541483375704,
+     "pitch_std_rad": 0.0016556658833977293
+    },
+    "b": {
+     "periods": 1202,
+     "ground_energy_J": -6164970.520838011,
+     "tension_mean_N": 8843.813244249666,
+     "tension_max_N": 27676.71814424671,
+     "surge_std_m": 0.14327308343188208,
+     "heave_std_m": 0.06756540034643937,
+     "pitch_std_rad": 0.0016556657849138893
+    }
+   },
+   "HoverTransformGsDown": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 6684,
+     "ground_energy_J": -38268420.48095417,
+     "tension_mean_N": 8087.693152710217,
+     "tension_max_N": 8774.942851334701,
+     "surge_std_m": 0.3331949541902491,
+     "heave_std_m": 0.031700075666065565,
+     "pitch_std_rad": 0.0016823625246102476
+    },
+    "b": {
+     "periods": 6684,
+     "ground_energy_J": -38268420.44393296,
+     "tension_mean_N": 8087.693159970836,
+     "tension_max_N": 8774.942727196389,
+     "surge_std_m": 0.3331945825637242,
+     "heave_std_m": 0.03170007665690076,
+     "pitch_std_rad": 0.0016823625155148393
+    }
+   },
+   "HoverTransformGsUp": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 6741,
+     "ground_energy_J": -38413728.96335078,
+     "tension_mean_N": 7935.792503898517,
+     "tension_max_N": 8654.1847938824,
+     "surge_std_m": 0.18286511379834183,
+     "heave_std_m": 0.010243443253261651,
+     "pitch_std_rad": 0.001980238609160406
+    },
+    "b": {
+     "periods": 6741,
+     "ground_energy_J": -38413737.65385642,
+     "tension_mean_N": 7935.794583871816,
+     "tension_max_N": 8654.165038833316,
+     "surge_std_m": 0.18287167690613634,
+     "heave_std_m": 0.010243416717204972,
+     "pitch_std_rad": 0.0019802382139141694
+    }
+   },
+   "Perched": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 182,
+     "ground_energy_J": -19248.602826319326,
+     "tension_mean_N": 5133.943343673965,
+     "tension_max_N": 6350.462769991238,
+     "surge_std_m": 0.09900031239900554,
+     "heave_std_m": 0.0021120010915288818,
+     "pitch_std_rad": 0.001228689769539159
+    },
+    "b": {
+     "periods": 182,
+     "ground_energy_J": -19248.602826319326,
+     "tension_mean_N": 5130.560334055931,
+     "tension_max_N": 6347.907102132001,
+     "surge_std_m": 0.09901798612300125,
+     "heave_std_m": 0.0021115468915088326,
+     "pitch_std_rad": 0.0012289749603691597
+    }
+   },
+   "PilotHover": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 1020,
+     "ground_energy_J": -28388.73625331294,
+     "tension_mean_N": 5021.619102210407,
+     "tension_max_N": 8124.78684889339,
+     "surge_std_m": 0.1526069884267652,
+     "heave_std_m": 0.00965444847452581,
+     "pitch_std_rad": 0.001813443380837601
+    },
+    "b": {
+     "periods": 1020,
+     "ground_energy_J": -28388.73625331294,
+     "tension_mean_N": 5036.158953204783,
+     "tension_max_N": 8124.78684889339,
+     "surge_std_m": 0.15260408314073504,
+     "heave_std_m": 0.009655802848590316,
+     "pitch_std_rad": 0.0018135292252627945
+    }
+   },
+   "TransIn": {
+    "checks": {
+     "periods": true,
+     "energy": true,
+     "tension_mean": true,
+     "tension_max": true,
+     "motion": true
+    },
+    "a": {
+     "periods": 753,
+     "ground_energy_J": -7785648.504929964,
+     "tension_mean_N": 7218.8934253754815,
+     "tension_max_N": 15083.630433568116,
+     "surge_std_m": 0.17652187714422704,
+     "heave_std_m": 0.01024562627292322,
+     "pitch_std_rad": 0.0020165409671279357
+    },
+    "b": {
+     "periods": 753,
+     "ground_energy_J": -7785648.49368607,
+     "tension_mean_N": 7218.891695772356,
+     "tension_max_N": 15083.619845687972,
+     "surge_std_m": 0.17652014264164284,
+     "heave_std_m": 0.01024562814277505,
+     "pitch_std_rad": 0.0020165404652823958
+    }
+   }
+  }
+ },
+ "passed": true
+}

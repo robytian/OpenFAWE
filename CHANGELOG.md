@@ -11,6 +11,11 @@ is published that says so and the archived record is annotated; the original is 
 
 ## [Unreleased]
 
+### Added
+
+- `paper3/`: the figure data, figure scripts and supplementary videos of OpenFAWE-II, the second part of the
+  paper pair (floating kites and arrays), under the same data-use terms as `paper2/`.
+
 ## [2.0.0-rc3] — 2026-11-30 — pre-release
 
 A pre-release of 2.0: the Makani M600 on a floating platform and in farms on shared mooring lines. The
