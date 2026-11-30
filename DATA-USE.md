@@ -16,7 +16,9 @@ flights on the OC3 spar and on the held deck and the three-spar shared-mooring f
 co-authors, and the same terms apply to them until it is published.
 The figure data and the supplementary videos of that manuscript, the folders `paper3/data/` and `paper3/videos/`,
 are covered by these terms as well and are not under the Apache License 2.0; the scripts in `paper3/scripts/`
-remain under the Apache License 2.0.
+remain under the Apache License 2.0. The animations and the picture of the front page made from the flights of
+that part (`docs/media/openfawe-v2-floating-orbit.gif`, `docs/media/openfawe-v2-floating-orbit.mp4`,
+`docs/media/openfawe-v2-array-orbit.gif` and `docs/media/openfawe-floating-system.png`) are covered as well.
 
 ## 数据使用
 
@@ -26,4 +28,4 @@ remain under the Apache License 2.0.
 `docs/media/openfawe-v1-crosswind-12ms.gif`、`docs/media/openfawe-land-system.png` 以及 `paper2/data/`、`paper2/videos/` 两个文件夹，它们不适用本仓库的 Apache 2.0 许可。
 源代码、模型、`paper2/scripts/` 以及论文 1 的代码与数据（`paper1/`）仍按 Apache 2.0（见 `LICENSE`、`NOTICE`）；程序本身按 `LICENSE-BINARIES.md`。
 
-2.0 预发布版（2.0.0-rc3）新加的示例飞行及其结果——程序 `examples` 文件夹中 OC3 单柱与固定甲板上的漂浮式整次飞行、三台共享系泊阵列——属于这项工作的第二部分，即 Y. Tian 等正在准备的论文，在其发表之前按上面相同的条款使用。该论文的作图数据与补充视频，即 `paper3/data/` 与 `paper3/videos/` 两个文件夹，同样按这些条款使用，不适用 Apache 2.0；`paper3/scripts/` 中的脚本仍按 Apache 2.0。
+2.0 预发布版（2.0.0-rc3）新加的示例飞行及其结果——程序 `examples` 文件夹中 OC3 单柱与固定甲板上的漂浮式整次飞行、三台共享系泊阵列——属于这项工作的第二部分，即 Y. Tian 等正在准备的论文，在其发表之前按上面相同的条款使用。该论文的作图数据与补充视频，即 `paper3/data/` 与 `paper3/videos/` 两个文件夹，同样按这些条款使用，不适用 Apache 2.0；`paper3/scripts/` 中的脚本仍按 Apache 2.0。首页上用这一部分的飞行做的动图与图（`docs/media/openfawe-v2-floating-orbit.gif`、`docs/media/openfawe-v2-floating-orbit.mp4`、`docs/media/openfawe-v2-array-orbit.gif` 与 `docs/media/openfawe-floating-system.png`）同样适用这些条款。

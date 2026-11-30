@@ -15,7 +15,7 @@ REPO = DOCS.parent
 project = "OpenFAWE"
 author = "Yinong Tian"
 copyright = "2026, Yinong Tian and contributors"
-version = release = "1.0.0"
+version = release = "2.0.0-rc3"
 
 extensions = ["myst_parser", "sphinx.ext.mathjax"]
 source_suffix = {".md": "markdown", ".rst": "restructuredtext"}
@@ -25,7 +25,7 @@ exclude_patterns = ["_build", "README.md"]
 suppress_warnings = ["myst.header"]
 
 html_theme = "sphinx_rtd_theme"
-html_title = "OpenFAWE 1.0.0 documentation"
+html_title = "OpenFAWE 2.0 documentation"
 html_static_path = ["_static"]
 html_css_files = ["openfawe.css"]
 html_theme_options = dict(navigation_depth=3, collapse_navigation=False, sticky_navigation=True, titles_only=False,
@@ -36,16 +36,24 @@ html_show_sourcelink = False
 
 GITHUB = "https://github.com/robytian/OpenFAWE/blob/main/"
 PAGES = ("what-it-computes", "installation", "window", "examples", "replay", "export", "running", "output-files",
-         "flight-modes", "validation", "limitations", "faq", "references")
+         "kite-aerodynamics", "rotors-power", "tether", "ground-station", "controller", "platform-sea", "mooring-farms",
+         "coupling", "validation", "limitations", "faq", "references")
 GUIDES = dict(                                  # source, folder of the pages, the chapters' headings in page order
     en=("user-guide.md", "guide", ("## 1. What the program computes", "## 2. Installation", "## 3. The window",
-                                   "## 4. Example flights", "## 5. Replay, wake and plots", "## 6. Export",
-                                   "## 7. Running a simulation", "## 8. Output files", "## 9. The flight modes",
-                                   "## Validation", "## 11. Scope and limitations", "## 12. Questions and answers",
-                                   "## 13. References")),
-    zh=("user-guide.zh.md", "zh", ("## 1. 程序算什么", "## 2. 安装", "## 3. 界面", "## 4. 算例", "## 5. 回放、尾迹与曲线",
-                                   "## 6. 导出", "## 7. 自己计算", "## 8. 输出文件", "## 9. 飞行模式", "## 验证",
-                                   "## 11. 适用范围与局限", "## 12. 常见问题", "## 13. 参考文献")))
+                                   "## 4. Example flights", "## 5. Replay, 3-D view and plots", "## 6. Export",
+                                   "## 7. Running a simulation", "## 8. Output files",
+                                   "## 9. Module: kite and aerodynamics", "## 10. Module: rotors and power system",
+                                   "## 11. Module: tether", "## 12. Module: ground station, perch and deck",
+                                   "## 13. Module: flight controller and flight modes", "## 14. Module: platform and sea",
+                                   "## 15. Module: mooring and farms", "## 16. Module: coupling and time steps",
+                                   "## Validation", "## 17. Scope and limitations", "## 18. Questions and answers",
+                                   "## 19. References")),
+    zh=("user-guide.zh.md", "zh", ("## 1. 程序算什么", "## 2. 安装", "## 3. 界面", "## 4. 算例", "## 5. 回放、三维视图与曲线",
+                                   "## 6. 导出", "## 7. 自己计算", "## 8. 输出文件", "## 9. 模块：风筝与气动",
+                                   "## 10. 模块：旋翼与电力系统", "## 11. 模块：系绳", "## 12. 模块：地面站、栖架与甲板",
+                                   "## 13. 模块：飞行控制器与飞行模式", "## 14. 模块：平台与海况", "## 15. 模块：系泊与阵列",
+                                   "## 16. 模块：耦合与时间步", "## 验证", "## 17. 适用范围与局限", "## 18. 常见问题",
+                                   "## 19. 参考文献")))
 RECORD_KEYS = dict(en=("record-keys.md", "reference/record-keys.md"), zh=("record-keys.zh.md", "zh/record-keys.md"))
 
 
@@ -111,7 +119,7 @@ def build():
             (out/f"{page}.md").write_text(rewrite(text, folder, where, page), encoding="utf-8")
         title = preamble.splitlines()[0]
         intro = "\n".join(line for line in preamble.splitlines()[1:] if line.strip() and not line.startswith(
-            ("[English]", "**English**", "目录", "Contents")) and not re.match(r"^\d+\. \[", line) and line.strip() != "---")
+            ("[English]", "**English**", "目录", "Contents")) and not re.match(r"^(\d+\.|-) \[", line) and line.strip() != "---")
         chapters = "\n".join(f"- [{first_heading(pages[page])}]({page}.md)" for page in PAGES)
         (out/"index.md").write_text(f"{title}\n\n{rewrite(intro, folder)}\n\n{chapters}\n", encoding="utf-8")
     for language, (name, target) in RECORD_KEYS.items():

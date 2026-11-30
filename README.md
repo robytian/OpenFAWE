@@ -1,97 +1,140 @@
 <p align="center">
-  <a href="docs/media/openfawe-v1-whole-flight-12ms.mp4">
-    <img src="docs/media/openfawe-v1-crosswind-12ms.gif" alt="OpenFAWE: the Makani M600 energy kite in crosswind loops at 12 m/s with the free vortex wake of its wing and rotors; click for the whole flight from the perch and back" width="100%">
-  </a>
+  <a href="docs/media/openfawe-v2-floating-orbit.mp4"><img src="docs/media/openfawe-v2-floating-orbit.gif" alt="OpenFAWE 2.0: the Makani M600 on the moored OC3 spar, its vortex-method flight stopped in time while the camera circles the spar, the tether, the three mooring lines, the moving sea and the helical free vortex wake of the kite's wing and rotors" width="100%"></a>
 </p>
 
 <h1 align="center">OpenFAWE</h1>
 
 <p align="center">
-  <b>Free-vortex-wake aerodynamics and whole-flight simulation of airborne wind energy kites</b><br>
-  OpenFAWE Studio · Makani M600 from perch to crosswind power and back · ground station, winch, tether, rotors, power system · CPU and GPU
+  <b>Open-source simulation of floating airborne wind energy</b><br>
+  OpenFAWE Studio 2.0 · Makani M600 on a moored spar and in shared-mooring farms · free vortex wake · HydroDyn, SeaState and MoorDyn · CPU and GPU
 </p>
 
 <p align="center">
-  <a href="https://github.com/robytian/OpenFAWE/releases/latest"><img src="https://img.shields.io/github/v/release/robytian/OpenFAWE?color=1f7ea2&label=release" alt="latest release"></a>
+  <a href="https://github.com/robytian/OpenFAWE/releases"><img src="https://img.shields.io/github/v/release/robytian/OpenFAWE?include_prereleases&color=1f7ea2&label=release" alt="release"></a>
   <a href="https://doi.org/10.48550/arXiv.2610.37313"><img src="https://img.shields.io/badge/arXiv-2610.37313-b31b1b" alt="arXiv 2610.37313"></a>
   <img src="https://img.shields.io/badge/program-Windows%2064--bit-0f2738" alt="program: Windows 64-bit">
-  <img src="https://img.shields.io/badge/GPU-NVIDIA%20CUDA%20(optional)-76b900" alt="GPU: NVIDIA CUDA, optional">
+  <img src="https://img.shields.io/badge/offshore-OpenFAST%205.0.0%20libraries-2b6f8e" alt="offshore: OpenFAST 5.0.0 libraries">
   <img src="https://img.shields.io/badge/source%20licence-Apache--2.0-4a5560" alt="source licence: Apache-2.0">
 </p>
 
 <p align="center">
-  <a href="#openfawe-studio-10">OpenFAWE Studio 1.0</a> ·
+  <a href="#openfawe-studio-20">Studio 2.0</a> ·
+  <a href="#farms-on-shared-moorings">Farms</a> ·
   <a href="#example-flights">Example flights</a> ·
-  <a href="#speed">Speed</a> ·
   <a href="#how-it-was-checked">How it was checked</a> ·
-  <a href="#results-of-the-paper">Paper 1</a> ·
+  <a href="#papers-and-their-data">Papers</a> ·
+  <a href="#the-land-system-openfawe-studio-10">Land system</a> ·
   <a href="#cite">Cite</a>
 </p>
 
 ---
 
-The animation above is 48 s of crosswind flight at 12 m/s, six times faster than real time: the Makani
-M600 flies its loops with the eight rotors working as turbines, and the free vortex wake shed by its wing
-and rotors winds downstream, each filament coloured by the size of its circulation (0 to 8 m²/s). Click it
-for the whole flight (118 s, twelve times faster than real time): the M600 rises from its perch, hovers
-while the tether is paid out, transitions into 24 crosswind loops and returns to the perch, with the electrical
-power at the ground station and the energy so far drawn below the flight. The wake drawn
-is the computed one, saved every 0.5 s of flight in the vortex modes; in the hover modes the aircraft
-flies on Makani's aerodynamic tables and no wake is drawn.
+The picture above stops one vortex-method flight of the M600 on the OC3 Hywind spar at the moment the kite leaves its
+crosswind loops, and walks the camera once around it. Everything drawn is the run's own state at that instant: the
+spar's pose on the sea, the sea surface from the run's SeaState wave field, the three catenary mooring lines, the
+tether, and the wake that the wing (blue, shaded by the size of its circulation) and the rotors (orange) have shed
+during the last loops.
 
-## OpenFAWE Studio 2.0 pre-release
+## OpenFAWE Studio 2.0
 
-A pre-release of the next version, `2.0.0-rc3`, is under
-[Releases](https://github.com/robytian/OpenFAWE/releases): the M600's ground station on a floating
-platform, the OC3 Hywind spar with OpenFAST's HydroDyn, SeaState and MoorDyn, in still water, regular or
-irregular waves, and farms of two or three spars on shared mooring lines, each kite flying its own whole
-flight. It computes the Makani M600 only; the V3 soft kite and the MegAWES rigid kite come in the next
-version. It has not yet been through all the checks planned for 2.0.0 (see the changelog); 1.0.0 below
-is the checked version.
-
-## OpenFAWE Studio 1.0
-
-A Windows program that flies the Makani M600 energy kite with Makani's own flight controller, from the
-perch to crosswind power generation and back to the perch, and shows it in 3-D while it computes.
+OpenFAWE Studio is a Windows program. Version 2.0 puts the ground station of the Makani M600 on a floating platform
+and lets several floating units share their mooring lines. The kite flies from its perch to crosswind power and back
+under Makani's own flight controller, while the platform under it heaves, pitches and drifts in the sea.
 
 | | |
 |---|---|
-| **Whole flight** | Perch, hover, payout, transition, crosswind loops, transition out, reel-in and landing on the perch, flown by Makani's M600 flight controller (compiled from Makani's source) |
-| **Ground system** | GS02 ground station with its winch, drum and levelwind; variable-length lumped-mass tether with bridle |
-| **Power** | Eight rotors on Makani's Rev4 tables, motors and the stacked power system; the ground energy of every flight mode |
-| **Aerodynamics** | Makani's aerodynamic database, or the vortex step method with a free vortex wake and rotor rings in the flying modes |
-| **Short windows** | Six vortex models (VSM, lifting line, vortex lattice; free or straight wake), fixed in the wind, a circular crosswind loop or Makani's nominal loop, with gusts and wind shear |
-| **Hardware** | Tree code on all CPU cores, or an NVIDIA GPU for the wake sums; chosen automatically |
-| **Output** | Replay with a time line and live plots of any recorded quantity; ParaView (VTP/PVD), CSV, screenshots, GIF and MP4 videos |
+| **Floating whole flight** | The GS02 ground station on the deck of the OC3 spar; the platform is a rigid body with six degrees of freedom, pulled by the tether and moved by the sea, and it carries the ground station under the kite |
+| **Sea and mooring** | HydroDyn and SeaState for the water's forces, MoorDyn for the lines (the OpenFAST 5.0.0 libraries, called every 10 ms); still water, regular waves or JONSWAP seas |
+| **Farms** | Two spars side by side or three in a row, 400 m apart, on shared lines with a clump weight in the middle; every kite with its own controller in its own process, one mooring system for the farm |
+| **Reference base** | The same flight with the deck held still, to separate what the platform's motion changes |
+| **Kite and power** | Makani's aerodynamic tables or the vortex step method with a free wake and rotor rings; eight rotors, motors and the stacked power system with an energy account per flight mode |
+| **Output** | 3-D replay with the moving sea, platforms and lines; plots of the platform's six motions; ParaView, CSV and video exports that carry the platform |
 
-**Get it:** download `OpenFAWE-Studio-1.0.0-win64.zip` from
-[Releases](https://github.com/robytian/OpenFAWE/releases), check its SHA-256 against the release page,
-unzip it and run `OpenFAWE Studio.exe` (the program is not code-signed: "More info", then "Run anyway").
-Then **Open run** (it opens the program's examples folder) → `e4-tables-10ms\run` → **Play replay**, or press
-**Run** to fly yourself.
-`start /wait "" "OpenFAWE Studio.exe" --self-test` checks an installation in about a minute.
-Windows 10 or 11, 64-bit; 8 GB of memory (16 GB for long vortex flights); about 3 GB of disk for the program and
-the examples.
+**This version computes the Makani M600 only.** The V3 soft kite and the MegAWES rigid kite come with the next
+version. 2.0.0-rc3 is a pre-release: the self-test on a second computer with an NVIDIA GPU and the independent review
+planned for 2.0.0 are still to be done; [1.0.0](https://github.com/robytian/OpenFAWE/releases/tag/v1.0.0) remains the
+fully checked land version.
 
-The [user guide](docs/user-guide.md) ([中文](docs/user-guide.zh.md)) explains every panel, the example
-flights, the output files and how the program was checked.
+**Get it.** Download `OpenFAWE-Studio-2.0.0-rc3-win64.zip` from
+[Releases](https://github.com/robytian/OpenFAWE/releases) and compare its SHA-256 with the release page. Unzip it into a
+short folder whose path holds only English letters, digits and spaces, such as `C:\OpenFAWE` (the hydrodynamic
+libraries cannot open other paths), and start `OpenFAWE Studio.exe`; the program is not code-signed, so answer Windows
+with "More info" and "Run anyway". **Open run** → `floating-spar-10ms\run` or `array-l3-jonswap\run` → **Play replay**;
+or pick **Floating whole flight** or **Array whole flight** as the motion and press **Run**.
+`start /wait "" "OpenFAWE Studio.exe" --self-test` checks an installation.
+
+The [user guide](docs/user-guide.md) ([中文](docs/user-guide.zh.md)) is organised by module: the program and its
+windows first, then the kite, rotors and power, tether, ground station and controller, platform and sea, mooring and
+farms, and how each of them was checked.
+
+## Farms on shared moorings
+
+<p align="center">
+  <img src="docs/media/openfawe-v2-array-orbit.gif" alt="Two OC3 spars 400 m apart in still water, joined by a shared mooring line with a clump weight, each with its own M600 and free vortex wake, frozen at one instant of a vortex-method array flight while the camera circles the farm" width="100%">
+</p>
+
+Two spars 400 m apart, joined by one shared line with a clump weight at its middle and held by their own anchor lines,
+each carrying an M600 that flies its own whole flight. The picture is one instant of the vortex-method array flight,
+with both kites leaving their loops; the wakes, tethers, platform poses and line shapes are the run's.
 
 ## Example flights
 
-| Example | Aerodynamics | Wind | Shows |
-|---|---|---|---|
-| `e4-tables-10ms` | Makani's aerodynamic database | uniform 10 m/s | the whole flight with the power system, mode by mode |
-| `bprime6-vortex-10ms` | free vortex wake in the flying modes, tables in hover | uniform 10 m/s | the wake of a whole flight |
-| `vortex-8ms` | as above | uniform 8 m/s | crosswind loops that still use more energy than they make |
-| `vortex-12ms` | as above | uniform 12 m/s | the flight of the animation above |
-| `vortex-shear-10ms` | as above | wind shear 1/7, 10 m/s at 21 m | more power from the faster wind at the kite's height |
-| `f3-vortex-turbulent` | as above | IEC 61400-1 normal turbulence, mean 10 m/s | the whole flight in turbulent wind |
-| `cycle-power-curve` | tables; vortex | 6–14 m/s | break-even crosswind time of a whole flight (CSV) |
+The program comes with 17 examples; each flight opens as a run of your own.
 
-## Speed
+| Example | What it is |
+|---|---|
+| `floating-spar-8ms` … `floating-spar-14ms` | whole flights on the OC3 spar in Makani's JONSWAP sea (significant height 1.5 m, peak period 6.5 s), winds from 8 to 14 m/s in steps of 2 m/s |
+| `floating-fixed-deck-8ms` … `floating-fixed-deck-14ms` | the same four flights with the deck held still |
+| `array-l3-still`, `array-l3-jonswap` | three spars in a row on shared lines, in still water and in Makani's sea; every kite's whole flight |
+| `e4-tables-10ms` | the land flight of 1.0 on Makani's tables, with the power system |
+| `bprime6-vortex-10ms`, `vortex-8ms`, `vortex-12ms`, `vortex-shear-10ms`, `f3-vortex-turbulent` | land flights on the vortex method and its free wake, in steady, sheared or IEC turbulent wind |
+| `cycle-power-curve` | the break-even crosswind time of a whole land flight, 6–14 m/s (CSV) |
 
-The induced velocity of the free wake on 20 570 targets, computed from the source code on a rented Linux server
-(NVIDIA RTX 4090 D, 22 CPU threads), median of five calls:
+The floating and array examples were flown on Makani's aerodynamic tables; their replays draw a level sea, because
+the table flights stored no wave field.
+
+## How it was checked
+
+Each module was first compared with its own reference, then coupled to the others and checked again, always against a
+bound fixed before the run. The [validation chapter](docs/user-guide.md#validation) lists every check. In short:
+
+- **Platform and sea.** In JONSWAP seas of 1.5 m and 6 m the six platform motions stay within 1.5 % of OpenFAST's own
+  standard deviations and the fairlead tensions within 0.04 % of its largest tension.
+- **Shared lines.** Against FAST.Farm 5.0, two floating platforms on a shared line with a clump agree within 1.5 % in
+  motion and 0.35 % in line tension; replaying FAST.Farm's platform motions gives all eleven line tensions within
+  0.114 %.
+- **Coupling in flight.** Feeding the platform motion of a coupled flight to OpenFAST's HydroDyn and MoorDyn drivers
+  gives back the water and mooring forces that the flight used, within 0.4 % and 1.7 % over the crosswind phase.
+- **Windows against Linux.** A whole floating flight from the Windows program keeps the Linux flight's sequence of
+  flight modes, every mode's length within 1 %, the ground energy within 1e-6 and the largest platform offset within
+  1 cm.
+- **The land modules** (1.0): aerodynamics against wind-tunnel, RANS and open-source vortex-step results, the free
+  wake's convergence, Makani's controller rebuilt from source, the tether and ground station against Makani's own C++,
+  and the closed energy account of the whole flight.
+
+## Papers and their data
+
+| Folder | Paper |
+|---|---|
+| [`paper3/`](paper3) | *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part II: Floating kites and arrays* (Energy, manuscript): figure data, figure scripts and the three videos |
+| [`paper2/`](paper2) | Part I of the same pair, on the land-based whole flight and a cycle-energy model (submitted to Energy): figure data, scripts and two videos |
+| [`paper1/`](paper1) | Y. Tian, S. Wang, *Free-vortex-wake dynamics of airborne wind energy kites in crosswind flight*, [arXiv:2610.37313](https://doi.org/10.48550/arXiv.2610.37313): code and data |
+
+## The land system (OpenFAWE Studio 1.0)
+
+<p align="center">
+  <a href="docs/media/openfawe-v1-whole-flight-12ms.mp4">
+    <img src="docs/media/openfawe-v1-crosswind-12ms.gif" alt="The Makani M600 on land in crosswind loops at 12 m/s with the free vortex wake of its wing and rotors; click for the whole flight from the perch and back" width="80%">
+  </a>
+</p>
+
+Version 1.0 flies the M600 from the GS02 ground station on land: perch, hover, payout, transition, crosswind loops,
+transition out, reel-in and landing, with the winch, the lumped-mass tether, the eight rotors and the power system.
+The animation is 48 s of crosswind flight at 12 m/s with the computed wake; click it for the whole flight. Everything
+of 1.0 is still in 2.0, and the six land examples ship with it.
+
+**Speed of the wake sums.** The induced velocity of the free wake on 20 570 targets, from the source code on a rented
+Linux server (NVIDIA RTX 4090 D, 22 CPU threads), median of five calls:
 
 | Wake | CPU, 1 thread | CPU, 22 threads | GPU, double | GPU, mixed |
 |---|---|---|---|---|
@@ -100,34 +143,8 @@ The induced velocity of the free wake on 20 570 targets, computed from the sourc
 | 1 872 rows, 410 k segments | 2.59 s | 0.27 s | 0.30 s | 0.39 s |
 | 3 744 rows, 820 k segments | 3.43 s | 0.52 s | 0.53 s | 0.52 s |
 
-The exact direct sum takes 6.6–50 s on the same 22 threads. Every mode agrees with the CPU tree code:
-the GPU in double precision to within 2e-15 m/s, in mixed precision within a tenth of the tree code's own error.
-
-## How it was checked
-
-Each part was checked on its own, then coupled and checked again; the
-[validation chapter](docs/user-guide.md#validation) gives every check with its reference, method and result:
-the aerodynamics against wind-tunnel, RANS and open-source vortex-step results; the free wake's convergence;
-Makani's controller rebuilt from source and compared across machines; the tether and ground station
-against Makani's own C++ models; the closed energy account of the whole flight; and repeatability.
-
-## Results of the paper
-
-From Y. Tian, S. Wang, *Free-vortex-wake dynamics of airborne wind energy kites in crosswind flight*,
-[arXiv:2610.37313](https://doi.org/10.48550/arXiv.2610.37313) (2026):
-
-| | |
-|---|---|
-| **Verification** | Reproduces an independent vortex step code to 10⁻⁹ on the rigid-wing Makani M600 and within 0.3 % in lift and 0.9 % in drag on the TU Delft V3 kite, whose RANS lift it matches within 3.1 % |
-| **Finite wakes** | For fixed kites the lift deficit of a finite wake is the far field of its starting vortex, which fixes the wake length before a run; the vortex core must stay below the narrowest panel width |
-| **Kite on its loop** | The helical tip-vortex pair of the M600 lowers its lift by about 0.5 % from 5 to 13 m/s |
-| **Rotor slipstreams** | Free rotor rings do not converge with the time step; an undeformed slipstream tube converges and raises the lift by 1.9 %, a slipstream deflected by the wing lowers it by 3.5 % |
-| **Two kites** | A second unit one loop diameter downstream loses 0.5 % of its lift and 2.2 % of its aerodynamic power, with or without rotors |
-
-<p align="center">
-  <img src="docs/media/openfawe-land-system.png" alt="The land-based airborne wind energy system in OpenFAWE: the Makani M600 on its crosswind loop with the free vortex wake of its wing and rotors, the tether and the GS02 ground station" width="100%">
-</p>
-<p align="center"><sub>The land-based airborne wind energy system as OpenFAWE flies it, to scale: the Makani M600 on its crosswind loop at 12 m/s with the free vortex wake of its wing (blue) and rotors (orange), the tether and the GS02 ground station (example flight <code>vortex-12ms</code>; the ground station is drawn after GS02's dimensions).</sub></p>
+The exact direct sum takes 6.6–50 s on the same 22 threads. Every mode agrees with the CPU tree code: the GPU in double
+precision to within 2e-15 m/s, in mixed precision within a tenth of the tree code's own error.
 
 ## Source code: quick start
 
@@ -137,16 +154,15 @@ Python 3.12 or newer.
 git clone https://github.com/robytian/OpenFAWE.git && cd OpenFAWE
 python -m venv .venv
 .venv/bin/pip install -e ".[fast,paper,test]"          # Windows: .venv\Scripts\pip
-.venv/bin/python -m unittest discover -s tests -t .      # 831 tests
+.venv/bin/python -m unittest discover -s tests -t .
 ```
 
-Two of the 831 tests fail, and are published as they are. They are the variable-length tether at full
-length against the fixed-length one (`tests/test_variable_line.py`: 7.8e-11 against the bound of 1e-12
-written first) and the kite at rest on the perch (`tests/test_perch.py`: 40 mm and 0.8° within 10 s against
-5 mm and 0.1°). Both come from methods taken over from Makani as they are, and the program was not changed
-to pass them; [section 11 of the user guide](docs/user-guide.md#11-scope-and-limitations) gives the causes.
-Eight tests of release 0.2.0 compare with development records or use modules that are not published and
-stop with an error; 17 are skipped, each with its reason.
+In release 1.0.0, 2 of the 831 tests failed and were published as they are: the variable-length tether at full
+length against the fixed-length one (`tests/test_variable_line.py`) and the kite at rest on the perch
+(`tests/test_perch.py`); both come from methods taken over from Makani unchanged, and the
+[limitations](docs/user-guide.md#17-scope-and-limitations) give the causes. The test run of the 2.0 pre-release on a clean copy of this
+repository is one of the checks still open; its floating modules call the OpenFAST 5.0.0 libraries (HydroDyn,
+SeaState, MoorDyn).
 
 One M600 on its crosswind loop at 9 m/s with its tether, a few steps on the CPU tree code:
 
@@ -154,45 +170,17 @@ One M600 on its crosswind loop at 9 m/s with its tether, a few steps on the CPU 
 .venv/bin/python paper1/crosswind/c3_pair.py local/runs/demo --single --laps 1 --steps 50
 ```
 
-Two kites one loop diameter apart, with the eight rotors and their vortex rings, as in the paper
-(add `--backend cuda_tree` on a computer with an NVIDIA GPU):
-
-```bash
-.venv/bin/python paper1/crosswind/c3_pair.py local/runs/pair --spacing 1.0 --laps 5 \
-    --rotors 97.4 --keep-ring-steps 100 --ring-drift --ring-sheet-drift --ring-ambient-spacing \
-    --ring-surface-overlap 2 --ring-surface-core 0.1 --ring-core 0.45 --save-final --frames 24
-```
-
-A run writes `history.json` and `checks.json` (settings, verdicts, loads) and the stored wake networks
-`state_<step>.npz`. The versions of the paper runs are pinned in
-[`requirements-paper1.txt`](requirements-paper1.txt).
-
-## Reproduce the paper
-
-Everything behind the figures and tables of the arXiv paper is in [`paper1/`](paper1):
-
-- [`paper1/scripts`](paper1/scripts), [`paper1/extra`](paper1/extra), [`paper1/fig`](paper1/fig): the
-  method and verification part (convergence ladders, tree code, wake length, vortex core, closure
-  conditioning) with their job lists and evidence files;
-- [`paper1/crosswind`](paper1/crosswind): the kite on its loop, the rotor slipstreams and the two kites,
-  with the command line of every run in [`RUNS.md`](paper1/crosswind/RUNS.md), the read-back files in
-  `results/` and the receipts of the production runs in `receipts/`.
-
-Every run records the commit of the code that produced it; the manifests list the origin and SHA-256 of
-every published file. The complete time histories and wake networks (several GB) are not in the
-repository and are regenerated by the run scripts.
-
 ## Repository layout
 
 | Folder | Content |
 |---|---|
-| [`src/openfawe`](src/openfawe) | `aero` (wing methods, wakes, Biot–Savart backends), `rotor`, `flight` (with the interface to Makani's flight controller), `tether`, `ground` (ground station, perch, winds, the whole flight), `power`, archives and rendering |
+| [`src/openfawe`](src/openfawe) | `aero` (wing methods, wakes, Biot–Savart backends), `rotor`, `flight` (with the interface to Makani's flight controller), `tether`, `ground` (ground station, perch, deck seat, winds, the whole flight), `power`, `floating` (platform, HydroDyn and SeaState interface, MoorDyn and the farm's shared lines), `structure`, archives and rendering |
 | [`apps/studio`](apps/studio) | OpenFAWE Studio: the program, its packaging scripts and its tests |
-| [`cases`](cases) | Kite, rotor, tether, playbook and ground-station models |
+| [`cases`](cases) | Kite, rotor, tether, ground-station and offshore site models |
 | [`tests`](tests) | Unit and regression tests |
-| [`paper1`](paper1) | Code and data of the arXiv paper |
-| [`docs`](docs) | The user guide of OpenFAWE Studio, the method comparison report, design documents, figures and the media of this page. Its `tasks` subfolder holds what the program loads at run time (the whole flight on the vortex method, the power settings, the energy account) and the build of Makani's controller without the GNU Scientific Library; the folder names there carry the numbers of development records that are not published |
-| [`third_party`](third_party) | Licences and file-level attributions of the ported and transcribed sources; Makani's flight controller compiled as a Windows library |
+| [`paper1`](paper1), [`paper2`](paper2), [`paper3`](paper3) | Code and data of the three papers |
+| [`docs`](docs) | The user guide, the documentation site, design documents and the media of this page. Its `tasks` subfolder holds scripts the program loads at run time (the whole flight on the vortex method, the floating and array drivers, the energy account); the folder names there carry the numbers of development records that are not published |
+| [`third_party`](third_party) | Licences and attributions of ported and transcribed sources; Makani's flight controller (land and offshore parameters); the OpenFAST licence, Python interface and OC3 inputs |
 
 ## Cite
 
@@ -211,39 +199,45 @@ The software itself is described in [`CITATION.cff`](CITATION.cff) (GitHub: *Cit
 
 ## Status
 
-OpenFAWE is independent research carried out and funded by the author. The source code here is the
-aerodynamic module with the rotor, flight and tether models of paper 1 (release 0.2.0) and, from release
-1.0.0, the source of what OpenFAWE Studio runs: the whole flight - the interface to Makani's controller, the
-ground station, winch and power system - and the program itself. It is the code the Windows program is
-built from, published as it is, with the internal labels of its development records still in the comments.
-The offshore edition (floating platform, mooring, two kites on a shared mooring) is the next version.
-Results are research output and are not validated for design use.
+OpenFAWE is independent research carried out and funded by the author. The repository holds the source of what
+OpenFAWE Studio runs, published as it is, with the internal labels of its development records still in the comments:
+the aerodynamic module of paper 1 (release 0.2.0), the land whole flight (1.0.0) and the floating platform, mooring
+and farms (2.0 pre-release). Results are research output and are not validated for design use.
 
 ## Data use
 
-The example flights distributed with OpenFAWE Studio 1.0.0 and their results – the program's `examples` folder, the power-curve table, the whole-flight video and the pictures made from them – belong to a manuscript in preparation by Y. Tian and S. Wang. Until that paper is published they may be used to check an installation, to learn the program and to compare with your own simulations, citing this repository (see `CITATION.cff`). They may not be republished, or used as the data of a publication or a thesis, without the author's written permission. Contact: yinong.tian@tecnico.ulisboa.pt. The full terms are in [DATA-USE.md](DATA-USE.md).
+The example flights distributed with OpenFAWE Studio and their results, the videos and pictures made from them, and
+the data and videos in `paper2/` and `paper3/` belong to the two papers above. Until they are published they may be
+used to check an installation, to learn the program and to compare with your own simulations, citing this repository;
+they may not be republished or used as the data of a publication or a thesis without the author's written
+permission. Contact: yinong.tian@tecnico.ulisboa.pt. The terms in full are in [DATA-USE.md](DATA-USE.md).
 
 ## Licence
 
-Source code, models, scripts and the code and data of paper 1: Copyright (c) 2026 Yinong Tian, Apache License 2.0; see
-[LICENSE](LICENSE) and [NOTICE](NOTICE). The OpenFAWE algorithms ported from the Vortex-Step-Method
-(MIT) and OpenFAST/OLAF (Apache-2.0) and the Makani M600 models and routines (Apache-2.0) keep their
-licences; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [`third_party/`](third_party).
-The Windows programs under Releases (OpenFAWE Studio, the Wake Viewer): free for non-commercial use, see
-[LICENSE-BINARIES.md](LICENSE-BINARIES.md). Makani's flight controller in OpenFAWE Studio is compiled from
-Makani's source (Apache-2.0) without the GNU Scientific Library. The example flights, their results and the media
-made from them are under the [data-use terms](DATA-USE.md), not under Apache-2.0.
+Source code, models and scripts: Copyright (c) 2026 Yinong Tian, Apache License 2.0; see [LICENSE](LICENSE) and
+[NOTICE](NOTICE). Ported and transcribed parts keep their licences: the Vortex-Step-Method (MIT), OpenFAST/OLAF and
+OpenFAST's HydroDyn, SeaState and MoorDyn (Apache-2.0), MoorDyn-C (BSD) and Makani's M600 models and controller
+(Apache-2.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [`third_party/`](third_party). The Windows
+programs under Releases are free for non-commercial use, see [LICENSE-BINARIES.md](LICENSE-BINARIES.md). The example
+flights, their results and the media made from them are under the [data-use terms](DATA-USE.md), not under
+Apache-2.0.
 
 Questions and bug reports: please open an issue.
 
 ## 中文说明
 
-OpenFAWE 是作者自费开展的独立研究，做空中风能风筝的自由涡尾迹气动与整次飞行仿真。1.0 版（陆地版）新增 Windows 程序
-OpenFAWE Studio：用 Makani 自己的飞行控制器，让 M600 从栖架起飞，悬停、放绳、转换，进入横风圈发电，再落回栖架；
-地面站、绞盘、系绳、八个旋翼、电机与电力系统一起算，机翼可用 Makani 的气动表或自由涡尾迹方法，并实时看到尾迹。
-程序带算例与结果，下载解压即用，使用说明见[帮助文档](docs/user-guide.zh.md)。arXiv 论文（arXiv:2610.37313）用到的
-源代码按 Apache-2.0 公开；从 1.0.0 起，Studio 运行的那部分源代码（整次飞行、与 Makani 控制器的接口、地面站、绞盘与电力系统，
-以及程序本身）也一并公开，就是打包程序所用的那份代码。漂浮式在下一版。
-计算结果为研究结果，不能用于设计。
+OpenFAWE 是作者自费开展的独立研究，用开源程序仿真漂浮式空中风能系统。2.0 预发布版的 Windows 程序 OpenFAWE Studio
+把 Makani M600 的地面站放到系泊的 OC3 单柱浮式平台上：风筝在 Makani 自己的飞行控制器下从栖架起飞、转入横风圈发电、
+再落回栖架，平台在海浪里随之运动；水动力与系泊用 OpenFAST 5.0.0 的 HydroDyn、SeaState 与 MoorDyn。两台或三台浮式
+平台可以共用系泊缆组成阵列，每台风筝各自完成整次飞行。气动可选 Makani 的气动表或带自由尾迹的涡步法，旋翼、电机与
+电力系统一起算。这一版只能计算 M600，V3 软翼与 MegAWES 刚性翼在下一版加入；第二台电脑上的自检与独立审查还没做，
+需要经过全部检验的版本请用 1.0.0（陆地版）。
 
-**数据使用**：随 OpenFAWE Studio 1.0.0 发布的示例飞行及其结果——程序的 `examples` 文件夹、功率曲线表、整次飞行视频以及用它们做的图——属于 Y. Tian 与 S. Wang 正在准备的一篇论文。在该论文发表之前，它们可用于检查安装、学习使用本程序以及与您自己的仿真结果对比，并请引用本仓库（见 `CITATION.cff`）；未经作者书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。条款全文见 [DATA-USE.md](DATA-USE.md)。
+下载 Releases 里的 `OpenFAWE-Studio-2.0.0-rc3-win64.zip`，解压到只含英文字母、数字与空格的短路径（如 `C:\OpenFAWE`），
+运行 `OpenFAWE Studio.exe`。帮助文档按模块编写，见[中文帮助文档](docs/user-guide.zh.md)。`paper2/`、`paper3/` 分别是
+两篇论文（第一部分、第二部分）的作图数据、脚本与视频。计算结果为研究结果，不能用于设计。
+
+**数据使用**：随 OpenFAWE Studio 发布的示例飞行及其结果、用它们做的视频与图，以及 `paper2/`、`paper3/` 中的数据与视频，
+属于上面两篇论文。在论文发表之前，可用于检查安装、学习本程序以及与您自己的仿真结果对比，并请引用本仓库；未经作者
+书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。条款全文见
+[DATA-USE.md](DATA-USE.md)。
