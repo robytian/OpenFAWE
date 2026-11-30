@@ -1,7 +1,12 @@
 """OF-0013 revision 1 section 5 and addendum 5: one example of the case package from a studio run folder.
 
   python apps/studio/release/make_case.py RUN OUT --name e4-tables-10ms --title "..." [--commit SHA] [--machine TEXT]
-         [--flight-every 10] [--hover-every 100] [--note TEXT]
+         [--flight-every 10] [--hover-every 100] [--note TEXT] [--floating [--frame-every 1000]]
+
+OF-0018 addendum 3: ``--floating`` packs an ``f3d.fly_tables`` run folder (node 3's floating table flights) through
+``floating_case.make_floating_case``: it is converted into the studio's floating run folder first. A studio run with a
+``floating.json`` (the studio's own floating flight, addendum 2) is packed without ``--floating``; its ``floating.json``
+and ``wave-field.npz`` go into ``run/`` with the rest.
 
 OUT/ gets:
 - ``run/``: a studio run folder that the studio replays (``RunFolder``): ``spec.json`` without local paths or git status
@@ -98,6 +103,9 @@ def make_case(run, out, *, name, title, commit=None, machine=None, flight_every=
     (target/"status.json").write_text(json.dumps(status, indent=1, default=str) + "\n", encoding="utf-8")
     if (run/"settings.json").exists():
         shutil.copy2(run/"settings.json", target/"settings.json")
+    for extra in ("floating.json", "wave-field.npz", "wave-field.json"):     # OF-0018 addendum 3: a studio floating run
+        if (run/extra).exists():
+            shutil.copy2(run/extra, target/extra)
     energy = status.get("energy") or {}
     by_mode = energy.get("by_mode") or {}
     if by_mode:
@@ -140,6 +148,32 @@ def make_case(run, out, *, name, title, commit=None, machine=None, flight_every=
     return case
 
 
+def make_array_case(run, out, *, name, title, commit=None, machine=None, flight_every=10, hover_every=100,
+                    frame_every=1000, note=None):
+    """OF-0018 addendum 7: ``make_case.py RUN OUT --array``: OUT/run from ``array_case.from_imam`` (an ``imam_run.shared``
+    run of node 3) and a ``case.json`` saying what it is, how it was thinned and how each unit was judged."""
+    from openfawe_studio import array_case as AC
+    run, out = Path(run), Path(out)
+    if out.exists():
+        raise SystemExit(f"{out} exists")
+    if not (run/"imam-shared.json").exists():
+        raise SystemExit("--array packs an imam_run.shared run folder (imam-shared.json)")
+    summary = AC.from_imam(run, out/"run", name=name, frame_every=frame_every, flight_every=flight_every,
+                           hover_every=hover_every)
+    status = json.loads((out/"run"/"status.json").read_text(encoding="utf-8"))
+    units = {n: dict(periods=c["periods"], frames=c["frames"], net_ground_energy_J=c["net_ground_energy_J"],
+                     P1=(status["judged"].get(n) or {}).get("P1"), E3=(status["judged"].get(n) or {}).get("E3"))
+             for n, c in summary["units"].items()}
+    case = dict(schema="openfawe.studio.case/1", name=name, title=title, kind="array", layout=summary["layout"],
+                sea=summary["sea"], units=units,
+                thinning=dict(flying_modes_every_periods=flight_every, other_modes_every_periods=hover_every,
+                              frames_every_periods=frame_every,
+                              also_kept="every mode change, every period with a stored frame, the last period"),
+                source=dict(run=run.name, commit=commit, machine=machine), note=note)
+    (out/"case.json").write_text(json.dumps(case, indent=1, default=str) + "\n", encoding="utf-8")
+    return case
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="make_case.py")
     ap.add_argument("run")
@@ -151,7 +185,23 @@ def main(argv=None):
     ap.add_argument("--flight-every", type=int, default=10)
     ap.add_argument("--hover-every", type=int, default=100)
     ap.add_argument("--note", default=None)
+    ap.add_argument("--floating", action="store_true")              # OF-0018 addendum 3
+    ap.add_argument("--frame-every", type=int, default=1000)
+    ap.add_argument("--array", action="store_true")                 # OF-0018 addendum 7
     a = ap.parse_args(argv)
+    if a.array:
+        case = make_array_case(a.run, a.out, name=a.name, title=a.title, commit=a.commit, machine=a.machine,
+                               flight_every=a.flight_every, hover_every=a.hover_every, frame_every=a.frame_every, note=a.note)
+        print(json.dumps(dict(units=case["units"], layout=case["layout"]), indent=1))
+        return 0
+    if a.floating:
+        import floating_case
+        case = floating_case.make_floating_case(a.run, a.out, name=a.name, title=a.title, commit=a.commit, machine=a.machine,
+                                                flight_every=a.flight_every, hover_every=a.hover_every,
+                                                frame_every=a.frame_every, note=a.note)
+        print(json.dumps(dict(periods=case["periods"], kept=case["thinning"]["records_kept"],
+                              frames=case["thinning"]["frames"], net_ground_energy_J=case["net_ground_energy_J"]), indent=1))
+        return 0
     case = make_case(a.run, a.out, name=a.name, title=a.title, commit=a.commit, machine=a.machine,
                      flight_every=a.flight_every, hover_every=a.hover_every, note=a.note)
     print(json.dumps(dict(periods=case["periods"], kept=case["thinning"]["records_kept"], frames=case["thinning"]["frames"],

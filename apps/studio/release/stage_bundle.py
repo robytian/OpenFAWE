@@ -139,13 +139,19 @@ def _cases_ignore(folder, names):
     return [n for n in names if n in left]
 
 
-def stage(out, controller, reference=None, examples=None, version=None, commit=None):
+def stage(out, controller, reference=None, examples=None, version=None, commit=None, offshore=None):
+    """``offshore`` (OF-0018 addendum 8, opt-in): dict(controller=the offshore (Norway) controller folder, openfast=the
+    OpenFAST package folder) - then ``resources.OFFSHORE_TASK_FILES`` (and the modules they reach), all of ``cases/``,
+    that controller folder (``controller_build_offshore`` in the release file) and the OpenFAST package at
+    ``resources.OPENFAST_PACKAGE`` come too; with ``references`` (OF-0018 addendum 11, a folder) RS-2's
+    ``floating-20.json`` and ``array-20.json`` go to ``selftest/``. Without it the data root is the 1.0 one, file for file."""
     out = Path(out)
     if out.exists():
         raise SystemExit(f"{out} exists")
     out.mkdir(parents=True)
     studio_files = sorted((STUDIO/"openfawe_studio").glob("*.py"))
-    task_scripts = [REPO/f for f in resources.TASK_FILES if f.endswith(".py")]
+    task_files = tuple(resources.TASK_FILES) + (tuple(resources.OFFSHORE_TASK_FILES) if offshore else ())
+    task_scripts = [REPO/f for f in task_files if f.endswith(".py")]
     modules = closure(studio_files + task_scripts)
     files = {}
     for name in sorted(modules):
@@ -154,7 +160,7 @@ def stage(out, controller, reference=None, examples=None, version=None, commit=N
         target = out/Path(rel).with_suffix(".pyc")
         compile_to(source, target, rel)
         files[target] = dict(source=rel, source_sha256=sha(source))
-    for rel in resources.TASK_FILES:
+    for rel in task_files:
         source = REPO/rel
         if rel.endswith(".py"):
             target = out/Path(rel).with_suffix(".pyc")
@@ -164,7 +170,8 @@ def stage(out, controller, reference=None, examples=None, version=None, commit=N
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
         files[target] = dict(source=rel, source_sha256=sha(source))
-    shutil.copytree(REPO/"cases", out/"cases", ignore=_cases_ignore, dirs_exist_ok=True)
+    shutil.copytree(REPO/"cases", out/"cases", ignore=_cases_ignore if not offshore else shutil.ignore_patterns("__pycache__"),
+                    dirs_exist_ok=True)
     for rel in EXTRA_DATA:
         target = out/rel
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -173,16 +180,31 @@ def stage(out, controller, reference=None, examples=None, version=None, commit=N
     lib = (REPO/controller/"lib") if not controller.is_absolute() else controller/"lib"
     rel_controller = controller.as_posix() if not controller.is_absolute() else f"third_party/{controller.name}"
     shutil.copytree(lib, out/rel_controller/"lib", ignore=shutil.ignore_patterns("__pycache__"))
+    rel_offshore = None
+    if offshore:                                      # OF-0018 addendum 8
+        folder = Path(offshore["controller"])
+        source = (REPO/folder/"lib") if not folder.is_absolute() else folder/"lib"
+        rel_offshore = folder.as_posix() if not folder.is_absolute() else f"third_party/{folder.name}"
+        shutil.copytree(source, out/rel_offshore/"lib", ignore=shutil.ignore_patterns("__pycache__"))
+        package = Path(offshore["openfast"])
+        package = package if package.is_absolute() else REPO/package
+        shutil.copytree(package, out/resources.OPENFAST_PACKAGE, ignore=shutil.ignore_patterns("__pycache__"))
     for name in NOTICES:
         shutil.copy2(REPO/"third_party"/name, out/"third_party"/name)
     for name in ("LICENSE-BINARIES.md", "THIRD_PARTY_NOTICES.md"):   # the binary licence (public v0.2.0 text), notices
         shutil.copy2(STUDIO/"release"/name, out/name)
     release = dict(app="OpenFAWE Studio", version=version, commit=commit, controller_build=rel_controller,
                    note="OF-0013: the packaged studio's settings (resources.release_settings)")
+    if rel_offshore is not None:
+        release["controller_build_offshore"] = rel_offshore
     (out/resources.RELEASE_FILE).write_text(json.dumps(release, indent=1) + "\n", encoding="utf-8")
     if reference:
         (out/"selftest").mkdir()
         shutil.copy2(reference, out/"selftest"/"turnkey-20.json")
+    if offshore and offshore.get("references"):      # OF-0018 addendum 11: RS-2's floating and array references
+        (out/"selftest").mkdir(exist_ok=True)
+        for name in ("floating-20.json", "array-20.json"):
+            shutil.copy2(Path(offshore["references"])/name, out/"selftest"/name)
     if examples:
         shutil.copytree(examples, out/"examples")
     manifest = dict(
@@ -203,8 +225,17 @@ def main(argv=None):
     ap.add_argument("--examples", default=None)
     ap.add_argument("--version", default=None)
     ap.add_argument("--commit", default=None)
+    ap.add_argument("--offshore-controller", default=None)         # OF-0018 addendum 8: with --openfast
+    ap.add_argument("--openfast", default=None)
+    ap.add_argument("--offshore-reference", default=None)          # OF-0018 addendum 11: floating-20.json, array-20.json
     a = ap.parse_args(argv)
-    manifest = stage(a.out, a.controller, a.reference, a.examples, a.version, a.commit)
+    if (a.offshore_controller is None) != (a.openfast is None):
+        ap.error("--offshore-controller and --openfast go together")
+    if a.offshore_reference is not None and a.offshore_controller is None:
+        ap.error("--offshore-reference needs --offshore-controller")
+    offshore = None if a.offshore_controller is None else dict(controller=a.offshore_controller, openfast=a.openfast,
+                                                               references=a.offshore_reference)
+    manifest = stage(a.out, a.controller, a.reference, a.examples, a.version, a.commit, offshore=offshore)
     print(json.dumps(dict(modules=len(manifest["modules"]), files=len(manifest["files"]),
                           bytes=sum(f["bytes"] for f in manifest["files"].values()),
                           hidden_imports=len(manifest["hidden_imports"])), indent=1))

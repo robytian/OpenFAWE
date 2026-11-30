@@ -399,7 +399,8 @@ def p1(receipt, records):
         end = dict(reason="failure", type="the child process ended without its final file (an assert of the library, or a crash)",
                    last_recorded_period=last, failing_period=None if last is None else last + 1)
         reasons.append(f"no final file: {end}")
-    elif end["reason"] not in ("gain_ramp_done", "descend_timeout"):
+    elif end["reason"] not in ("gain_ramp_done", "descend_timeout", "parked", "seated"):   # "parked": OF-0011 rev 7
+        # add 28 (PK-5); "seated": add 37 (SE-3)
         reasons.append(f"end reason {end['reason']}: {end}")
     nonfinite = [r["k"] for r in records if r.get("non_finite")]
     if nonfinite:

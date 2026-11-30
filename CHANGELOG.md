@@ -11,6 +11,41 @@ is published that says so and the archived record is annotated; the original is 
 
 ## [Unreleased]
 
+## [2.0.0-rc3] — 2026-11-30 — pre-release
+
+A pre-release of 2.0: the Makani M600 on a floating platform and in farms on shared mooring lines. The
+program is under Releases (`OpenFAWE-Studio-2.0.0-rc3-win64.zip`, marked as a pre-release); this
+repository gains the source it is built from. **This version computes the Makani M600 only; the V3 soft
+kite and the MegAWES rigid kite come in the next version.** The self-test on a second computer with an
+NVIDIA GPU and an independent review, both planned for 2.0.0, were not run before this pre-release; use
+1.0.0 where a checked version is needed.
+
+### Added
+
+- Floating whole flight: the M600's ground station on the OC3 Hywind spar, moved as a rigid body with six
+  degrees of freedom by the water's forces from HydroDyn and SeaState and the mooring lines' from MoorDyn
+  (OpenFAST 5.0.0), called every 10 ms; still water, regular or irregular (JONSWAP) waves; or the same
+  flight on a deck held still. `src/openfawe/floating` and the floating and array scripts the program
+  loads (`docs/tasks/OF-0011-floating20261105`).
+- Array whole flight: two or three spars, 400 m apart, joined by shared mooring lines with a clump at the
+  middle of each; every kite flies its own whole flight in its own process, and one MoorDyn system carries
+  the lines of the whole farm. On Windows the array flies in still water; arrays in waves are replayed.
+- OpenFAWE Studio: the floating and array flights as motions, the platform, its mooring lines and the sea in
+  the 3D view, the platform's six motions in the curves, and the platform in the ParaView, CSV and video
+  exports; the self-test checks a floating and an array flight too.
+- `third_party/makani-controller-win-nogsl-norway`: the README, binding and layout of Makani's flight
+  controller with its offshore test-site parameters, built like the land one without the GNU Scientific
+  Library; the library itself is in the program zip.
+- `third_party/openfast-v5-hydrodyn-linux`: OpenFAST's licence, its Python interface and the OC3 spar
+  inputs of its regression tests; the compiled HydroDyn, SeaState and MoorDyn libraries are in the program
+  zip (Windows).
+- `cases/floating`: Makani's offshore buoy and site parameters.
+
+### Changed
+
+- The default paths of the OpenFAST libraries are taken from beside the source tree unless the
+  `OPENFAWE_*` variables name them, as the program does.
+
 - `paper2/`: figure data, figure scripts, the data of Tables 10 and 11 and the two supplementary videos of
   OpenFAWE-I, *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I*,
   submitted to Energy. The data and videos are covered by `DATA-USE.md`, the scripts by the Apache License

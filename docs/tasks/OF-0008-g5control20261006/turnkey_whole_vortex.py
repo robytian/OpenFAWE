@@ -96,7 +96,12 @@ rows also take the rotor rings' induction (``WakeConfig.frozen_rows_drift='ambie
 while the sheet's self-induction is left out of their motion; 'ambient' (the default) is H4's drift.
 ``stall_lag=k`` (revision 22 addendum 8, candidate H6; only with mode 'vortex'): the Oye-type first-order lag of the stalled
 sections' circulation and loads between steps, ``WakeConfig.stall_lag`` k (tau = k c / |U_out|; Oye's constant is 4); None
-(the default) changes nothing.
+(the default) changes nothing. ``stall_lag_mode='implicit'`` (OF-0017 D5; with ``stall_lag``): the same lag inside the
+circulation solve (``WakeConfig.stall_lag_mode``); None (the default) is H6's explicit blend. ``seeding='previous'``
+(OF-0017 D5', only with ``stall_lag_mode='implicit'`` and a platform step; segments ``'+p2pl'``): every step of the
+implicit lag starts from the previous circulation on every panel (``platform_surfaces.previous_choice_step``).
+``stall_lag_continuation=m`` (OF-0017 D6; with ``stall_lag_mode='implicit'``): ``WakeConfig.stall_lag_continuation``,
+m stages of the lag continuation after a failed Newton attempt (the groups' solver must be a ``newton_anderson`` one).
 
 ``hover_tables=True`` (OF-0010 revision 11, B; decision 0053 addendum 16): the hover modes (``HOVER_TABLE_MODES``) join
 the perch in ``TABLE_MODES`` - Makani's database acts there, the rotor rings are carried on - and the VSM modes are
@@ -257,7 +262,7 @@ class WholeFlightVortex:
                  orthonormalise=False, gpu=False, platform=None, seeding="zero", viscosity=False, local_strip=False,
                  keep_rows=None, hover_tables=False, slipstream="free", hub_inflow="kinematic", state_folder=None,
                  free_rows=None, frozen_drift="ambient", stall_lag=None, wake_frames=None, gpu_settings=None,
-                 ring_inflow=False, quasi_steady=False):
+                 ring_inflow=False, quasi_steady=False, flexible=None, stall_lag_mode=None, stall_lag_continuation=None):
         if mode not in ("vortex", "record"):
             raise ValueError("mode must be 'vortex' or 'record'")
         if orthonormalise and mode != "vortex":
@@ -268,8 +273,10 @@ class WholeFlightVortex:
             raise ValueError(f"platform must be one of {PLATFORMS}")
         if platform is not None and mode != "vortex":
             raise ValueError("platform only with mode 'vortex'")
-        if seeding not in ("zero", "mixed", "strip") or (seeding != "zero" and platform is None):
-            raise ValueError("seeding 'mixed' or 'strip' only with a platform step (OF-0010 P5a, P5a')")
+        if seeding not in ("zero", "mixed", "strip", "previous") or (seeding != "zero" and platform is None):
+            raise ValueError("seeding 'mixed', 'strip' or 'previous' only with a platform step (OF-0010 P5a, P5a'; OF-0017 D5')")
+        if seeding == "previous" and stall_lag_mode != "implicit":
+            raise ValueError("seeding 'previous' only with stall_lag_mode 'implicit' (OF-0017 D5')")
         if viscosity not in (False, True) or (viscosity and platform is None):
             raise ValueError("viscosity only with a platform step (OF-0010 P5c)")
         if viscosity and platform == "p1" and seeding == "zero":  # review P5cR-07: rejected here, not by a fallback each period
@@ -295,6 +302,13 @@ class WholeFlightVortex:
                                       or not np.isfinite(stall_lag) or stall_lag <= 0.0 or mode != "vortex"):
             raise ValueError("stall_lag must be a finite number > 0, with mode 'vortex' (OF-0010 revision 22 addendum 8)")
         self.stall_lag = None if stall_lag is None else float(stall_lag)
+        if stall_lag_mode is not None and (stall_lag_mode != "implicit" or self.stall_lag is None):
+            raise ValueError("stall_lag_mode must be 'implicit', with stall_lag (OF-0017 D5)")
+        self.stall_lag_mode = stall_lag_mode
+        if stall_lag_continuation is not None and (type(stall_lag_continuation) is not int or stall_lag_continuation < 2
+                                                   or stall_lag_mode != "implicit"):
+            raise ValueError("stall_lag_continuation must be an integer >= 2, with stall_lag_mode 'implicit' (OF-0017 D6)")
+        self.stall_lag_continuation = stall_lag_continuation
         if not isinstance(hover_tables, bool) or (hover_tables and mode != "vortex"):
             raise ValueError("hover_tables must be True or False, True with mode 'vortex' (OF-0010 revision 11)")
         self.hover_tables = hover_tables
@@ -389,6 +403,11 @@ class WholeFlightVortex:
                 self.backend = replace(self.backend, wake=replace(self.backend.wake, frozen_rows_drift="ambient_rings"))
             if self.stall_lag is not None:             # revision 22 addendum 8 (B3, H6): the stalled sections' lag
                 self.backend = replace(self.backend, wake=replace(self.backend.wake, stall_lag=self.stall_lag))
+            if self.stall_lag_mode is not None:        # OF-0017 D5: the lag inside the circulation solve
+                self.backend = replace(self.backend, wake=replace(self.backend.wake, stall_lag_mode=self.stall_lag_mode))
+            if self.stall_lag_continuation is not None:   # OF-0017 D6: the lag continuation after a failed Newton
+                self.backend = replace(self.backend, wake=replace(self.backend.wake,
+                                                                  stall_lag_continuation=self.stall_lag_continuation))
             if self.gpu:                               # revision 3 B1: the same wake on the GPU tree code
                 self.backend = replace(self.backend, wake=replace(self.backend.wake, velocity_backend="cuda_tree", cuda=self.cuda))
             if self.density != DENSITY_KG_M3:          # OF-0011 rev 6 add 77 (F3c): the wake's forces at the plant's density
@@ -409,6 +428,39 @@ class WholeFlightVortex:
                     if not same:
                         raise ValueError(f"the P1 case's {label} differ from plan 3.8b's")
                 self.surfaces = p2_surfaces(self.p1) if platform == "p2" else None
+        self.flexible = None                            # OF-0012 addendum 19 (opt-in; None: nothing below is called)
+        self.tether_load = None                         # run_turnkey's optional hook - there only with the structure
+        if flexible is not None:
+            if mode != "vortex" or platform != "p2" or quasi_steady:
+                raise ValueError("flexible only with mode 'vortex' and platform 'p2', not quasi-steady (OF-0012 addendum 19)")
+            import hashlib
+            from openfawe.flight.flexible import FlexibleFlight, structure_tree
+            from openfawe.structure.modal import ModalBasis
+            options = dict(flexible)
+            unknown = set(options) - {"file", "modes", "stiffness", "attachments", "kinematics", "tree", "rotor_moments"}
+            if unknown or "file" not in options or "attachments" not in options:
+                raise ValueError(f"flexible: a dict of file, attachments and optionally modes, stiffness, kinematics, tree, "
+                                 f"rotor_moments; not {sorted(unknown)}")
+            if options.get("rotor_moments", True) is not True:
+                raise ValueError("flexible: rotor_moments is True or not given (OF-0012 addendum 23)")
+            basis = ModalBasis.load(options["file"])
+            second = {}                                 # OF-0012 addendum 21 (opt-in): the second-order kinematics
+            if options.get("kinematics", "linear") != "linear" or "tree" in options:
+                if "tree" not in options or "kinematics" not in options:
+                    raise ValueError("flexible: kinematics and tree come together (OF-0012 addendum 21)")
+                second = dict(kinematics=options["kinematics"], tree=structure_tree(options["tree"], basis))
+            self.flexible = FlexibleFlight(basis, self.p1.assembly, options["attachments"],
+                                           [disc.centre_m for disc in self.discs], [disc.axis for disc in self.discs],
+                                           modes=options.get("modes"), stiffness_factor=float(options.get("stiffness", 1.0)),
+                                           **second, **({} if "rotor_moments" not in options else dict(rotor_moments=True)))
+            self.flexible_file = dict(file=str(options["file"]),
+                                      file_sha256=hashlib.sha256(Path(options["file"]).read_bytes()).hexdigest())
+            if second:
+                self.flexible_file.update(tree=str(options["tree"]),
+                                          tree_sha256=hashlib.sha256(Path(options["tree"]).read_bytes()).hexdigest())
+            self.tether_load = self._tether_load
+            if "rotor_moments" in options:              # OF-0012 addendum 23: run_turnkey's other optional hook
+                self.rotor_moment_load = self._rotor_moment_load
 
     def settings(self):
         out = dict(model="plan 3.8b (revisions 1-3): VSM + free wake with the rotor rings in every flying mode, the strip H-ring-S "
@@ -441,7 +493,16 @@ class WholeFlightVortex:
                                                          **({} if self.stall_lag is None else
                                                             dict(stall_lag=self.stall_lag, stall_lag_option="OF-0010 revision 22 "
                                                                  "addendum 8 (B3, H6): Oye-type first-order lag of the stalled "
-                                                                 "sections' circulation and loads, tau = k c / |U_out|"))),
+                                                                 "sections' circulation and loads, tau = k c / |U_out|")),
+                                                         **({} if self.stall_lag_mode is None else
+                                                            dict(stall_lag_mode=self.stall_lag_mode, stall_lag_mode_option=
+                                                                 "OF-0017 D5: the lag inside the circulation solve (implicit); "
+                                                                 "weights from the previous step's regimes")),
+                                                         **({} if self.stall_lag_continuation is None else
+                                                            dict(stall_lag_continuation=self.stall_lag_continuation,
+                                                                 stall_lag_continuation_option="OF-0017 D6: after a failed "
+                                                                 "Newton attempt, the lag continuation s w, s = 1/m ... 1, "
+                                                                 "each stage by Newton (after Kelley & Keyes 1998, adapted)"))),
                              parasitic=dict(coefficient=TV.PARASITIC_COEFFICIENT, area_m2=TV.REFERENCE_AREA_M2)),
                     flap_increments="MakaniDatabase.loads(acting flaps) - MakaniDatabase.loads(zero flaps)", blown_wing=False,
                     orthonormalise=self.orthonormalise,
@@ -454,6 +515,9 @@ class WholeFlightVortex:
                                        "the strip-theory circulation at the geometric angle on panels stalled at the previous "
                                        "step, the previous circulation elsewhere; 'start' on a state's first step; one retry "
                                        "from zero")
+            elif self.seeding == "previous":           # OF-0017 D5' (D5 supplement 1): replaces P1's text on the seeding
+                platform["seeding"] = ("previous (OF-0017 D5'): the previous step's circulation on every panel, with the "
+                                       "implicit stall lag in the solve; 'start' on a state's first step; one retry from zero")
             elif self.seeding != "zero":               # OF-0010 P5a: replaces P1's text on the seeding
                 platform["seeding"] = ("mixed: after Piszkin & Levinsky, adapted (OF-0010 revision 5 addenda 2-3; decision 0053 "
                                        "addenda 7-8): the previous circulation on panels not stalled at the previous step, "
@@ -475,8 +539,12 @@ class WholeFlightVortex:
                                    ": TAKEOFF_LANDING_SOLVE, the mixed start (after Piszkin & Levinsky) with one retry from zero "
                                    if self.seeding == "mixed" else
                                    ": TAKEOFF_LANDING_SOLVE, the strip-theory start on stalled panels (after Piszkin & Levinsky) "
-                                   "with one retry from zero ") +
+                                   "with one retry from zero " if self.seeding == "strip" else
+                                   ": TAKEOFF_LANDING_SOLVE, the previous circulation on every panel (OF-0017 D5') with one "
+                                   "retry from zero ") +
                                   "(PlatformGroup); the section hand-over is not used"))
+        if self.flexible is not None:                  # OF-0012 addendum 19
+            out["flexible"] = dict(self.flexible.settings(), **self.flexible_file)
         return out
 
     def _b_prime_ring_settings(self):
@@ -905,12 +973,17 @@ class WholeFlightVortex:
 
     def _p2_vsm_loads(self, pose, period, fields, starting):
         """OF-0010 P2: the one vortex system (81 panels, the period's turned geometry and tables); the parasitic drag."""
+        elastic = {} if self.flexible is None else dict(elastic=self.flexible.elastic(period.assembly, pose.rotation))
         try:
-            force_main, moment_main, main_fields = self.main.extra_loads(pose, fields, period.assembly, period.polar)
+            force_main, moment_main, main_fields = self.main.extra_loads(pose, fields, period.assembly, period.polar, **elastic)
         except Exception as error:                     # revision 3 addendum 2 (P38B3-06): attribution only, not a fallback
             if self.gpu and not isinstance(error, FAILURES) and getattr(error, "failed_module", None) is None:
                 error.failed_module = "aerodynamics (VSM on the GPU)"
             raise
+        if self.flexible is not None:                  # OF-0012 addendum 19: this period's panel loads, body axes
+            solution = self.main.state.solution
+            self.flexible.aero_loads(period.assembly, np.asarray(solution.panel_force, dtype=float)@pose.rotation,
+                                     np.asarray(solution.panel_couple, dtype=float)@pose.rotation)
         if starting and self.quasi_steady:             # add 12: no wake state; the rings stay standalone
             self.kind = "qs"
         elif starting:                                 # W7: the rings join the main state after its start solve
@@ -948,6 +1021,8 @@ class WholeFlightVortex:
         else:
             orth = {}
         wants_vsm = mode in self.vsm_numbers and self.fallback_mode != mode
+        if self.flexible is not None:                  # OF-0012 addendum 19: the nodes' displacement and rate of this period
+            self.flexible.begin()
         if mode in self.table_numbers:                 # W2: on the perch, the database term acts; the rings are carried on
             if self.kind == "vsm":
                 self._take_rings_from_vsm(t)
@@ -955,6 +1030,8 @@ class WholeFlightVortex:
                 self._convect_standalone(t)
             self.kind = "strip"
             self.periods["table"] += 1
+            if self.flexible is not None:              # no distributed aerodynamic load is known on the perch
+                self.flexible.no_aero()
             fields.update(whole_model="table", whole_mode=self.names.get(mode, mode), whole_ring_count=int(self.rings.count//RING_NODES),
                           whole_ring_nodes=int(self.rings.count), whole_solve_s=time.perf_counter() - tick)
             self.pose, self.fields = pose, fields
@@ -970,6 +1047,8 @@ class WholeFlightVortex:
                 error.failed_module = "aerodynamics (platform sections)"
                 raise
             platform_fields = flap_increment.fields()
+            if self.flexible is not None:              # OF-0012 addendum 19: the period's surfaces, deformed
+                flap_increment = replace(flap_increment, assembly=self.flexible.surfaces(flap_increment.assembly))
         if wants_vsm:
             if self.kind != "vsm" and self.rings_time_s is not None and self.rings_time_s < t - 0.5*PERIOD_S:
                 self._convect_standalone(t)
@@ -992,6 +1071,8 @@ class WholeFlightVortex:
                 force, moment, strip_fields = self.strip_loads(pose, flap_increment)
                 fields.update(strip_fields)
                 source = "fallback"
+                if self.flexible is not None:          # no panel loads this period: the last solved period's stay
+                    self.flexible.carry_aero()
         else:
             if self.kind == "vsm":
                 self._take_rings_from_vsm(t)
@@ -1001,6 +1082,8 @@ class WholeFlightVortex:
             force, moment, strip_fields = self.strip_loads(pose, flap_increment)
             fields.update(strip_fields)
             source = "fallback"                       # every flying mode is a VSM mode: the strip only falls back
+            if self.flexible is not None:
+                self.flexible.carry_aero()
         held = held_loads(self.body, pose.rotation, pose.rotation@force, pose.rotation@moment)
         rings = self.main.state.rings if self.kind == "vsm" else self.rings
         fields.update(platform_fields)
@@ -1027,6 +1110,8 @@ class WholeFlightVortex:
             return
         t = k*PERIOD_S
         thrusts = [float(v) for v in loads["rotor_thrust_N"]]
+        if self.flexible is not None:                  # OF-0012 addendum 19: the rotors' thrusts on the structure
+            self.flexible.rotor_loads(thrusts)
         if self.ring_inflow:                            # OF-0011 rev 7 addendum 11: before this period's rings are shed
             self.fields.update(self._ring_inflow_fields())
         if self.slipstream != "free":                  # OF-0010 revision 15 with addendum 1 (B')
@@ -1065,6 +1150,32 @@ class WholeFlightVortex:
         if self.gpu:                                   # revision 3 B3: the GPU calls of this period (loads and after_loads)
             now = self._gpu_totals()
             self.fields.update(whole_gpu_calls=now[0] - self.gpu_mark[0], whole_gpu_suspect_pairs=now[1] - self.gpu_mark[1])
+
+    def _rotor_moment_load(self, k, state, aero_moments_world, omegas, omega_rates, inertia_kg_m2, senses):
+        """OF-0012 addendum 23: each rotor's moment on the structure in body axes - the disc's aerodynamic moment, the
+        gyroscopic moment L x omega and the reaction of the rotor's acceleration, term by term what
+        ``FlyingSystem.rotor_moments`` and ``period_loads`` give the rigid body as sums."""
+        rotation = np.asarray(state.rotation, dtype=float)
+        axes = self.flexible.rotor_axes                                 # body axes (the discs are not placed)
+        senses = np.asarray(senses, dtype=float)
+        momentum = (float(inertia_kg_m2)*np.asarray(omegas, dtype=float)*senses)[:, None]*axes
+        reaction = (-float(inertia_kg_m2)*np.asarray(omega_rates, dtype=float)*senses)[:, None]*axes
+        gyroscopic = np.cross(momentum, np.asarray(state.angular_velocity_body_rad_s, dtype=float))
+        self.flexible.rotor_moments(np.asarray(aero_moments_world, dtype=float)@rotation + gyroscopic + reaction)
+
+    def _tether_load(self, k, state, end_force_world, end_point_world, contacts=()):
+        """OF-0012 addendum 19 (``run_turnkey``'s optional hook, set only with the structure): the tether's end force on
+        the wing and the bridle point of this period's evaluation, and (supplement 1) the perch contactors' places (body
+        axes) with their forces (world); then the structure's period - Q held, the modal state advanced - and its fields
+        into this period's record."""
+        if self.mode == "record" or self.pose is None:
+            return
+        rotation = np.asarray(self.pose.rotation, dtype=float)
+        self.flexible.tether_loads(rotation.T@np.asarray(end_force_world, dtype=float),
+                                   rotation.T@(np.asarray(end_point_world, dtype=float) - self.pose.position_m))
+        self.flexible.contact_loads([place for place, _ in contacts],
+                                    [rotation.T@np.asarray(force, dtype=float) for _, force in contacts])
+        self.fields.update(self.flexible.advance(state.angular_velocity_body_rad_s, PERIOD_S))
 
     def _gpu_totals(self):
         if not self.gpu:

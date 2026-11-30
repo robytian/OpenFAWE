@@ -16,6 +16,16 @@ Parts (each a dict with ``passed`` True / False, or None when skipped, and what 
    ('fp64' and 'mixed'). Addendum 20 supplement 2: skipped only without an NVIDIA driver; with a driver and no usable
    GPU (here or in the child) the part fails, with the import traceback in the report.
 
+OF-0018 addendum 11 (only when the release file names an offshore controller, ``controller_build_offshore``):
+
+5. ``floating``: ``turnkey_worker.run``, the floating whole flight on the OC3 spar in the studio's JONSWAP sea, 20 periods,
+   a frame every period, the bundled offshore library; the records as in part 2 (also without ``whole_solve_s``) against
+   ``selftest/floating-20.json``.
+6. ``array``: ``array_worker.run``, two spars sharing a line (L2) in still water, 20 periods (a process per unit); each
+   unit's converted records as in part 5 against ``selftest/array-20.json``.
+7. ``offshore_exports``: from the run of part 5, as the window exports it: ParaView (last frame; the platform's file is
+   there and read back with points), CSV (20 rows, the platform's six motions among the columns), GIF (20 frames).
+
 The report goes to ``self-test.json`` in the folder (default: ``~/OpenFAWE Studio runs/self-test-<UTC time>``) with the
 paths written relative to that folder or to the data root; ``main`` returns 0 when no part failed.
 """
@@ -29,6 +39,10 @@ import traceback
 from pathlib import Path
 
 REFERENCE = "selftest/turnkey-20.json"
+FLOATING_REFERENCE, ARRAY_REFERENCE = "selftest/floating-20.json", "selftest/array-20.json"   # OF-0018 addendum 11
+OFFSHORE_TIME_KEYS = ("wall", "seconds", "whole_solve")     # library_check.TIMING: wall_s, whole_solve_s
+PLATFORM_COLUMNS = ("studio_platform_x_m", "studio_platform_y_m", "studio_platform_z_m", "studio_platform_roll_deg",
+                    "studio_platform_pitch_deg", "studio_platform_yaw_deg")
 PERIODS = 20
 GIF_FPS = 10
 TIME_KEYS = ("wall", "seconds")
@@ -36,14 +50,14 @@ SHEET_ROWS, TREE, BLOCK = 468, dict(theta=0.2, order=2, leaf_size=32), 128
 
 
 # ----- the records of part 2 -------------------------------------------------------------------------------------------
-def canonical_lines(records_path):
+def canonical_lines(records_path, time_keys=TIME_KEYS):
     """(lines, dropped keys): every record with the wall-time keys removed, as JSON with sorted keys."""
     lines, dropped = [], set()
     for line in Path(records_path).read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         record = json.loads(line)
-        for key in [k for k in record if any(word in k.lower() for word in TIME_KEYS)]:
+        for key in [k for k in record if any(word in k.lower() for word in time_keys)]:
             dropped.add(key)
             record.pop(key)
         lines.append(json.dumps(record, sort_keys=True))
@@ -145,6 +159,134 @@ def write_reference(out_path, run_dir, build):
     return value
 
 
+# ----- OF-0018 addendum 11: the offshore flights ----------------------------------------------------------------------------
+def offshore_spec(kind, build=None):
+    """Part 5's floating flight ('floating') or part 6's array ('array') as a Spec."""
+    from .spec import Spec
+    common = dict(platform="oc3_spar", max_periods=PERIODS, flight_frame_every=1, makani_build="" if build is None else str(build))
+    if kind == "floating":
+        return Spec(name="self-test floating", motion="floating_flight", sea="jonswap", **common)
+    if kind == "array":
+        return Spec(name="self-test array", motion="array_flight", sea="still", array_layout="L2", **common)
+    raise ValueError(kind)
+
+
+def offshore_run(kind, run_dir, build=None):
+    """(run folder, the worker's last message, {name: canonical lines}): 'floating' gives one entry ('run'), 'array' one
+    per unit (its converted run folder ``units/N``)."""
+    import queue
+    import threading
+    from . import array_worker, turnkey_worker
+    spec = offshore_spec(kind, build)
+    messages, frames = queue.Queue(), queue.Queue(maxsize=1)
+    target = turnkey_worker.run if kind == "floating" else array_worker.run
+    target(spec.to_dict(), str(run_dir), messages, frames, threading.Event(), threading.Event())
+    last = None
+    while not messages.empty():
+        item = messages.get_nowait()
+        if item[0] != "step":
+            last = item
+    run = Path(run_dir)
+    if kind == "floating":
+        files = {"run": run/"records.jsonl"} if (run/"records.jsonl").exists() else {}
+    else:
+        files = {n.name: n/"records.jsonl" for n in sorted((run/"units").glob("*")) if (n/"records.jsonl").exists()}
+    return run, last, {name: canonical_lines(file, OFFSHORE_TIME_KEYS)[0] for name, file in files.items()}
+
+
+def write_offshore_reference(out_dir, run_dir, build):
+    """The packaging job (from source): parts 5 and 6's flights and their digests, for the bundle."""
+    from .turnkey_worker import library_sha256
+    values = {}
+    for kind, name in (("floating", FLOATING_REFERENCE), ("array", ARRAY_REFERENCE)):
+        run, last, lines = offshore_run(kind, Path(run_dir)/kind, build)
+        value = dict(what=f"OF-0018 addendum 11 RS-2: the {kind} flight, 20 periods, from source in the packaging environment",
+                     kind=kind, sha256={n: digest(v) for n, v in lines.items()}, periods={n: len(v) for n, v in lines.items()},
+                     last_message=list(map(str, last or ())), library=library_sha256(build),
+                     python=platform.python_version(), machine=machine(), lines=lines)
+        target = Path(out_dir)/Path(name).name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
+        values[kind] = value
+    return values
+
+
+def _offshore_part(kind, out, reference):
+    tick = time.time()
+    run, last, lines = offshore_run(kind, out/f"{kind}-20")
+    units = 1 if kind == "floating" else 2
+    complete = (len(lines) == units and all(len(v) == PERIODS for v in lines.values())
+                and (last or ("",))[0] == "finished")
+    row = dict(sha256={n: digest(v) for n, v in lines.items()}, periods={n: len(v) for n, v in lines.items()},
+               last_message=list(map(str, last or ())), wall_s=time.time() - tick)
+    if reference is None:
+        row.update(passed=complete, reference=None, note="no reference in the bundle: only that 20 periods ran")
+        return row
+    same_machine = reference.get("machine") == machine()
+    row.update(reference_sha256=reference["sha256"], identical=row["sha256"] == reference["sha256"],
+               packaging_machine=same_machine)
+    if not row["identical"]:
+        row["difference"] = {n: largest_difference(lines.get(n, []), ref) for n, ref in reference["lines"].items()}
+    if same_machine:
+        row["passed"] = row["identical"] and complete
+    else:
+        row["passed"] = complete
+        row["note"] = ("another machine than the packaging one: the comparison with the reference is for information "
+                       "(processors may round the last digits differently)")
+    return row
+
+
+def part_floating(root, out, reference):
+    return _offshore_part("floating", out, reference)
+
+
+def part_array(root, out, reference):
+    return _offshore_part("array", out, reference)
+
+
+def part_offshore_exports(out):
+    """Part 7: the floating run of part 5 exported as the window does (``main_window.export_*``)."""
+    from .freeflight_io import export_flight_csv, export_flight_paraview, is_flight
+    from .runstore import RunFolder, export_csv, export_paraview
+    from .video import export_video
+    run = RunFolder(out/"floating-20")
+    row = {}
+    try:
+        pvd = (export_flight_paraview if is_flight(run) else export_paraview)(run, out/"floating-paraview",
+                                                                              steps=[run.frame_steps[-1]])
+        import vtk
+        platform_files = sorted((out/"floating-paraview").glob("platform_*.vtp"))
+        points = 0
+        for file in platform_files:
+            reader = vtk.vtkXMLPolyDataReader()
+            reader.SetFileName(str(file))
+            reader.Update()
+            points += reader.GetOutput().GetNumberOfPoints()
+        row["paraview"] = dict(pvd=Path(pvd).name, platform_files=len(platform_files), platform_points=points,
+                               passed=bool(platform_files) and points > 0)
+    except Exception as error:  # noqa: BLE001
+        row["paraview"] = dict(passed=False, error=f"{type(error).__name__}: {error}")
+    try:
+        csv_path = (export_flight_csv if is_flight(run) else export_csv)(run, out/"floating-records.csv")
+        text = Path(csv_path).read_text(encoding="utf-8")
+        header = text.splitlines()[0].split(",") if text else []
+        rows = text.count("\n") - 1
+        missing = [c for c in PLATFORM_COLUMNS if c not in header]
+        row["csv"] = dict(rows=rows, platform_columns_missing=missing, passed=rows == PERIODS and not missing)
+    except Exception as error:  # noqa: BLE001
+        row["csv"] = dict(passed=False, error=f"{type(error).__name__}: {error}")
+    try:
+        gif = export_video(run, out/"floating.gif", fps=GIF_FPS, size=(640, 360))
+        from PIL import Image
+        with Image.open(gif) as image:
+            count = getattr(image, "n_frames", 1)
+        row["video"] = dict(file=Path(gif).name, frames=count, passed=count == PERIODS)
+    except Exception as error:  # noqa: BLE001
+        row["video"] = dict(passed=False, error=f"{type(error).__name__}: {error}")
+    row["passed"] = all(part["passed"] for part in row.values())
+    return row
+
+
 # ----- the parts ----------------------------------------------------------------------------------------------------------
 def _image_ok(image):
     import numpy as np
@@ -153,7 +295,7 @@ def _image_ok(image):
 
 
 def part_cases(root, out):
-    from .runstore import RunFolder
+    from .runstore import ArrayRun, RunFolder
     from .video import render_frames
     examples = sorted(p for p in (root/"examples").glob("*") if (p/"run").is_dir()) if (root/"examples").is_dir() else []
     if not examples:
@@ -162,8 +304,11 @@ def part_cases(root, out):
     for case in examples:
         row = rows.setdefault(case.name, {})
         try:
-            run = RunFolder(case/"run")
+            # OF-0018 addendum 12 record 1: an array run is opened as the window opens it (``open_folder``: array.json)
+            run = ArrayRun(case/"run") if (case/"run"/"array.json").exists() else RunFolder(case/"run")
             row.update(records=len(run.records), frames=len(run.frame_steps))
+            if getattr(run, "is_array", False):
+                row["array_units"] = sorted(run.units)
             if not run.frame_steps:
                 row.update(passed=False, error="no stored frame")
                 continue
@@ -451,8 +596,19 @@ def run_selftest(out=None):
     def save():
         path.write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
     parts = report.setdefault("parts", {})
-    for name, function, args in (("cases", part_cases, (root, out)), ("turnkey", part_turnkey, (root, out, reference)),
-                                 ("exports", part_exports, (out,)), ("gpu", part_gpu, ())):
+    plan = [("cases", part_cases, (root, out)), ("turnkey", part_turnkey, (root, out, reference)),
+            ("exports", part_exports, (out,)), ("gpu", part_gpu, ())]
+    if resources.release_settings().get("controller_build_offshore"):          # OF-0018 addendum 11
+        offshore = {}
+        for kind, name in (("floating", FLOATING_REFERENCE), ("array", ARRAY_REFERENCE)):
+            file = root/name
+            offshore[kind] = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else None
+        report["controller_offshore"] = dict(folder=resources.release_settings()["controller_build_offshore"],
+                                             library=library_sha256(resources.offshore_controller_build()))
+        plan += [("floating", part_floating, (root, out, offshore["floating"])),
+                 ("array", part_array, (root, out, offshore["array"])),
+                 ("offshore_exports", part_offshore_exports, (out,))]
+    for name, function, args in plan:
         tick = time.time()
         parts[name] = _guard(name, function, *args)
         parts[name]["part_wall_s"] = time.time() - tick

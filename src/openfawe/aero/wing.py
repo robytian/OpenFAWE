@@ -299,10 +299,12 @@ class SolveSettings:
             raise ValueError('span_flow_fraction and reverse_flow belong to the full-incidence closure')
         object.__setattr__(self, 'span_flow_fraction', float(fraction))
         object.__setattr__(self, 'reverse_fade', float(fade))
-        if self.jacobian != 'finite_difference' and self.solver not in ('newton', 'newton_picard'):
+        from .nonlinear import NEWTON_ANDERSON_SOLVERS         # OF-0017 D3/D4
+        if self.jacobian != 'finite_difference' and self.solver not in ('newton', 'newton_picard',
+                                                                         *NEWTON_ANDERSON_SOLVERS):
             raise ValueError('active-segment Jacobian requires Newton')
-        if self.solver not in ('fixed_point', 'newton', 'newton_picard'):
-            raise ValueError('circulation solver must be fixed_point, newton or newton_picard')
+        if self.solver not in ('fixed_point', 'newton', 'newton_picard', *NEWTON_ANDERSON_SOLVERS):     # OF-0017 D3/D4
+            raise ValueError('circulation solver must be fixed_point, newton, newton_picard or newton_anderson')
         relaxations = tuple(positive(value, 'fallback relaxation') for value in self.fallback_relaxations)
         if not relaxations or any(value > .1 for value in relaxations):
             raise ValueError('fallback relaxations must be nonempty and at most 0.1')
@@ -355,6 +357,10 @@ def wake_config_metadata(config):
         values.pop('frozen_rows_drift', None)        # OF-0010 revision 22 addendum 4 (H5): the default stays out
     if not values.get('stall_lag'):
         values.pop('stall_lag', None)                # OF-0010 revision 22 addendum 8 (H6): 0 stays out
+    if values.get('stall_lag_mode', 'explicit') == 'explicit':
+        values.pop('stall_lag_mode', None)           # OF-0017 D5: the default stays out
+    if not values.get('stall_lag_continuation'):
+        values.pop('stall_lag_continuation', None)   # OF-0017 D6: 0 stays out
     if values.get('cuda') is None:
         values.pop('cuda', None)
     else:
@@ -461,6 +467,8 @@ def solve_circulation(wing, polar, inflow, operator_matrix, *, structural_veloci
         raise ValueError('settings must be SolveSettings')
     if settings.jacobian != 'finite_difference':
         raise ValueError('lifting-line closure does not support an active-segment Jacobian')
+    if settings.solver.startswith('newton_anderson'):        # OF-0017 D3/D4: the regimes come from the VSM closure
+        raise ValueError('newton_anderson is a VSM circulation solver')
     gamma = (np.zeros(wing.panels) if settings.solver in ('newton','newton_picard') else _section(wing, polar, ambient+known)[0]) if initial is None else _real(initial, "initial circulation").copy()
     if gamma.shape != (wing.panels,):
         raise ValueError("initial circulation shape mismatch")

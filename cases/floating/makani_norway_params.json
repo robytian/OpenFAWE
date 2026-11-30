@@ -1,0 +1,1948 @@
+{
+ "provenance": {
+  "source": "google/makani (Apache-2.0) commit 1d66923, evaluated by Makani's config/mconfig.py at the snapshot's default test site kTestSiteNorway",
+  "script": "docs/tasks/OF-0011-floating20261105/f1a_reference/gen_sub_params.py (F1a), extended for F2-Ma with tether_sim and gs02_sim; the C++ reference driver's params_norway.json",
+  "sha256_of_the_driver_file": "c107753f5986764224525303d19aacc8a0d29f69ff5f8c66ee2183b89e4c870c",
+  "checked": "OF-0011 rev 6 add 73 F3-P (results/f3-p): system = the offshore library's params.json; buoy_sim, gs02_sim, tether_sim, phys_sim = cases/ground/makani_gs02_norway.json"
+ },
+ "system": {
+  "test_site": 3,
+  "test_site_params": {
+   "azi_allow_start": -3.141592653589793,
+   "azi_allow_end": 3.141592653589793,
+   "azi_no_go_size": 0.0
+  },
+  "wing_model": 0,
+  "wing_serial": 8,
+  "wing_serial_is_active": true,
+  "gs_model": 1,
+  "ts": 0.01,
+  "flight_plan": 6,
+  "phys": {
+   "g": 9.81,
+   "rho": 1.22,
+   "P_atm": 102404.39,
+   "R_dry_air": 287.058,
+   "R_water_vapor": 461.5,
+   "g_g": [
+    0.0,
+    0.0,
+    9.81
+   ],
+   "mag_ned": [
+    0.156859,
+    0.004375,
+    0.483152
+   ]
+  },
+  "ground_frame": {
+   "ground_z": 16.99165187347156,
+   "heading": 0.0,
+   "origin_ecef": [
+    3265751.728,
+    287962.154,
+    5452797.993
+   ]
+  },
+  "buoy": {
+   "mass": 756480.0,
+   "center_of_mass_pos": [
+    0.017743,
+    0.0074421,
+    47.803
+   ],
+   "inertia_tensor": {
+    "d": [
+     [
+      272720000.0,
+      -6532.3,
+      -79852.0
+     ],
+     [
+      -6532.3,
+      272690000.0,
+      -28349.0
+     ],
+     [
+      -79852.0,
+      -28349.0,
+      4370300.0
+     ]
+    ]
+   },
+   "bottom_deck_pos_z_v": 63.396,
+   "top_deck_pos_z_v": 5.3,
+   "spar_height": 58.096000000000004,
+   "spar_diameter": 4.5,
+   "tower_height": 5.3,
+   "tower_bottom_radius": 1.605,
+   "tower_top_radius": 0.77
+  },
+  "ground_station": {
+   "azi_ref_offset": 0.0,
+   "gs02": {
+    "gsg_pos_drum": [
+     -2.1,
+     0.0,
+     1.348
+    ],
+    "drum_radius": 1.88,
+    "drum_origin_p": [
+     0.417,
+     0.0,
+     -3.05
+    ],
+    "levelwind_origin_p": [
+     -1.25,
+     0.4,
+     -5.3
+    ],
+    "cassette_origin_l": [
+     -0.2,
+     1.15,
+     -0.12
+    ],
+    "caming_table_drum_angle_rad": [
+     -9.5,
+     -3.8
+    ],
+    "caming_table_low_pitch_mm": [
+     -6.5961,
+     374.6522
+    ],
+    "caming_table_high_pitch_mm": [
+     -68.8652,
+     -246.6691
+    ],
+    "caming_table_min_offset_mm": 19.9,
+    "levelwind_ele_to_shoulder": [
+     -1.4904,
+     0.4
+    ],
+    "levelwind_ele_to_wrist": [
+     0.49045,
+     -0.15
+    ],
+    "gsg_yoke_angle_in_reel_rad": -1.453,
+    "gsg_termination_angle_in_reel_rad": 0.07318,
+    "max_drum_accel_in_reel": 0.2,
+    "perched_wing_pos_p": [
+     0.4,
+     7.8,
+     -4.3
+    ],
+    "racetrack_tether_length": 5.1,
+    "anchor_arm_length": 0.484,
+    "boom_azimuth_p": 1.5707963267948966,
+    "detwist_elevation": 0.39269908169872414,
+    "reel_azi_offset_from_wing": -1.5707963267948966,
+    "drum_angles": {
+     "max": 0.0,
+     "racetrack_high": -3.141592653589793,
+     "racetrack_low": -6.283185307179586,
+     "wide_wrap_low": -10.995574287564276
+    }
+   }
+  },
+  "perch": {
+   "winch_drum_origin_p": [
+    1000000000.0,
+    1000000000.0,
+    1000000000.0
+   ],
+   "gsg_pos_wd": [
+    1000000000.0,
+    1000000000.0,
+    1000000000.0
+   ],
+   "levelwind_origin_p_0": [
+    0.97,
+    0.0,
+    1999999999.9835
+   ],
+   "I_perch_and_drum": 8e+21,
+   "I_drum": 8000.0,
+   "kinetic_friction_perch": 1000.0,
+   "b_perch": 0.0,
+   "b_drum": 19390.454040948815,
+   "perched_wing_pos_p": [
+    1000000000.0,
+    1000000000.0,
+    1000000000.0
+   ]
+  },
+  "winch": {
+   "r_drum": 1.88,
+   "transmission_ratio": 0.0,
+   "velocity_cmd_cal": {
+    "scale": 1.0,
+    "bias": 0.0,
+    "bias_count": 0
+   },
+   "position_cal": {
+    "scale": 1.88,
+    "bias": 0.0,
+    "bias_count": 0
+   },
+   "drum_velocity_cal": {
+    "scale": 1.0,
+    "bias": 0.0,
+    "bias_count": 0
+   }
+  },
+  "gs_imus": [
+   {
+    "parent_cs": 4,
+    "pos": [
+     0.925,
+     -1.12,
+     -0.39
+    ],
+    "dcm_parent2m": {
+     "d": [
+      [
+       -1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "acc_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "gyro_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "mag_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "pressure_cal": {
+     "scale": 100000.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   }
+  ],
+  "gs_gps": {
+   "primary_antenna_p": {
+    "antenna_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pos": [
+     -0.002,
+     0.011,
+     -6.7
+    ]
+   },
+   "secondary_antenna_p": {
+    "antenna_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "pos": [
+     -2.45,
+     -0.428,
+     -6.757
+    ]
+   },
+   "heading_cal": {
+    "scale": 1.0,
+    "bias": 2.964267201587169,
+    "bias_count": 0
+   }
+  },
+  "tether": {
+   "length": 425.8,
+   "linear_density": 0.917,
+   "outer_diameter": 0.0294,
+   "tensile_stiffness": 18000000.0,
+   "bending_stiffness": 35.0,
+   "section_drag_coeff": 0.7,
+   "gsg_ele_to_termination": 0.712
+  },
+  "wing": {
+   "A": 32.9,
+   "b": 25.66,
+   "c": 1.28,
+   "wing_i": 12.0,
+   "m": 1692.2999999999997,
+   "m_tail": 189.2,
+   "I": {
+    "d": [
+     [
+      32005.623749999995,
+      22.581628124999998,
+      35.855606249999994
+     ],
+     [
+      22.581628124999998,
+      9741.301875,
+      17.462420625
+     ],
+     [
+      35.855606249999994,
+      17.462420625,
+      38732.51624999999
+     ]
+    ]
+   },
+   "I_inv": {
+    "d": [
+     [
+      3.1244592454163095e-05,
+      -7.237731321799173e-08,
+      -2.8891227055021847e-08
+     ],
+     [
+      -7.237731321799173e-08,
+      0.00010265593390458093,
+      -4.6215070394498676e-08
+     ],
+     [
+      -2.8891227055021844e-08,
+      -4.6215070394498676e-08,
+      2.5818148154509842e-05
+     ]
+    ]
+   },
+   "i_tail": {
+    "d": [
+     [
+      152.2,
+      -0.5964,
+      61.8
+     ],
+     [
+      -0.5964,
+      1356.5,
+      0.7337
+     ],
+     [
+      61.8,
+      0.7337,
+      1280.2
+     ]
+    ]
+   },
+   "center_of_mass_pos": [
+    -0.081,
+    -0.006,
+    0.126
+   ],
+   "tail_cg_pos": [
+    -5.069,
+    0.002,
+    0.037
+   ],
+   "bridle_pos": [
+    [
+     -0.1494,
+     -5.8843,
+     0.13035
+    ],
+    [
+     -0.1494,
+     5.8661,
+     0.13035
+    ]
+   ],
+   "bridle_rad": 4.786,
+   "bridle_y_offset": -0.5,
+   "horizontal_tail_pos": [
+    -6.776,
+    0.045,
+    0.8165
+   ],
+   "proboscis_pos": [
+    0.62,
+    0.0,
+    -0.203
+   ],
+   "pylon_pos": [
+    [
+     0.8075,
+     -3.793,
+     0.1535
+    ],
+    [
+     0.8075,
+     -1.367,
+     0.1535
+    ],
+    [
+     0.8075,
+     1.06,
+     0.1535
+    ],
+    [
+     0.8075,
+     3.486,
+     0.1535
+    ]
+   ],
+   "b_pylon": 3.26,
+   "mean_rotor_diameter": 2.3000000000000003
+  },
+  "wing_imus": [
+   {
+    "parent_cs": 3,
+    "pos": [
+     0.39,
+     0.085,
+     0.534
+    ],
+    "dcm_parent2m": {
+     "d": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     ]
+    },
+    "acc_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "gyro_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "mag_cal": [
+     {
+      "scale": 0.990106,
+      "bias": -0.0540549,
+      "bias_count": 0
+     },
+     {
+      "scale": 0.995874,
+      "bias": -0.00644475,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.00012,
+      "bias": -0.0797074,
+      "bias_count": 0
+     }
+    ],
+    "pressure_cal": {
+     "scale": 100000.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "parent_cs": 3,
+    "pos": [
+     0.39,
+     -0.085,
+     0.438
+    ],
+    "dcm_parent2m": {
+     "d": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "acc_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "gyro_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "mag_cal": [
+     {
+      "scale": 0.994941,
+      "bias": -0.0465519,
+      "bias_count": 0
+     },
+     {
+      "scale": 0.996176,
+      "bias": -0.00101688,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.00845,
+      "bias": -0.053553,
+      "bias_count": 0
+     }
+    ],
+    "pressure_cal": {
+     "scale": 100000.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "parent_cs": 3,
+    "pos": [
+     0.39,
+     -0.042,
+     0.534
+    ],
+    "dcm_parent2m": {
+     "d": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     ]
+    },
+    "acc_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "gyro_cal": [
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    ],
+    "mag_cal": [
+     {
+      "scale": 0.998271,
+      "bias": 0.043658,
+      "bias_count": 0
+     },
+     {
+      "scale": 0.99416,
+      "bias": 0.00251655,
+      "bias_count": 0
+     },
+     {
+      "scale": 1.00245,
+      "bias": -0.0456833,
+      "bias_count": 0
+     }
+    ],
+    "pressure_cal": {
+     "scale": 100000.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   }
+  ],
+  "wing_gps": [
+   {
+    "antenna_dir": [
+     0.0,
+     -0.342,
+     -0.94
+    ],
+    "pos": [
+     2.78,
+     -0.005,
+     0.376
+    ]
+   },
+   {
+    "antenna_dir": [
+     0.707,
+     0.242,
+     -0.665
+    ],
+    "pos": [
+     2.969,
+     0.005,
+     0.361
+    ]
+   },
+   {
+    "pos": [
+     -0.55,
+     -12.68,
+     -0.435
+    ],
+    "antenna_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   {
+    "pos": [
+     -0.55,
+     12.68,
+     -0.435
+    ],
+    "antenna_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   }
+  ],
+  "rotors": [
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": 0.1448,
+    "version": 5,
+    "dir": -1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.613,
+     3.639,
+     1.597
+    ]
+   },
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": 0.1448,
+    "version": 6,
+    "dir": 1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.613,
+     1.213,
+     1.597
+    ]
+   },
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": 0.1448,
+    "version": 6,
+    "dir": 1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.613,
+     -1.213,
+     1.597
+    ]
+   },
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": 0.1448,
+    "version": 5,
+    "dir": -1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.613,
+     -3.639,
+     1.597
+    ]
+   },
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": -0.1501,
+    "version": 6,
+    "dir": 1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.96,
+     -3.639,
+     -1.216
+    ]
+   },
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": -0.1501,
+    "version": 5,
+    "dir": -1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.96,
+     -1.213,
+     -1.216
+    ]
+   },
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": -0.1501,
+    "version": 5,
+    "dir": -1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.96,
+     1.213,
+     -1.216
+    ]
+   },
+   {
+    "axis": [
+     0.9986295347545738,
+     0.0,
+     0.052335956242943835
+    ],
+    "dcm_b2r": {
+     "d": [
+      [
+       0.9986295347545738,
+       0.0,
+       -0.052335956242943835
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.052335956242943835,
+       0.0,
+       0.9986295347545738
+      ]
+     ]
+    },
+    "local_pressure_coeff": -0.1501,
+    "version": 6,
+    "dir": 1,
+    "D": 2.3,
+    "I": 1.56,
+    "pos": [
+     1.96,
+     3.639,
+     -1.216
+    ]
+   }
+  ],
+  "loadcells": [
+   {
+    "channels": [
+     {
+      "cal": {
+       "scale": 1.0,
+       "bias": 0.0,
+       "bias_count": 0
+      },
+      "strain_location": {
+       "i_msg": 0,
+       "i_strain": 0
+      }
+     },
+     {
+      "cal": {
+       "scale": 1.0,
+       "bias": 0.0,
+       "bias_count": 0
+      },
+      "strain_location": {
+       "i_msg": 0,
+       "i_strain": 1
+      }
+     }
+    ],
+    "dcm_loadcell2b": {
+     "d": [
+      [
+       0.057189,
+       -0.996195,
+       0.065769312096
+      ],
+      [
+       0.754616,
+       -0.0,
+       -0.6561661539389999
+      ],
+      [
+       0.653669,
+       0.087156,
+       0.75174468612
+      ]
+     ]
+    },
+    "channels_to_force_local_xy": {
+     "d": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       -1.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   {
+    "channels": [
+     {
+      "cal": {
+       "scale": 1.0,
+       "bias": 0.0,
+       "bias_count": 0
+      },
+      "strain_location": {
+       "i_msg": 2,
+       "i_strain": 0
+      }
+     },
+     {
+      "cal": {
+       "scale": 1.0,
+       "bias": 0.0,
+       "bias_count": 0
+      },
+      "strain_location": {
+       "i_msg": 2,
+       "i_strain": 1
+      }
+     }
+    ],
+    "dcm_loadcell2b": {
+     "d": [
+      [
+       0.050616,
+       0.996195,
+       0.070952217948
+      ],
+      [
+       -0.814083,
+       -0.0,
+       0.580749147201
+      ],
+      [
+       0.578539,
+       -0.087156,
+       0.810985414185
+      ]
+     ]
+    },
+    "channels_to_force_local_xy": {
+     "d": [
+      [
+       0.0,
+       -1.0
+      ],
+      [
+       1.0,
+       0.0
+      ]
+     ]
+    }
+   }
+  ],
+  "pitot": {
+   "pos": [
+    3.213,
+    0.0,
+    0.443
+   ],
+   "dcm_b2p": {
+    "d": [
+     [
+      0.998629534754574,
+      0.0,
+      0.052335956242944
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      -0.052335956242944,
+      0.0,
+      0.998629534754574
+     ]
+    ]
+   },
+   "port_angle": 0.47,
+   "sensors": [
+    {
+     "max_pressure": 6895.0,
+     "stat_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     "alpha_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     "beta_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     "dyn_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    },
+    {
+     "max_pressure": 6895.0,
+     "stat_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     "alpha_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     "beta_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     },
+     "dyn_cal": {
+      "scale": 1.0,
+      "bias": 0.0,
+      "bias_count": 0
+     }
+    }
+   ],
+   "local_pressure_coeff": 0.168
+  },
+  "gsg": {
+   "ele_axis_z_g": -0.16,
+   "ele_axis_horiz_offset_g": 0.12,
+   "azi_cal": {
+    "scale": 1.0,
+    "bias": 0.0,
+    "bias_count": 0
+   },
+   "ele_cal": {
+    "scale": 1.0,
+    "bias": 0.0,
+    "bias_count": 0
+   }
+  },
+  "wind_sensor": {
+   "pos_parent": [
+    2.32,
+    0.026,
+    -14.9
+   ],
+   "dcm_parent2ws": {
+    "d": [
+     [
+      -0.8013582278294933,
+      0.5981847462866082,
+      0.0
+     ],
+     [
+      0.5981847462866082,
+      0.8013582278294933,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      -1.0
+     ]
+    ]
+   },
+   "on_perch": true
+  },
+  "servos": [
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 1.0,
+    "nonlinear_servo_to_flap_ratio": 0.0
+   },
+   {
+    "linear_servo_to_flap_ratio": 0.0,
+    "nonlinear_servo_to_flap_ratio": 0.401
+   },
+   {
+    "linear_servo_to_flap_ratio": 0.0,
+    "nonlinear_servo_to_flap_ratio": 0.401
+   }
+  ],
+  "joystick": {
+   "cal": {
+    "throttle": {
+     "scale": 1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "roll": {
+     "scale": 1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "pitch": {
+     "scale": 1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "yaw": {
+     "scale": 1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   }
+  },
+  "power_sys": {
+   "use_ground_voltage_compensation": true,
+   "P_source": -1100000.0,
+   "R_tether": 1.0,
+   "R_source": 0.1,
+   "v_source_0": 4200.0,
+   "C_block": 0.006
+  },
+  "power_sensor": {
+   "v_bus_cal": {
+    "scale": 0.33535800137362637,
+    "bias": 0.0,
+    "bias_count": 0
+   },
+   "i_bus_cal": {
+    "scale": 0.02446298847695391,
+    "bias": -50.100200400801604,
+    "bias_count": 0
+   },
+   "v_380_cal": {
+    "scale": 0.13414320054945056,
+    "bias": 0.0,
+    "bias_count": 0
+   },
+   "v_batt_48_cal": {
+    "scale": 0.01834724135771543,
+    "bias": 0.0,
+    "bias_count": 0
+   },
+   "v_release_cal": {
+    "scale": 0.0244140625,
+    "bias": 0.0,
+    "bias_count": 0
+   },
+   "i_release_cal": {
+    "scale": -0.30517578125,
+    "bias": 156.25,
+    "bias_count": 0
+   },
+   "temperature_cal": {
+    "scale": 0.25,
+    "bias": 0.0,
+    "bias_count": 0
+   }
+  },
+  "rotor_sensors": [
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   },
+   {
+    "omega_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    },
+    "torque_cal": {
+     "scale": -1.0,
+     "bias": 0.0,
+     "bias_count": 0
+    }
+   }
+  ],
+  "levelwind": {
+   "drum_angle_to_vertical_travel": -0.0052521131220325465,
+   "pivot_axis_to_bridle_point": 2.139,
+   "azimuth_offset": -0.5672320068981571,
+   "pulley_engage_drum_angle": -3.141592653589793,
+   "elevation_backlash": 0.0,
+   "elevation_nominal": -0.061086523819801536
+  },
+  "comms": {
+   "udpio": {
+    "aio_telemetry_remote_addr": "127.255.255.255",
+    "aio_telemetry_1_remote_port": 27203,
+    "aio_telemetry_2_remote_port": 27204,
+    "aio_telemetry_3_remote_port": 27205,
+    "flight_gear_remote_addr": "127.0.0.1",
+    "flight_gear_remote_port": 40022,
+    "joystick_input_remote_port": 30003
+   },
+   "aio_port": 40000
+  },
+  "sensor_layout": {
+   "pitot_fc_labels": [
+    0,
+    2
+   ]
+  },
+  "hitl": {
+   "config": {
+    "sim_level": 0,
+    "use_software_joystick": false,
+    "gs02_level": 1,
+    "gs02_timeout_sec": 1.0,
+    "motor_level": 1,
+    "motor_timeout_sec": 1.0,
+    "send_dyno_commands": false,
+    "servo_levels": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "servo_timeout_sec": 1.0,
+    "tether_release_level": 1,
+    "tether_release_timeout_sec": 1.0
+   }
+  },
+  "offshore": true,
+  "limits": {
+   "tether_hover_pitch_rom": [
+    -0.6981317007977318,
+    0.3141592653589793
+   ],
+   "tether_hover_roll_rom": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "tether_crosswind_pitch_rom": [
+    -0.6981317007977318,
+    0.3141592653589793
+   ],
+   "tether_crosswind_roll_rom": [
+    -0.8726646259971648,
+    0.8726646259971648
+   ],
+   "tether_pitch_tension_threshold": 50000.0,
+   "trans_in_pitched_forward_alpha": 0.05235987755982989,
+   "crosswind_alpha_limits": [
+    -0.2792526803190927,
+    -0.20943951023931956,
+    0.10471975511965978,
+    0.15707963267948966
+   ],
+   "trans_in_beta_limits": [
+    -0.2617993877991494,
+    -0.12217304763960307,
+    0.12217304763960307,
+    0.2617993877991494
+   ],
+   "crosswind_beta_limits": [
+    -0.17453292519943295,
+    -0.12217304763960307,
+    0.12217304763960307,
+    0.17453292519943295
+   ],
+   "prep_trans_out_beta_limits": [
+    -0.2617993877991494,
+    -0.17453292519943295,
+    0.17453292519943295,
+    0.2617993877991494
+   ],
+   "min_altitude": 90.0
+  }
+ },
+ "sim": {
+  "buoy_sim": {
+   "msl_pos_z_g": 16.99165187347156,
+   "hydrodynamics": {
+    "torsional_damping_x": -317691528.0,
+    "torsional_damping_y": -317656581.0,
+    "torsional_damping_z": -3639585.84,
+    "buoyancy_damping_coeff": 90000.0,
+    "Cd": 0.0,
+    "Ca": 1.0,
+    "Dh": 6.8219,
+    "ki": 1.0188,
+    "uncertainties": {
+     "torsional_damping_x_scale": 1.0,
+     "torsional_damping_y_scale": 1.0,
+     "torsional_damping_z_scale": 1.0,
+     "buoyancy_damping_coeff_scale": 1.0,
+     "Ca_scale": 1.0,
+     "Dh_scale": 1.0,
+     "ki_scale": 1.0
+    }
+   },
+   "mooring_lines": {
+    "yaw_equilibrium_heading": 0.0,
+    "torsional_stiffness_z": 1679506.2899999998,
+    "mooring_attach_v": [
+     0.0,
+     0.0,
+     57.805
+    ],
+    "kt0": 2200.0,
+    "kt1": 32.0,
+    "ct": 110780.0,
+    "uncertainties": {
+     "yaw_equilibrium_heading_delta": 0.0,
+     "torsional_stiffness_z_scale": 1.0,
+     "mooring_attach_pos_x_delta": 0.0,
+     "mooring_attach_pos_y_delta": 0.0,
+     "mooring_attach_pos_z_delta": 0.0,
+     "kt0_scale": 1.0,
+     "kt1_scale": 1.0,
+     "ct_scale": 1.0
+    }
+   },
+   "mass_prop_uncertainties": {
+    "center_of_mass_offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mass_scale": 1.0,
+    "moment_of_inertia_scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "q_0": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "omega_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Xg_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Vg_0": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sea_sim": {
+   "use_waves": true,
+   "significant_height": 1.5,
+   "peak_period": 6.5,
+   "gamma": -1.0,
+   "water_depth": 220.0,
+   "number_of_waves": 50,
+   "initial_frequency": 0.5,
+   "cutoff_frequency": 3.0,
+   "initial_frequency_sampling_delta": 0.02,
+   "wave_heading_ned": 3.490658503988659,
+   "water_density": 1025.0,
+   "grid_half_length": 500.0
+  },
+  "ground_frame_sim": {
+   "pos_ecef": [
+    3265751.728,
+    287962.154,
+    5452797.993
+   ]
+  },
+  "iec_sim": {
+   "v_in": 4.0,
+   "v_out": 25.0,
+   "v_r1": 9.2,
+   "v_r2": 11.0,
+   "hub_height_agl": 201.99165187347154,
+   "rotor_diameter": 220.0,
+   "event_t_start": 10.0,
+   "load_case": 0
+  },
+  "phys_sim": {
+   "air_density": 1.22,
+   "dynamic_viscosity": 1.789e-05,
+   "wind_database": {
+    "name": "20190619-074534-012-00_10mps_00shear.h5"
+   },
+   "wind_database_initial_time": 30.0,
+   "wind_database_y_offset": 0.0,
+   "wind_model": 2,
+   "wind_speed": 10.0,
+   "wind_speed_update": {
+    "num_updates": 0,
+    "offsets": [
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     },
+     {
+      "t_update": 1.7976931348623157e+308,
+      "offset": 0.0
+     }
+    ]
+   },
+   "wind_speed_update_rate_limit": 0.05,
+   "wind_direction": 5.846852994181004,
+   "wind_elevation": 0.0,
+   "wind_shear_exponent": 0.0,
+   "wind_shear_ref_height_agl": 21.0,
+   "wind_veer": 0.0,
+   "wind_veer_start_height_agl": 100.0,
+   "wind_veer_end_height_agl": 200.0
+  },
+  "tether_sim": {
+   "num_nodes": 19,
+   "stiff_len_lim": 1.0,
+   "longitudinal_damping_ratio_active": 0.1,
+   "longitudinal_damping_ratio_staged": 0.14,
+   "bending_damping_ratio_active": 1.0,
+   "ground_contactor_template": {
+    "pos": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spring_const": 20159.99403157895,
+    "damping_coeff": 643.6590731115949,
+    "friction_coeff": 0.8
+   }
+  },
+  "gs02_sim": {
+   "mclaren": {
+    "ts": 0.01,
+    "detwist_setpoint": 3.543018381548489,
+    "reel": {
+     "azi_cmd_filter_omega": 5.0,
+     "azi_cmd_filter_zeta": 1.0,
+     "azi_vel_cmd_ff_gain": 0.75,
+     "azi_error_max": 0.03490658503988659,
+     "azi_vel_cmd_kp": 1.5,
+     "azi_vel_cmd_rate_limit": 0.11,
+     "azi_offset_from_wing": -1.5707963267948966,
+     "drum_angle_upper_limit": -6.210928676147021,
+     "max_drum_accel": 0.2,
+     "little_dead_zone": 0.3333333333333333
+    },
+    "transform": {
+     "azi_dead_zone_half_width": 0.008726646259971648,
+     "azi_decel_ratio": 0.8,
+     "azi_max_accel": 0.11,
+     "azi_nominal_vel": 0.5,
+     "azi_offset_from_wing": -3.141592653589793,
+     "azi_targets_ht2reel": [
+      0.0,
+      0.0,
+      1.5533430342749532,
+      1.5533430342749532,
+      1.5707963267948966
+     ],
+     "azi_targets_reel2ht": [
+      1.5707963267948966,
+      0.0,
+      0.0,
+      1.5533430342749532,
+      1.5707963267948966
+     ],
+     "azi_tols_ht2reel": [
+      1.7453292519943295,
+      0.17453292519943295,
+      0.03490658503988659,
+      0.08726646259971647,
+      0.08726646259971647
+     ],
+     "azi_tols_reel2ht": [
+      0.08726646259971647,
+      0.17453292519943295,
+      0.17453292519943295,
+      0.13962634015954636,
+      0.13962634015954636
+     ],
+     "winch_dead_zone_half_width": 0.0008726646259971648,
+     "winch_decel_ratio": 0.5,
+     "winch_max_accel": 0.025,
+     "winch_nominal_vel": 0.25,
+     "winch_targets_ht2reel": [
+      0.0,
+      -2.8797932657906435,
+      -2.8797932657906435,
+      -3.543018381548489,
+      -6.283185307179586
+     ],
+     "winch_targets_reel2ht": [
+      -6.283185307179586,
+      0.0,
+      -2.8797932657906435,
+      -2.8797932657906435,
+      -3.543018381548489
+     ],
+     "winch_tols_ht2reel": [
+      0.5235987755982988,
+      0.03490658503988659,
+      0.03490658503988659,
+      0.03490658503988659,
+      0.03490658503988659
+     ],
+     "winch_tols_reel2ht": [
+      0.5235987755982988,
+      0.0017453292519943296,
+      0.03490658503988659,
+      0.03490658503988659,
+      0.03490658503988659
+     ],
+     "detwist_targets_ht2reel": [
+      0.0,
+      2.8797932657906435,
+      2.8797932657906435,
+      3.543018381548489,
+      3.543018381548489
+     ],
+     "detwist_targets_reel2ht": [
+      3.543018381548489,
+      0.0,
+      2.8797932657906435,
+      2.8797932657906435,
+      3.543018381548489
+     ],
+     "detwist_max_vel": 1.257
+    },
+    "high_tension": {
+     "m_max_azi_ht": 5000.0,
+     "a_control_threshold_azi_ht": 0.0873,
+     "m_control_threshold_azi_ht": 500.0,
+     "n_demand_azi_ht": 1.0,
+     "a_control_tolerance_azi_ht": 0.0262,
+     "n_control_tolerance_azi_ht": 0.05,
+     "t_threshold_wait_azi_ht": 10.0,
+     "omega_nom": 0.122,
+     "test_threshold": 0.001,
+     "tau_spin": 0.6,
+     "tau_stop": 0.3,
+     "Iz_gndstation": 94400.0,
+     "k_spin": 157300.0,
+     "k_stop": 314700.0,
+     "detwist_max_vel": 1.257
+    }
+   },
+   "azi_accel_kp": 9.5,
+   "detwist_angle_kp": 46.8,
+   "winch_drive_natural_freq": 15.811388300841896,
+   "winch_drive_damping_ratio": 0.55,
+   "dx_dtheta_main_wrap": -0.00696,
+   "dx_dtheta_wide_wrap": -0.0733,
+   "panel": {
+    "port": {
+     "center_panel": [
+      -3.926508733790656,
+      0.7632359815061799
+     ],
+     "radius": 4.0,
+     "z_extents_p": [
+      -4.332,
+      -1.3319999999999999
+     ]
+    },
+    "starboard": {
+     "center_panel": [
+      -3.8450467837532756,
+      -1.102549423267996
+     ],
+     "radius": 4.0,
+     "z_extents_p": [
+      -4.332,
+      -1.3319999999999999
+     ]
+    },
+    "origin_pos_p": [
+     0.288,
+     7.15,
+     -4.332
+    ],
+    "dcm_p2panel": {
+     "d": [
+      [
+       5.941347777051277e-17,
+       0.9702957262759965,
+       0.24192189559966773
+      ],
+      [
+       -1.0,
+       6.123233995736766e-17,
+       0.0
+      ],
+      [
+       -1.4813443754489663e-17,
+       -0.24192189559966773,
+       0.9702957262759965
+      ]
+     ]
+    },
+    "y_extents_panel": [
+     -1.9,
+     2.0
+    ]
+   },
+   "platform_radius": 3.0,
+   "wrap_start_posx_drum": -1.985,
+   "wrap_transition_posx_drum": -1.634,
+   "initial_platform_azi": 7.417649320975901,
+   "initial_drum_angle": -2.9670597283903604,
+   "init_tether_tension": true,
+   "prox_sensor_tether_free_length": 3.02,
+   "min_levelwind_angle_for_tether_engagement": -0.03490658503988659
+  }
+ }
+}

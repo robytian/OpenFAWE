@@ -1,0 +1,17 @@
+--- openfast-v5.0.0-main-20260710-src/openfast-main/modules/hydrodyn/src/HydroDyn_C_Binding.f90	2026-07-10 16:17:26.000000000 +0100
++++ openfast-v5-hdfarmwave-src/openfast-main/modules/hydrodyn/src/HydroDyn_C_Binding.f90	2026-11-14 03:43:42.936090354 +0000
+@@ -383,8 +383,13 @@
+    !     This is only specified as an (X,Y) position (no Z).
+    SeaSt%InitInp%PtfmLocationX         = REAL(PtfmRefPtPositionX_C, ReKi)
+    SeaSt%InitInp%PtfmLocationY         = REAL(PtfmRefPtPositionY_C, ReKi)
++   ! OpenFAWE OF-0011 rev 6 addendum 87 (opt-in build): a platform away from the wave origin gets FAST.Farm's
++   ! Mod_WaveField = 2 (wave phases shifted by its location, Waves.f90); at the origin nothing changes.
++   if (SeaSt%InitInp%PtfmLocationX /= 0.0_ReKi .or. SeaSt%InitInp%PtfmLocationY /= 0.0_ReKi) then
++      SeaSt%InitInp%WaveFieldMod = 2
++   end if
++
+ 
+-   
+    ! Wave elevation output
+    !     Wave elevations can be exported for a set of points (grid or any other layout).
+    !     This feature is used only in the driver codes for exporting for visualization

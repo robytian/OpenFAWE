@@ -47,13 +47,28 @@ def write_mp4_ffmpeg(images, out, size, fps, executable):
     return count
 
 
+def make_scene(plotter, run, *, rotors=True, fuselage=True):
+    """The scene a run is drawn with: ``ArrayScene`` for an array run, else ``Scene`` - with the platform, mooring and
+    sea of a floating run's ``floating.json`` (OF-0018 addendum 6; the window's condition: a platform in it)."""
+    import json
+    from .scene import ArrayScene, Scene
+    if getattr(run, "is_array", False):
+        return ArrayScene(plotter, run, rotors=rotors, fuselage=fuselage)
+    scene = Scene(plotter, rotors=rotors, fuselage=fuselage)
+    file = Path(run.path)/"floating.json"
+    if file.exists():
+        data = json.loads(file.read_text(encoding="utf-8"))
+        if "origin_openfast_m" in data:
+            scene.set_floating(data, run.path)
+    return scene
+
+
 def render_frames(run, *, steps=None, size=(1280, 720), rotors=True, fuselage=True, label="", mode=None):
     """Yield one RGB image (H x W x 3, uint8) per stored frame."""
     import pyvista as pv
-    from .scene import Scene
     plotter = pv.Plotter(off_screen=True, window_size=tuple(int(v) for v in size))
     try:
-        scene = Scene(plotter, rotors=rotors, fuselage=fuselage)
+        scene = make_scene(plotter, run, rotors=rotors, fuselage=fuselage)
         if mode is not None:
             scene.mode = mode
         for step in (run.frame_steps if steps is None else steps):

@@ -129,6 +129,17 @@ class WakeConfig:
     # circulation, the panel forces and couples and the coefficients; attached panels stay quasi-steady. The blended
     # circulation is what the wake carries. Oye's constant is 4 (Hansen, Aerodynamics of Wind Turbines, ch. 9; AeroDyn UAMod 6).
     stall_lag: float = 0.0
+    # How the lag above enters the step (OF-0017 D5; 'explicit', the default, is H6 exactly as above). 'implicit': the
+    # panels not attached in the previous step's solution solve Gamma_i = Gamma_i,prev + w_i (T_i(Gamma) - Gamma_i,prev)
+    # inside the circulation solve (w_i = min(1, dt/tau_i), the same tau_i, fixed during the solve; T the unchanged
+    # closure), so the induction uses the lagged circulation; their forces, couples and coefficients at that circulation
+    # are blended as in H6; the circulation is not blended again. Needs stall_lag > 0.
+    stall_lag_mode: str = 'explicit'
+    # OF-0017 D6 (0, the default: off): with stall_lag_mode 'implicit' (and a newton_anderson solver, checked by the
+    # circulation solve, since a platform group sets its own solve settings), m >= 2 stages of the
+    # lag continuation after a failed Newton attempt (weights s w, s = 1/m ... 1, each stage by Newton from the last
+    # stage's root, the first from the previous circulation), before the Anderson attempts.
+    stall_lag_continuation: int = 0
 
     def __post_init__(self):
         for name in ("dt_s", "core_radius_m", "density_kg_m3", "kinematic_viscosity_m2_s"):
@@ -138,6 +149,15 @@ class WakeConfig:
         if isinstance(lag, bool) or not isinstance(lag, (int, float)) or not np.isfinite(lag) or lag < 0.0:
             raise ValueError("stall_lag must be a finite number >= 0 (0 switches the lag off)")
         object.__setattr__(self, 'stall_lag', float(lag))
+        if self.stall_lag_mode not in ('explicit', 'implicit'):
+            raise ValueError("stall_lag_mode must be 'explicit' or 'implicit' (OF-0017 D5)")
+        if self.stall_lag_mode == 'implicit' and self.stall_lag == 0.0:
+            raise ValueError("stall_lag_mode 'implicit' needs stall_lag > 0 (OF-0017 D5)")
+        stages = self.stall_lag_continuation
+        if type(stages) is not int or stages < 0 or stages == 1:
+            raise ValueError("stall_lag_continuation must be 0 (off) or an integer >= 2 (OF-0017 D6)")
+        if stages and self.stall_lag_mode != 'implicit':     # the solver is checked by the solve (a group sets its own)
+            raise ValueError("stall_lag_continuation needs stall_lag_mode 'implicit' (OF-0017 D6)")
         if self.frozen_rows_drift not in ('ambient', 'ambient_rings'):
             raise ValueError("frozen_rows_drift must be 'ambient' or 'ambient_rings'")
         if self.frozen_rows_drift != 'ambient' and self.free_convection_rows is None:

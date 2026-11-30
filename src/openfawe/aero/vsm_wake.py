@@ -316,7 +316,7 @@ def control_options(config):
 
 def _solve(wing, polar, config, inflow, time, structural_velocity,
            rows=(), cores=None, known=(0.,0.,0.), known_load=(0.,0.,0.), initial=None, surfaces=None,
-           regularization=None, circulation_mask=None):
+           regularization=None, circulation_mask=None, circulation_lag=None):
     extra = {} if surfaces is None else dict(surfaces=surfaces)      # surfaces=None: the calls exactly as before P2
     operator = vsm_wake_influence(wing, rows, config=config, cores=cores, **extra)
     load_operator = vsm_wake_influence(wing, rows, config=config, cores=cores,
@@ -330,7 +330,8 @@ def _solve(wing, polar, config, inflow, time, structural_velocity,
         kinematic_viscosity=config.kinematic_viscosity_m2_s,
         initial=initial, settings=config.solve,
         **({} if regularization is None else dict(regularization=regularization)),   # OF-0010 P5c (None: as before)
-        **({} if circulation_mask is None else dict(circulation_mask=circulation_mask)))   # OF-0010 P5d (None: as before)
+        **({} if circulation_mask is None else dict(circulation_mask=circulation_mask)),   # OF-0010 P5d (None: as before)
+        **({} if circulation_lag is None else dict(circulation_lag=circulation_lag)))      # OF-0017 D5 (None: as before)
 
 
 def solve_finite_vsm(wing, polar, inflow, downstream_rows=(), *,
@@ -402,6 +403,33 @@ def stall_lagged(solution, previous, polar, wing, config, outside_velocity):
         ww = w[:, None] if new.ndim == 2 else w
         return old+ww*(new-old)
     return replace(solution, **{name: blend(name) for name in ("circulation", "panel_force", "panel_couple", "cl", "cd", "cm")})
+
+
+def implicit_lag_weights(previous, polar, wing, config, outside_velocity):
+    """OF-0017 D5: the per-panel weight min(1, dt/tau) of the panels not attached in the PREVIOUS step's solution (its
+    ``panel_regime`` when the closure gives one, else ``not polar.attached`` of its angles), 1 for the others; tau as in
+    ``stall_lag_weights`` (the same constant and the same outside flow of this step). Fixed for the step's solve."""
+    if previous.panel_regime is not None:
+        stalled = np.asarray(previous.panel_regime) != 0
+    else:
+        stalled = ~np.asarray(polar.attached(previous.polar_alpha_rad), dtype=bool)
+    speed = np.maximum(np.linalg.norm(np.asarray(outside_velocity, dtype=float).reshape(-1, 3), axis=1), STALL_LAG_MIN_SPEED_M_S)
+    tau = config.stall_lag*np.asarray(wing.chord_cp, dtype=float)/speed
+    return np.where(stalled, np.minimum(1.0, config.dt_s/tau), 1.0)
+
+
+def implicit_lagged_loads(solution, previous, weights):
+    """OF-0017 D5: the forces, couples and coefficients of the panels with weight below 1 blended towards the previous
+    step's as in H6 (``stall_lagged``); the circulation, solved with the lag inside the closure, is kept as it is. With
+    every weight 1 the solution is returned as it is (bit for bit)."""
+    w = np.asarray(weights, dtype=float)
+    if np.all(w == 1.0):
+        return solution
+    def blend(name):
+        new, old = getattr(solution, name), getattr(previous, name)
+        ww = w[:, None] if new.ndim == 2 else w
+        return old+ww*(new-old)
+    return replace(solution, **{name: blend(name) for name in ("panel_force", "panel_couple", "cl", "cd", "cm")})
 
 
 def advance_vsm_wake(state, polar, config, inflow, *, next_wing=None,
@@ -488,11 +516,27 @@ def advance_vsm_wake(state, polar, config, inflow, *, next_wing=None,
             seed = _real(chosen, 'initial circulation')
             if seed.shape != (wing.panels,):
                 raise ValueError('initial circulation must have one value per panel')
+    implicit = getattr(config, 'stall_lag', 0.0) > 0.0 and getattr(config, 'stall_lag_mode', 'explicit') == 'implicit'
+    lag = None
+    if implicit:                                       # OF-0017 D5: the weights from the previous step, before the solve
+        outside = (ambient_velocity(inflow, wing.cp, new_time)-ambient_velocity(structural_velocity, wing.cp, new_time)
+                   + (0.0 if ring_known_load is None else ring_known_load))
+        lag_weights = implicit_lag_weights(state.solution, polar, wing, config, outside)
+        if circulation_mask is not None:
+            lag_weights = np.where(np.asarray(circulation_mask, dtype=float) == 0.0, 1.0, lag_weights)
+        if not np.all(lag_weights == 1.0):
+            lag = (state.solution.circulation, lag_weights)
+            if getattr(config, 'stall_lag_continuation', 0):   # OF-0017 D6 (0: the pair as in D5)
+                lag = lag + (config.stall_lag_continuation,)
     solution = _solve(wing, polar, config, inflow, new_time,
         structural_velocity, rows[:1], cores, known, known_load, seed, **({} if surfaces is None else dict(surfaces=surfaces)),
         **({} if regularization is None else dict(regularization=regularization)),
-        **({} if circulation_mask is None else dict(circulation_mask=circulation_mask)))
-    if getattr(config, 'stall_lag', 0.0) > 0.0:         # OF-0010 revision 22 addendum 8 (H6); 0: the solution as before
+        **({} if circulation_mask is None else dict(circulation_mask=circulation_mask)),
+        **({} if lag is None else dict(circulation_lag=lag)))
+    if implicit:
+        if lag is not None:
+            solution = implicit_lagged_loads(solution, state.solution, lag[1])
+    elif getattr(config, 'stall_lag', 0.0) > 0.0:       # OF-0010 revision 22 addendum 8 (H6); 0: the solution as before
         outside = (ambient_velocity(inflow, wing.cp, new_time)-ambient_velocity(structural_velocity, wing.cp, new_time)
                    + (0.0 if ring_known_load is None else ring_known_load))
         solution = stall_lagged(solution, state.solution, polar, wing, config, outside)

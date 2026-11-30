@@ -1,0 +1,427 @@
+{
+ "version": "2.0.0-rc3",
+ "date": "2026-11-30",
+ "note": "Files added or changed by the 2.0.0-rc3 pre-release (decision 0079); the files of earlier releases are listed in MANIFEST.json and MANIFEST-1.0.0.json.",
+ "files": {
+  "CHANGELOG.md": {
+   "bytes": 11569,
+   "sha256": "5997978e42f99daf5e5dc40ce8befa1c3e0dba1bab7ed657b5ad4360781b4f71"
+  },
+  "DATA-USE.md": {
+   "bytes": 3328,
+   "sha256": "96e6516f4a44410f0b293157b15ba53c05eb39a4fa6c8cf9a9b30965bde4d65c"
+  },
+  "README.md": {
+   "bytes": 17235,
+   "sha256": "c23c06a50724d57337ac579b9cc23514fe196cd8a1278af6f9de514ceb035844"
+  },
+  "apps/studio/openfawe_studio/__main__.py": {
+   "bytes": 3859,
+   "sha256": "4f5f72440015153778579b663728c00e776a4eb70e65845bcf76dbae397eee2d"
+  },
+  "apps/studio/openfawe_studio/array_case.py": {
+   "bytes": 15526,
+   "sha256": "ec3e07eb6b1670ab8d7c99b8580e2d2b6dc4a3ddd16eace18e94c1fb7321c931"
+  },
+  "apps/studio/openfawe_studio/array_worker.py": {
+   "bytes": 9130,
+   "sha256": "315b9780de55650121ac049fa33cfe5ec1e625177062b9bc6f579570367798fb"
+  },
+  "apps/studio/openfawe_studio/main_window.py": {
+   "bytes": 44789,
+   "sha256": "7a9d441869a7062375afcfd13459e598f6a09020f7f5cc87d012aeec2ddae632"
+  },
+  "apps/studio/openfawe_studio/resources.py": {
+   "bytes": 9494,
+   "sha256": "c0b0a9a218aeee19fd0c2b50cda94b80fbc5ba8f520738e16426f2693cc4204c"
+  },
+  "apps/studio/openfawe_studio/runstore.py": {
+   "bytes": 17557,
+   "sha256": "dd94b4f6a100de22792312fde01b1cc3d361f08008a312a10701320c2cf190c9"
+  },
+  "apps/studio/openfawe_studio/scene.py": {
+   "bytes": 27872,
+   "sha256": "fce145fc01505b4bdb5162bc86e584e51a78ef761337db93f0e1c370559907a7"
+  },
+  "apps/studio/openfawe_studio/selftest.py": {
+   "bytes": 31622,
+   "sha256": "a8dfc8cdf6acc92b7ff10bfe8b5923b15438c5f049c6b3b756c01f9320da1273"
+  },
+  "apps/studio/openfawe_studio/spec.py": {
+   "bytes": 21782,
+   "sha256": "dc85d05ffa260ea74336dc9c2c76aacd9f3cae624b8a2c677e7b9aec14635bd1"
+  },
+  "apps/studio/openfawe_studio/turnkey_worker.py": {
+   "bytes": 28180,
+   "sha256": "8045f9b2df4faa189a851138fb351ece7cfa5890a7ec72a02c89bfb01b90fd50"
+  },
+  "apps/studio/openfawe_studio/video.py": {
+   "bytes": 6598,
+   "sha256": "d72199a51fb9df533bbb8b88e1352bf2993e74038f2eb193206fdab60f6ce1cb"
+  },
+  "apps/studio/release/LICENSE-BINARIES.md": {
+   "bytes": 2036,
+   "sha256": "263376b08e55fd9f03790f37033edfc2082b5fcbee6ed80d483272c147bbbb04"
+  },
+  "apps/studio/release/floating_case.py": {
+   "bytes": 19222,
+   "sha256": "463e2245493ab9355941013c7e0cdd36cf405a94b09d5b7a0cab1cb356aa926f"
+  },
+  "apps/studio/release/make_case.py": {
+   "bytes": 12693,
+   "sha256": "7a242e43b3929bb11443c9e07c5c121695cc2037c8202a5b20ac43af2bfe3af4"
+  },
+  "apps/studio/release/stage_bundle.py": {
+   "bytes": 12901,
+   "sha256": "07286f91418d4899c15c081a55c1789dc039b1711955b9bdfa701c1f87442699"
+  },
+  "cases/floating/makani_norway_params.json": {
+   "bytes": 33155,
+   "sha256": "e943676c89b46122711f2193c322c90a84e15b5108ad6c2cec0cc50354b35a13"
+  },
+  "cases/structure/m600_modes_n4.npz": {
+   "bytes": 1551369,
+   "sha256": "5e881ae1ded14be9da77b4b43c5751ef17a57b5df90e42fc72300f8d95778653"
+  },
+  "cases/structure/m600_tree_n4.json": {
+   "bytes": 4225,
+   "sha256": "f891f9caf11476e0a3f58239ad3bada95a03cbc918399dbba8f406c34b431fcc"
+  },
+  "docs/tasks/OF-0008-g5control20261006/power_energy_checks.py": {
+   "bytes": 40616,
+   "sha256": "6f23aac39ad14aec1d1cc308f873675ce0f90176548b1295c6df3cea5d13af28"
+  },
+  "docs/tasks/OF-0008-g5control20261006/turnkey_checks.py": {
+   "bytes": 57060,
+   "sha256": "193727a5d7cfa4cdd7b3771e3989e459d34a933043220a5578916dd4eba92667"
+  },
+  "docs/tasks/OF-0008-g5control20261006/turnkey_whole_vortex.py": {
+   "bytes": 88462,
+   "sha256": "15a34ae1a61464fa8af0a4419bff02195e523a6791ffeba48c8029d0dc0a5074"
+  },
+  "docs/tasks/OF-0010-platform20261022/platform_flight.py": {
+   "bytes": 82476,
+   "sha256": "471e2dd708784bbaf6affa20b48f16ba259a54d6a07e26183409d8b86cb775a2"
+  },
+  "docs/tasks/OF-0011-floating20261105/f2s.py": {
+   "bytes": 27790,
+   "sha256": "1e562f9be8c5f307d6c0868f14e7f559ea4f7cef75c55ca908d14cd3aaccbc55"
+  },
+  "docs/tasks/OF-0011-floating20261105/f3a.py": {
+   "bytes": 49855,
+   "sha256": "c3ca660238c2ef31dde76483437d988431af94cc14391343462c062121a68183"
+  },
+  "docs/tasks/OF-0011-floating20261105/f3b.py": {
+   "bytes": 16358,
+   "sha256": "03facf5e2402f64613dae3773d278046a403c89915f4f11e72b4accad6dda68b"
+  },
+  "docs/tasks/OF-0011-floating20261105/f3d.py": {
+   "bytes": 112750,
+   "sha256": "87b2168d64d678f4dc48557e4d0da6e5a1c4af6663e95a4b482dd9c639bea7e3"
+  },
+  "docs/tasks/OF-0011-floating20261105/f4c.py": {
+   "bytes": 33504,
+   "sha256": "3c9783b5c194b8d5682348be3ff2312617771cac4c82a1f0e3fbd252d6c82e28"
+  },
+  "docs/tasks/OF-0011-floating20261105/floating_view.py": {
+   "bytes": 50058,
+   "sha256": "8dbd1f524359be052646ecc3b9dd405b0de32371772f75d08e80fb2f28d0dd1b"
+  },
+  "docs/tasks/OF-0011-floating20261105/imam_layout.py": {
+   "bytes": 16438,
+   "sha256": "c18d2f50141d09edfb242e9272aa9c3a25621bb300b68c049000e7a6887f6ba0"
+  },
+  "docs/tasks/OF-0011-floating20261105/imam_run.py": {
+   "bytes": 7640,
+   "sha256": "640bee0d6619060505f889302a1f65d21e49ac3b91a3cf64e87c41c1a890534e"
+  },
+  "docs/tasks/OF-0011-floating20261105/o2.py": {
+   "bytes": 18966,
+   "sha256": "b2017d8e8b8d73511273f45472f335b848086aee7f64451ec35a7b040f2ec0a6"
+  },
+  "docs/tasks/OF-0011-floating20261105/results/f2s-s1-c6f79564/static-f2s-8.75.json": {
+   "bytes": 5580,
+   "sha256": "a21756708a02b6a94b90979639d6ee7387009e5adb15ed072fc0d04b4624e766"
+  },
+  "docs/tasks/OF-0011-floating20261105/results/f4c/f4c-m0-r2.json": {
+   "bytes": 7292,
+   "sha256": "164de5a9e89b42c18eacdc5a07c03b5da1dcc0bad10a422a3927cd6d7cb9407d"
+  },
+  "docs/tasks/OF-0011-floating20261105/results/imam-layout/designs.json": {
+   "bytes": 420,
+   "sha256": "55911ef2adb01aaf81807722ea037dfabd81e985e1888616421753ba5f921025"
+  },
+  "docs/tasks/OF-0011-floating20261105/results/o2-c3703499/o2.json": {
+   "bytes": 6832,
+   "sha256": "f1786bf587aa104e0110821c7caea89f9381440ccc78ef440f1c6d005dc4c406"
+  },
+  "src/openfawe/aero/nonlinear.py": {
+   "bytes": 30729,
+   "sha256": "ec6bc270e6e63230f721584119dde05915114e6f50294ff4f65ea88fac14ea38"
+  },
+  "src/openfawe/aero/vsm.py": {
+   "bytes": 46360,
+   "sha256": "4d9c3ca4b53b615c52279befb37dd73cfeb8b788d3dfb7180842bc136dd5d29b"
+  },
+  "src/openfawe/aero/vsm_wake.py": {
+   "bytes": 32239,
+   "sha256": "f42ccf5615bf58150a69b3b9b972a08268bd6f2cd3493db5a4610975687e237c"
+  },
+  "src/openfawe/aero/wake.py": {
+   "bytes": 47079,
+   "sha256": "20c92a2053866ebfaecd89da6cbbd0437cc9e2d8475007576dbcfcdebb410fc9"
+  },
+  "src/openfawe/aero/wing.py": {
+   "bytes": 27391,
+   "sha256": "5e9e77152e0f077591b5c5118300073eaa6b5a8d1e4f99ed980813f6672400e1"
+  },
+  "src/openfawe/flight/flexible.py": {
+   "bytes": 41428,
+   "sha256": "3ad28995406ab4613cdecf710615e9dc51ba5f5f21994bb2c397a6275522e394"
+  },
+  "src/openfawe/flight/platform_surfaces.py": {
+   "bytes": 40467,
+   "sha256": "eac695d1972a5536b07663d22262ae68a1fb4dcb854d95619027fbababda7776"
+  },
+  "src/openfawe/flight/prescribed.py": {
+   "bytes": 60423,
+   "sha256": "bc6d9baf72572930eb0ba034a0832f8a4e037aaa1977d9ffa476157e8a41cdc8"
+  },
+  "src/openfawe/floating/__init__.py": {
+   "bytes": 2565,
+   "sha256": "883c719917aa3f09a2c8a8f16d365f88cbedf6e9fb86e0eebcf1a039831065b7"
+  },
+  "src/openfawe/floating/catenary.py": {
+   "bytes": 5664,
+   "sha256": "17c71d0d850b0e07bfaae349190bceff6d988a2e0486f3e12eb90a123b8be64b"
+  },
+  "src/openfawe/floating/coupled_buoy.py": {
+   "bytes": 8752,
+   "sha256": "6ee5cf73efc6c4ed77e256f146fc8b1791589d3918ee9a81b70def5615ecf7aa"
+  },
+  "src/openfawe/floating/frames.py": {
+   "bytes": 1540,
+   "sha256": "c8ae83dcf6792ff737c0718c632ec650a633b3dde224c399babf4950868c2934"
+  },
+  "src/openfawe/floating/hydrodyn_files.py": {
+   "bytes": 5985,
+   "sha256": "1e613257954ab08c998f36b6859034b6615a7b412857b99d8a34676f5cd848ed"
+  },
+  "src/openfawe/floating/kitefast_mooring.py": {
+   "bytes": 7651,
+   "sha256": "d1addda4a7cd5b2b641628289e9ffca5127bf84e03a97c387bdca64fd5422464"
+  },
+  "src/openfawe/floating/makani_buoy.py": {
+   "bytes": 29291,
+   "sha256": "9f7b90d3b90dda4af48f1b91b9588b71d1c0c8f0cece98aa4a977ae96d989e5e"
+  },
+  "src/openfawe/floating/moordyn_f.py": {
+   "bytes": 14708,
+   "sha256": "c89dbc9442bfe06dd94cc5000d9d707150495d13b233273aae8af8b8a2c104fe"
+  },
+  "src/openfawe/floating/moordyn_farm.py": {
+   "bytes": 7191,
+   "sha256": "fe33b8911bb205bc3bc6ada3f1aee47040ca06dc027da3e7c99f51873c069122"
+  },
+  "src/openfawe/floating/moordyn_mooring.py": {
+   "bytes": 11245,
+   "sha256": "625596c26e2a2970c95bc29a52d08ca0743a96d59264d545c6af6ac94e51ade7"
+  },
+  "src/openfawe/floating/openfast_libs.py": {
+   "bytes": 2770,
+   "sha256": "3975834c6060381f435bee57f50a98cf7b31f9d3085d7758e13b8b79583e9a92"
+  },
+  "src/openfawe/floating/openfast_text.py": {
+   "bytes": 11336,
+   "sha256": "366b1c7d85af2cf5bdc287c086fad736e29adf3de6bf0ec1e43dc3a87c125a9e"
+  },
+  "src/openfawe/floating/platform_body.py": {
+   "bytes": 9389,
+   "sha256": "5aa2bf1a0efdcc6226e03cfa408c68c12ea15a5d1610a71a033eb9f1c510b388"
+  },
+  "src/openfawe/floating/seastate_binding.py": {
+   "bytes": 5513,
+   "sha256": "f8564789b21774ffb3d42f49181f62624fe401844385e2ed33150002982f5e30"
+  },
+  "src/openfawe/floating/turnkey_base.py": {
+   "bytes": 18746,
+   "sha256": "d7d2a0138f8b58889d3323e4f86d0e984931ea1dadb8823db0d42c444c2d694d"
+  },
+  "src/openfawe/floating/wave_field.py": {
+   "bytes": 10836,
+   "sha256": "1ca93a2ffce2417a014f4f766486375ffe53b037261754dcc71f68b8011a3e0c"
+  },
+  "src/openfawe/floating_render.py": {
+   "bytes": 35042,
+   "sha256": "bb1514ab90fa8905f057b0be87f0f661bc7630b609116ce3f132766152ebabcd"
+  },
+  "src/openfawe/ground/iec_wind.py": {
+   "bytes": 23791,
+   "sha256": "3c8d7ab34c2b521a1666ebb98a0b1c2cb9b75049a792b9fd20565f550b2ef9e5"
+  },
+  "src/openfawe/ground/perch.py": {
+   "bytes": 47647,
+   "sha256": "9b6afbf88a4117ee42eb7501b986b88f8e3e1c7ac96f04a93ed0df9081da202f"
+  },
+  "src/openfawe/ground/seat.py": {
+   "bytes": 6880,
+   "sha256": "a0b23b8c8f9cb2e34394c894f54d7323db454c36578d1a179b9e9bb218ee9a94"
+  },
+  "src/openfawe/ground/turnkey.py": {
+   "bytes": 96320,
+   "sha256": "1fc97f9a524794e64fd80f76128c4e6ce4a591ed0898851fc191c488a1556910"
+  },
+  "src/openfawe/ground/turnkey_units.py": {
+   "bytes": 5686,
+   "sha256": "72eaeac160d0de67eaa4dd66a8b5703caf2345d13bfba70dd88c4ab326329ec3"
+  },
+  "src/openfawe/structure/__init__.py": {
+   "bytes": 1350,
+   "sha256": "58ff25941fc4743e36dda627f9ef26f12b6ac8272951d839752114688e732a9b"
+  },
+  "src/openfawe/structure/modal.py": {
+   "bytes": 10078,
+   "sha256": "8dd1e74e0cad59fe436ad003e3cb60733e7b8fb363d8150bf68a5747099d1e09"
+  },
+  "tests/test_catenary.py": {
+   "bytes": 2585,
+   "sha256": "fe2208f6b4d5f068a540be41686a0d0bc4d435c2189672ea1fabc5bca2736c65"
+  },
+  "tests/test_flexible_second_order.py": {
+   "bytes": 25945,
+   "sha256": "cadca8c519f8a6be9f3a2c301bdb3bc5f4e84dfd7454a1616d93860cee410308"
+  },
+  "tests/test_flight_flexible.py": {
+   "bytes": 33760,
+   "sha256": "ce25ab3432fa81c31b8084a1aadd76317df871cc7a4ac447af26e8141f12b40f"
+  },
+  "tests/test_turnkey.py": {
+   "bytes": 20482,
+   "sha256": "056c6b2e591152653eb8bdf4377fd12f4094dbaf3b454f91479c0a40c1c3bca0"
+  },
+  "tests/test_wave_field.py": {
+   "bytes": 12276,
+   "sha256": "8a59826882d450261326bc09036a1b120a385385ef30095b78c0f3fa90cead9c"
+  },
+  "third_party/makani-controller-win-nogsl-norway/README.md": {
+   "bytes": 2115,
+   "sha256": "4b07c0839d24459d5731e390ff109255c8fd08a51b898be234f0a663a191a8c8"
+  },
+  "third_party/makani-controller-win-nogsl-norway/lib/makani_controller_api_layout.json": {
+   "bytes": 106268,
+   "sha256": "76adf040021cde80434a46480446b845bff42cd100e76bcfa28d83761b5afd45"
+  },
+  "third_party/makani-controller-win-nogsl-norway/lib/makani_full_controller_api.py": {
+   "bytes": 449526,
+   "sha256": "cc3e934f9dd7c717b10992d4e30ad109f99428c459ada855c5d3dcd503442416"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/LICENSE-OpenFAST": {
+   "bytes": 11357,
+   "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/README.md": {
+   "bytes": 3098,
+   "sha256": "cea470dd361540c0ef246f2fd46fb638485b5938f8f40edfb435c8365279cc83"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/SHA256SUMS": {
+   "bytes": 3172,
+   "sha256": "c85ad0f6557f62b9567d9a6f1237d787ce6f4f8f8b16373b8c6cef203b2121dd"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/lib-farmwave/hydrodyn-c-binding-wavefieldmod.patch": {
+   "bytes": 1069,
+   "sha256": "6556086a416671acfc60bf3b7973cf46709823d32304b3305f9708b7122782b9"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/aerodyn_inflow.py": {
+   "bytes": 54820,
+   "sha256": "2896dd7e3c1daa101c38fb3dcbe27d7122f58cc158ec5fc8cca57a87ad24e1e6"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/fast.py": {
+   "bytes": 10313,
+   "sha256": "82b08b92ecf871bbdd662c06d5073d8999c18217ceb47516d780e7a36a8451ab"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/hydrodyn.py": {
+   "bytes": 38468,
+   "sha256": "a0d32aeb06c25482ee8b75b567c8ec7dd216ea479b390e4a461eee59c14966cd"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/inflowwind.py": {
+   "bytes": 13530,
+   "sha256": "d2c3121375590360916a665dfe93597aa94d1d11c613d2b9e335679597053292"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/interface_abc.py": {
+   "bytes": 2842,
+   "sha256": "2d1bba6c06e8136175496c3db4eab4a2a4bb3a416b644622eabecefbfe7c6460"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/moordyn.py": {
+   "bytes": 18472,
+   "sha256": "c38876f596d375ca680d9d922695a814ca21b3d102415fceea70cda8886a3912"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/seastate.py": {
+   "bytes": 25378,
+   "sha256": "f524dfc710471d7c9cdb336b844dcffb25041f7355f65ba27117a6a9268cc7aa"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/tdmslib.py": {
+   "bytes": 1639,
+   "sha256": "77a941cb1ee1db49d6c973c8937e15be739fd3db37cd0365819f6251be86eece"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/pyOpenFAST/wavetanktesting.py": {
+   "bytes": 16324,
+   "sha256": "666cbb26d62667f4ec29dfcd86b884698f97d6da2aafdd318a6d61db5b05f0e0"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_Baseline/HydroData/Spar.1": {
+   "bytes": 56840,
+   "sha256": "4e0ce3cd0acee4b6814bbc8db999f2c7063ff6bfc4a5dce364564d32c97f68c0"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_Baseline/HydroData/Spar.3": {
+   "bytes": 2042400,
+   "sha256": "76e3e22d3a8db60a999a2009e05b8242ba1955d3671f8f0325ffe01716b355a0"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_Baseline/HydroData/Spar.hst": {
+   "bytes": 1044,
+   "sha256": "acdb81125dda17a8f94e8de9fe85dcceb8af62b516d0d96496792d94f5325ccf"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_Baseline/NRELOffshrBsline5MW_Blade.dat": {
+   "bytes": 8049,
+   "sha256": "615b5352843f118e85c02616f8a0ae401e34c1df07d6dd3ed6f77bdd3d4198b5"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/5MW_OC3Spar_DLL_WTurb_WavesIrr.fst": {
+   "bytes": 8992,
+   "sha256": "6d6d8f402612f43b1a717a2ebbdf0fa8d62085aa116d3b2655b8185e0e327940"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_AeroDyn.dat": {
+   "bytes": 12910,
+   "sha256": "82ada90a04ae11273070b48a7902996bd2ae0215d6cc494a60b8e8492065f17b"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_ElastoDyn.dat": {
+   "bytes": 23661,
+   "sha256": "bdc48c95b6f756aaadcd53960a01f0f4eb61a7050979f9b607d15597de5d4c02"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_ElastoDyn_Tower.dat": {
+   "bytes": 3552,
+   "sha256": "1fdf3f5a047e439a37e042ef739d410946c51c50485863971404cd348722cd85"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_FEAMooring.dat": {
+   "bytes": 5151,
+   "sha256": "1c748ad4ab22bf974c123c58623b70b6eb6ff9bc993a67119bc0bb820820add4"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_HydroDyn.dat": {
+   "bytes": 19878,
+   "sha256": "833f81437077c99f0a2f7de1fc8d821919803086e601a83e0167798dc8326f11"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_MAP.dat": {
+   "bytes": 1034,
+   "sha256": "504383bc34f40c4655f6499153797a23f1b9ff107279edeb4fe400091f200422"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_MoorDyn.dat": {
+   "bytes": 2221,
+   "sha256": "8e36c660fc0a132a0643630cfa84b3f750d5fc4741a8e5252471d9bd29eac94d"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/NRELOffshrBsline5MW_OC3Hywind_ServoDyn.dat": {
+   "bytes": 13054,
+   "sha256": "bc32aae58c7a18907dc5408f2774a4c2d9b5f54ecc5ab38cfcaa38c31d0e4512"
+  },
+  "third_party/openfast-v5-hydrodyn-linux/rtest-oc3/5MW_OC3Spar_DLL_WTurb_WavesIrr/SeaState.dat": {
+   "bytes": 10320,
+   "sha256": "88902bf0c349f3bf6876b1df0db32cbb44c3748e4498a1a6a0667f03328faa6f"
+  }
+ }
+}

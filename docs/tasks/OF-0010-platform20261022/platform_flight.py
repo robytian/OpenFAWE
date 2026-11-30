@@ -24,6 +24,12 @@ Usage (a runner job line):
                           convected with the induced velocity, older rows with the ambient velocity; without it nothing changes)
        [--frozen-drift rings] (revision 22 addendum 4, B3 H5, with --free-rows: the older rows also take the rotor rings' induction)
        [--stall-lag K]   (revision 22 addendum 8, B3 H6: the hook's ``stall_lag`` K, the Oye-type lag of the stalled sections)
+       [--stall-lag-mode implicit]   (OF-0017 D5, with --stall-lag: the same lag inside the circulation solve; the child's
+                          stall-lag slot then reads 'K:implicit'; the segments 'whole+orth+p2pl' and
+                          'whole+orth+gpu+p2pl', OF-0017 D5', start every implicit step from the previous circulation
+                          and need it)
+       [--stall-lag-continuation M]   (OF-0017 D6, with --stall-lag-mode implicit and --circulation-solver: M >= 2
+                          stages of the lag continuation after a failed Newton attempt; the slot reads 'K:implicit:M')
        [--power on|jit]  (OF-0010 revision 10: the power system of plan 3.9, ``turnkey_checks.power_system_config``;
                          'jit' (OF-0014 revision 2): the same system integrated on the compiled path, bit for bit)
        [--hover-tables on] [--blown-wing tables]   (OF-0010 revision 11, B: the hook's ``hover_tables``; Makani's
@@ -58,6 +64,26 @@ Usage (a runner job line):
   [--return-period P]   (OF-0011 revision 7 addendum 20): the joystick's ReturnToPerch throttle from controller period P
                           (``run_turnkey(stop_rules=dict(throttle_return_period=P))``, as ``f3d.py tables --return-period``);
                           with the whole or the hover window.
+  [--flexible on [--flexible-modes N] [--flexible-stiffness F]]  (OF-0012 addendum 19): the M600's modal structure
+                          (``cases/structure/m600_modes_n4.npz``; N modes, default 160; every stiffness times F, for
+                          the rigid limit only) coupled once a period - ``WholeFlightVortex(flexible=...)``; not with
+                          --checkpoint-every (the modal state is not saved) nor a quasi-steady segment.
+  [--flexible-kinematics second]  (OF-0012 addendum 21, with --flexible on): the structure's second-order kinematics -
+                          an inextensible chain along its tree (``cases/structure/m600_tree_n4.json``), finite rotation
+                          of the surfaces, the consistent velocity and generalised forces; without it the linear map.
+  [--flexible-rotor-moments on]   (OF-0012 addendum 23, with --flexible on): the rotors' aerodynamic torques,
+                          gyroscopic moments and acceleration reactions on the structure too (the thrusts always are).
+  [--seat on]           (OF-0011 revision 7 addendum 44, as ``f3d.py tables --seat on``, addendum 37): the wing pulled onto
+                          its place on the perch after the landing touch (``run_turnkey(seat=True)``); with the whole or
+                          the hover window. The run then ends with the reason ``seated``.
+  [--sea-hs H --sea-tp T]  (addendum 44, as ``f3d.py tables``, addendum 24 supplement 1): Makani's sea with the
+                          significant height H (m) and peak period T (s) in its place; both, with --floating
+                          oc3-spar-jonswap or oc3-spar-regular.
+  [--iec-ecd-gust V]    (addendum 44, as ``f3d.py tables``, addendum 33): the coherent gust's speed V (m/s, >= 0) of
+                          --iec extreme_coherent_gust_with_direction_change in place of the IEC value.
+  [--park on]           (OF-0011 revision 7 addendum 28): the capture latch after the landing, with its default
+                          numbers (``run_turnkey(park=True)``, as ``f3d.py tables --park on``); with the whole or the
+                          hover window. The run then ends with the reason ``parked``.
   [--tether-events depth] (OF-0011 revision 7 addendum 4 supplement 7): the tether and perch events located within each
                           step, the contacts' modes held, as ``f3d.py tables --contact-depth`` (``run_turnkey(tether_events=
                           "depth")``); without it the step is as before.
@@ -69,8 +95,19 @@ Usage (a runner job line):
   [--wake-frames-every N] (OF-0010 revision 27, a B' segment): a wake frame (the fields of the wake states, float32 and
                           int32) every N periods solved by the vortex method, in the job folder's wake-frames/; without it
                           nothing changes.
+  [--wave-field on]       (OF-0011 revision 7 addendum 30 supplement 2; a spar with waves): every record gets
+                          ``wave_elevation_m`` and ``wave_elevation_t_s`` - the wave elevation at the platform's reference
+                          point that HydroDyn gave at the period's start, and that call's time; after the last period
+                          the whole wave field is written to the job folder's wave-field.npz
+                          (``floating.wave_field``; HydroDyn's own channel at every wave time step). Without it nothing
+                          changes.
+  [--tether-nodes-every N] (the same supplement, a B' segment): the airborne tether's nodes in the record every N
+                          periods instead of every 100 (revision 15) - for pictures at the wake frames' periods.
   [--jacobian active]     (GPU whole-step contract revision 9, J): the P2 groups' Newton solve with the analytic
                           ('active_segment') Jacobian; without it nothing changes.
+  [--circulation-solver newton_anderson]  (OF-0017 D3-2): the P2 groups' circulation solver - Newton first, then the
+                          regime-preserving Anderson acceleration from the seed instead of the Picard ladder
+                          (``aero.nonlinear.solve_newton_anderson``); without it nothing changes.
   [--gpu-rings cpu|gpu]   (revision 10, R; a GPU segment): where the rotor rings' induction at the lifting-surface points
                           is summed (default 'cpu'); without it nothing changes.
   [--device auto|cpu|gpu] (revision 10, A): pick the engine from the machine. --segment names the CPU segment (no 'gpu' in
@@ -98,6 +135,7 @@ FLOATING = dict(norway=REPO/"cases/ground/makani_gs02_norway.json", buoy=REPO/"c
                 components=REPO/"docs/tasks/OF-0011-floating20261105/results/f1a-reference-46b05132/components-norway.json")
 F3D_SPAR = ("oc3-spar", "oc3-spar-regular", "oc3-spar-jonswap")                       # OF-0011 rev 7 add 1 (F3d)
 F3D_FLOATING = F3D_SPAR + ("oc3-spar-fixed", "land-fixed")
+WAVE_FLOATING = ("oc3-spar-regular", "oc3-spar-jonswap")                                # the spar values with waves
 LAND_CROSSWIND = "+landcw"                                                                 # OF-0011 rev 7 add 2
 SEGMENTS = {"whole+orth+p2sv": dict(gpu=False), "whole+orth+gpu+p2sv": dict(gpu=True),
             # diagnosis only (revision 8 addendum 1): the same path without the viscosity, and with the zero seed
@@ -115,7 +153,11 @@ B_PRIME_SEGMENTS = {f"{_base}+{_code}{_hub}": dict(SEGMENTS[_base], slipstream=_
                     for _hub, _inflow in (("i", "induced"), ("k", "kinematic"))}
 # OF-0011 revision 7 addendum 12 (C1-R6): B' on the CPU with the quasi-steady lifting surfaces (straight wake, no history)
 QUASI_STEADY_SEGMENTS = {"whole+orth+p2sl+t3i+qs": dict(B_PRIME_SEGMENTS["whole+orth+p2sl+t3i"], quasi_steady=True)}
-ALL_SEGMENTS = {**SEGMENTS, **B_PRIME_SEGMENTS, **QUASI_STEADY_SEGMENTS}
+# OF-0017 D5' (D5 supplement 1): B's segment with the previous-circulation seed of the implicit stall lag ('p2pl', only with
+# --stall-lag-mode implicit); kept apart from SEGMENTS like B'
+PREVIOUS_SEED_SEGMENTS = {_base.replace("p2sl", "p2pl"): dict(SEGMENTS[_base], seeding="previous")
+                          for _base in ("whole+orth+p2sl", "whole+orth+gpu+p2sl")}
+ALL_SEGMENTS = {**SEGMENTS, **B_PRIME_SEGMENTS, **QUASI_STEADY_SEGMENTS, **PREVIOUS_SEED_SEGMENTS}
 B_PRIME_NODES_EVERY = 100                               # revision 15 item 4: the airborne tether nodes every 100 periods
 LONG_PERIOD_S = 600.0
 TABLE_MODES = ("PilotHover", "Perched")
@@ -220,6 +262,27 @@ def resolve_device(args, available=None):
                      options=[x for k in GPU_OPTIONS if k in out for x in (k, out[k])])
 
 
+def stall_lag_slot(args):
+    """The child's stall-lag slot from the job line's options: '-', 'K' (H6), 'K:implicit' (OF-0017 D5) or
+    'K:implicit:M' (D6, the lag continuation's M stages)."""
+    if "--stall-lag" not in args:
+        return "-"
+    return (args["--stall-lag"] + (":implicit" if args.get("--stall-lag-mode") == "implicit" else "")
+            + (":" + args["--stall-lag-continuation"] if "--stall-lag-continuation" in args else ""))
+
+
+def stall_lag_kwargs(slot):
+    """The hook's keyword arguments from the child's stall-lag slot (``stall_lag_slot``)."""
+    if slot == "-":
+        return {}
+    lag, _, mode = slot.partition(":")
+    mode, _, stages = mode.partition(":")
+    if mode not in ("", "implicit") or (stages and (mode != "implicit" or not stages.isdigit() or int(stages) < 2)):
+        raise SystemExit(f"bad stall-lag slot {slot!r}")
+    return dict(stall_lag=float(lag), **({} if not mode else dict(stall_lag_mode=mode)),
+                **({} if not stages else dict(stall_lag_continuation=int(stages))))
+
+
 def parse_args(argv):
     """The job line's options (``main``): a dict, or SystemExit with the usage."""
     args = dict(zip(argv[::2], argv[1::2]))
@@ -228,7 +291,10 @@ def parse_args(argv):
              "--turbulence-t0", "--free-rows", "--frozen-drift", "--stall-lag", "--wind-speed", "--wake-frames-every",
              "--gpu-precision", "--gpu-control", "--gpu-moments", "--gpu-build", "--floating", "--jacobian",
              "--gpu-rings", "--device", "--crosswind-params", "--iec", "--iec-start", "--record-ring-inflow",
-             "--balance", "--tether-events", "--return-period"}
+             "--balance", "--tether-events", "--return-period", "--park", "--flexible", "--flexible-modes",
+             "--flexible-stiffness", "--flexible-kinematics", "--flexible-rotor-moments", "--wave-field",
+             "--tether-nodes-every", "--seat", "--sea-hs", "--sea-tp", "--iec-ecd-gust", "--circulation-solver",
+             "--stall-lag-mode", "--stall-lag-continuation"}
     if len(argv) % 2 or not set(args) <= known or not {"--build", "--segment", "--window"} <= set(args):
         raise SystemExit("usage: --build PATH --segment SEGMENT --window hover|crosswind|hover-shadow|whole [--periods N] "
                          "[--fallback-ladder R,...:N] [--keep-rows K] [--power on]")
@@ -306,11 +372,57 @@ def parse_args(argv):
                                       or int(args["--return-period"]) < 1):
         raise SystemExit("--return-period takes a positive integer, with the whole or hover window (OF-0011 revision 7 "
                          "addendum 20)")
+    if "--flexible" in args and (args["--flexible"] != "on" or "--checkpoint-every" in args          # OF-0012 addendum 19
+                                 or ALL_SEGMENTS[segment].get("quasi_steady")):
+        raise SystemExit("--flexible takes 'on'; not with --checkpoint-every nor a quasi-steady segment (OF-0012 addendum 19)")
+    if ("--flexible-modes" in args or "--flexible-stiffness" in args) and "--flexible" not in args:
+        raise SystemExit("--flexible-modes and --flexible-stiffness need --flexible on")
+    if "--flexible-kinematics" in args and (args["--flexible-kinematics"] != "second" or "--flexible" not in args):
+        raise SystemExit("--flexible-kinematics takes 'second' and needs --flexible on (OF-0012 addendum 21)")
+    if "--flexible-rotor-moments" in args and (args["--flexible-rotor-moments"] != "on" or "--flexible" not in args):
+        raise SystemExit("--flexible-rotor-moments takes 'on' and needs --flexible on (OF-0012 addendum 23)")
+    if "--flexible-modes" in args and not (args["--flexible-modes"].isdigit() and 1 <= int(args["--flexible-modes"]) <= FLEXIBLE_MODES):
+        raise SystemExit(f"--flexible-modes takes a whole number from 1 to {FLEXIBLE_MODES}")
+    if "--flexible-stiffness" in args:
+        try:
+            if not float(args["--flexible-stiffness"]) > 0.0 or float(args["--flexible-stiffness"]) == float("inf"):
+                raise ValueError
+        except ValueError:
+            raise SystemExit("--flexible-stiffness takes a positive number") from None
+    if "--park" in args and (args["--park"] != "on" or window not in ("whole", "hover")):     # rev 7 add 28
+        raise SystemExit("--park takes 'on', with the whole or hover window (OF-0011 revision 7 addendum 28)")
+    if "--seat" in args and (args["--seat"] != "on" or window not in ("whole", "hover") or "--checkpoint-every" in args):
+        raise SystemExit("--seat takes 'on', with the whole or hover window, not with --checkpoint-every (its state is "
+                         "not saved; OF-0011 revision 7 addendum 44)")                         # rev 7 add 44
+    if "--sea-hs" in args or "--sea-tp" in args:                                             # rev 7 add 44
+        if not ("--sea-hs" in args and "--sea-tp" in args) or args.get("--floating") not in WAVE_FLOATING:
+            raise SystemExit(f"--sea-hs and --sea-tp go together, with --floating {' or '.join(WAVE_FLOATING)} "
+                             "(OF-0011 revision 7 addendum 44)")
+        for key in ("--sea-hs", "--sea-tp"):
+            try:
+                number = float(args[key])
+            except ValueError:
+                number = float("nan")
+            if not (math.isfinite(number) and number > 0.0):
+                raise SystemExit(f"{key} takes a finite number > 0")
+    if "--iec-ecd-gust" in args:                                                              # rev 7 add 44
+        try:
+            gust = float(args["--iec-ecd-gust"])
+        except ValueError:
+            gust = float("nan")
+        if args.get("--iec") != "extreme_coherent_gust_with_direction_change" or not (math.isfinite(gust) and gust >= 0.0):
+            raise SystemExit("--iec-ecd-gust takes a finite number >= 0, with --iec extreme_coherent_gust_with_direction_change "
+                             "(OF-0011 revision 7 addendum 44)")
     if args.get("--floating") in F3D_SPAR and "--checkpoint-every" in args:      # OF-0011 rev 7 add 1: not resumable
         raise SystemExit(f"--floating {args['--floating']} cannot be resumed (HydroDyn's state): no --checkpoint-every")
     if "--wake-frames-every" in args and (not args["--wake-frames-every"].isdigit() or int(args["--wake-frames-every"]) < 1
                                           or "slipstream" not in ALL_SEGMENTS[segment]):
         raise SystemExit("--wake-frames-every takes a positive integer, with a B' segment (revision 27)")
+    if "--wave-field" in args and (args["--wave-field"] != "on" or args.get("--floating") not in WAVE_FLOATING):
+        raise SystemExit(f"--wave-field takes 'on', with --floating {' or '.join(WAVE_FLOATING)} (OF-0011 rev 7 add 30 sup. 2)")
+    if "--tether-nodes-every" in args and (not args["--tether-nodes-every"].isdigit() or int(args["--tether-nodes-every"]) < 1
+                                           or "slipstream" not in ALL_SEGMENTS[segment]):
+        raise SystemExit("--tether-nodes-every takes a positive integer, with a B' segment (OF-0011 rev 7 add 30 sup. 2)")
     if "--turbulence-t0" in args:
         try:
             t0 = float(args["--turbulence-t0"])
@@ -331,6 +443,20 @@ def parse_args(argv):
             lag = float("nan")
         if not (math.isfinite(lag) and lag > 0.0):
             raise SystemExit("--stall-lag takes a finite number > 0 (revision 22 addendum 8, B3 H6)")
+    if "--stall-lag-mode" in args and (args["--stall-lag-mode"] != "implicit" or "--stall-lag" not in args):
+        raise SystemExit("--stall-lag-mode takes 'implicit', with --stall-lag (OF-0017 D5)")
+    if "--stall-lag-continuation" in args and (args.get("--stall-lag-mode") != "implicit"
+                                               or not args["--stall-lag-continuation"].isdigit()
+                                               or int(args["--stall-lag-continuation"]) < 2
+                                               or "--circulation-solver" not in args):
+        raise SystemExit("--stall-lag-continuation takes an integer M >= 2, with --stall-lag-mode implicit and "
+                         "--circulation-solver (OF-0017 D6)")
+    if ALL_SEGMENTS[segment].get("seeding") == "previous" and args.get("--stall-lag-mode") != "implicit":
+        raise SystemExit("the 'p2pl' segments (the previous-circulation seed) need --stall-lag-mode implicit (OF-0017 D5')")
+    if args.get("--circulation-solver", "newton_anderson") not in ("newton_anderson", "newton_anderson_best",
+                                                                   "newton_anderson_m10", "newton_anderson_best_m10"):
+        raise SystemExit("--circulation-solver takes 'newton_anderson' (OF-0017 D3) or 'newton_anderson_best', "
+                         "'newton_anderson_m10', 'newton_anderson_best_m10' (D4)")
     if args.get("--jacobian", "active") != "active":         # GPU whole-step contract revision 9 (J): Newton's analytic Jacobian
         raise SystemExit("--jacobian takes 'active' (the P2 groups' Newton solve with jacobian='active_segment')")
     if args.get("--power", "on") not in ("on", "jit") or args.get("--hover-tables", "on") != "on":
@@ -370,10 +496,28 @@ def iec_of_slot(shear):
     return case, float(start)
 
 
+FLEXIBLE_MODES = 160                                    # OF-0012 addendum 18 result 3: the number that met B5-A4, A5, A6'
+FLEXIBLE_FILE = REPO/"cases/structure/m600_modes_n4.npz"
+FLEXIBLE_TREE = REPO/"cases/structure/m600_tree_n4.json"   # OF-0012 addendum 21: the structure's tree (b5k_tree.py)
+
+
+def flexible_options(modes="-", stiffness="-", kinematics="-", rotor_moments="-"):
+    """``WholeFlightVortex(flexible=...)`` for --flexible on (OF-0012 addendum 19): the modal file, the number of modes,
+    the stiffness factor, and the two bridle attachments (port, starboard; body axes) of the rigid-body case the plant
+    takes its bridle from; with --flexible-kinematics (addendum 21) the kinematics and the structure's tree file; with
+    --flexible-rotor-moments (addendum 23) the rotors' moments."""
+    from openfawe.ground.perch import default_rigid_body_case
+    bridle = json.loads(default_rigid_body_case().read_text(encoding="utf-8"))["bridle"]["attachments_m"]
+    return dict(file=FLEXIBLE_FILE, modes=FLEXIBLE_MODES if modes == "-" else int(modes),
+                stiffness=1.0 if stiffness == "-" else float(stiffness), attachments=[bridle["port"], bridle["starboard"]],
+                **({} if kinematics == "-" else dict(kinematics=kinematics, tree=FLEXIBLE_TREE)),
+                **({} if rotor_moments == "-" else dict(rotor_moments=True)))
+
+
 def fingerprint_items(segment, window, periods, ladder, keep, power, hover_tables, blown, every, crosswind="-", shear="-",
                       turbulence=None, free_rows="-", frozen="-", stall_lag="-", wind_speed="-", gpu_precision="-",
                       gpu_control="-", gpu_moments="-", gpu_build="-", floating="-", jacobian="-", gpu_rings="-",
-                      ring_inflow="-", tether_events="-", return_period="-"):
+                      ring_inflow="-", tether_events="-", return_period="-", park="-", circulation_solver="-"):
     """The settings of a run that its saved states must match (revision 12; ``flight_resume.fingerprint``): the first nine
     always, every later option only when given (so a run without it keeps the fingerprint it had before the option).
     ``turbulence`` is ``(field sha256, t0_s)`` or None."""
@@ -394,15 +538,34 @@ def fingerprint_items(segment, window, periods, ladder, keep, power, hover_table
             ([] if gpu_rings == "-" else ["gpu_rings", gpu_rings]) +               # whole-step contract revision 10 (R)
             ([] if ring_inflow == "-" else ["ring_inflow", ring_inflow]) +         # OF-0011 revision 7 addendum 11
             ([] if tether_events == "-" else ["tether_events", tether_events]) +   # rev 7 add 4 supplement 7
-            ([] if return_period == "-" else ["return_period", return_period]))    # rev 7 add 20
+            ([] if return_period == "-" else ["return_period", return_period]) +   # rev 7 add 20
+            ([] if park == "-" else ["park", park]) +                              # rev 7 add 28
+            ([] if circulation_solver == "-" else ["circulation_solver", circulation_solver]))   # OF-0017 D3-2
+
+
+def save_wave_field(hydrodyn, out_dir):
+    """OF-0011 revision 7 addendum 30 supplement 2: the flight's whole wave field from its own HydroDyn (the elevation
+    at the platform's reference point at every wave time step) in OUT/wave-field.npz, and what it holds in
+    OUT/wave-field.json. Output queries only, after the last period."""
+    from openfawe.floating import wave_field as WF
+    field = WF.from_hydrodyn(hydrodyn, WF.seastate_settings(hydrodyn.seastate_file))
+    out_dir = Path(out_dir)
+    field.save(out_dir/"wave-field.npz")
+    summary = dict(file="wave-field.npz", format=WF.FORMAT, samples=len(field.series), dt_s=field.dt, wave_period_s=field.period_s,
+                   direction_deg=field.direction_deg, depth_m=field.depth, g_m_s2=field.g, reference_xy=list(field.reference),
+                   four_sigma_m=field.significant_height_m(), **field.source)
+    (out_dir/"wave-field.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    return summary
 
 
 def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power="-", hover_tables="-", blown="-", every="-",
           crosswind="-", shear="-", turbulence="-", turbulence_t0="-", free_rows="-", frozen="-", stall_lag="-", wind_speed="-",
           wake_frames_every="-", gpu_precision="-", gpu_control="-", gpu_moments="-", gpu_build="-", floating="-", jacobian="-",
-          gpu_rings="-", ring_inflow="-", balance="-", tether_events="-", return_period="-"):
+          gpu_rings="-", ring_inflow="-", balance="-", tether_events="-", return_period="-", park="-", flexible="-",
+          flexible_modes="-", flexible_stiffness="-", flexible_kinematics="-", flexible_rotor_moments="-", wave_field="-",
+          tether_nodes_every="-", seat="-", sea="-", iec_ecd_gust="-", circulation_solver="-"):
     sys.path.insert(0, str(G5))
-    if ladder != "-" or jacobian != "-":               # diagnosis only (revision 8 addendum 1): the Picard fallback ladder;
+    if ladder != "-" or jacobian != "-" or circulation_solver != "-":   # diagnosis only (revision 8 addendum 1): the Picard fallback ladder;
         from dataclasses import replace                # whole-step contract revision 9 (J): Newton's analytic Jacobian
         from openfawe.aero.handover import TAKEOFF_LANDING_SOLVE
         from openfawe.flight import platform_surfaces as PFS
@@ -413,6 +576,8 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
                             fallback_max_iterations=int(iterations))
         if jacobian != "-":
             solve = replace(solve, jacobian="active_segment")
+        if circulation_solver != "-":                  # OF-0017 D3-2: Newton, then the regime-preserving Anderson acceleration
+            solve = replace(solve, solver=circulation_solver)
         original_init = PFS.PlatformGroup.__init__
 
         def init(self, *a, **k):
@@ -443,9 +608,14 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
         from openfawe.ground.turnkey import END_PERIODS, PERIOD_S
         span = periods if (window == "hover" or (window == "whole" and periods)) else END_PERIODS
         spar = f3d.make_base(place, out_dir, span*PERIOD_S + 20.0,         # f3b.fly's t_max
-                             **({} if balance == "-" else dict(balance=True)))     # OF-0011 rev 7 add 14 (C1-V3)
+                             **({} if balance == "-" else dict(balance=True)),     # OF-0011 rev 7 add 14 (C1-V3)
+                             **({} if sea == "-" else dict(sea=dict(zip(("hs_m", "tp_s"), map(float, sea.split(":")))))))  # add 44
         params = G.load_gs02_params(TC.PARAMS if spar["kind"] == "land-fixed" else spar["params"])
         base = spar["base"]
+        if wave_field != "-":                          # OF-0011 revision 7 addendum 30 supplement 2
+            if wave_field != "on" or place not in WAVE_FLOATING:
+                raise SystemExit(f"wave_field is 'on', with a floating value of {WAVE_FLOATING}")
+            base.record_waves = True
         if spar["kind"] != "land-fixed":
             spar["ground_z_set"] = f3b.set_ground_z(api, spar["ground_z"])   # addendum 83 result 1
         (out_dir/"floating-inputs.json").write_text(json.dumps({k: v for k, v in spar.items() if k not in ("base", "close")},
@@ -478,13 +648,16 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
                   **({} if keep == "-" else dict(keep_rows=int(keep))),              # OF-0010 revision 10 (WK)
                   **({} if free_rows == "-" else dict(free_rows=int(free_rows))),   # OF-0010 revision 22 addendum 3 (B3, H4)
                   **({} if frozen == "-" else dict(frozen_drift=frozen)),            # revision 22 addendum 4 (B3, H5)
-                  **({} if stall_lag == "-" else dict(stall_lag=float(stall_lag))),  # revision 22 addendum 8 (B3, H6)
+                  **stall_lag_kwargs(stall_lag),                  # revision 22 addendum 8 (B3, H6); OF-0017 D5
                   **({} if hover_tables == "-" else dict(hover_tables=True)),       # OF-0010 revision 11 (B)
                   **({} if "slipstream" not in ALL_SEGMENTS[segment] else              # OF-0010 revision 15 (B')
                      dict(slipstream=ALL_SEGMENTS[segment]["slipstream"], hub_inflow=ALL_SEGMENTS[segment]["hub_inflow"],
                           state_folder=str(out_dir/"wake-states"))),
                   **({} if ring_inflow == "-" else dict(ring_inflow=True)),          # OF-0011 rev 7 add 11 (C1-R7)
                   **({} if not ALL_SEGMENTS[segment].get("quasi_steady") else dict(quasi_steady=True)),   # add 12 (C1-R6)
+                  **({} if flexible == "-" else dict(flexible=flexible_options(flexible_modes, flexible_stiffness,    # OF-0012 add 19,
+                                                                               flexible_kinematics,                  # add 21
+                                                                               flexible_rotor_moments))),            # add 23
                   **({} if wake_frames_every == "-" else dict(wake_frames=dict(folder=str(out_dir/"wake-frames"),  # revision 27
                                                                                every=int(wake_frames_every)))),
                   **({} if gpu_precision == gpu_control == gpu_moments == gpu_build == gpu_rings == "-" else dict(
@@ -524,7 +697,7 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
             segment, window, periods, ladder, keep, power, hover_tables, blown, every, crosswind, shear,
             None if turbulence == "-" else (turbulent.field.sha256, turbulent.t0_s, turbulent.z_below), free_rows, frozen, stall_lag,
             wind_speed, gpu_precision, gpu_control, gpu_moments, gpu_build, floating, jacobian, gpu_rings, ring_inflow,
-            tether_events, return_period)))
+            tether_events, return_period, park, circulation_solver)))
         if run_blob is not None:
             account.update(caller["account"])
             cumulative.update(caller["cumulative"])
@@ -569,7 +742,9 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
         iec = iec_of_slot(shear)
         if iec is not None:                            # OF-0011 rev 7 add 6 supplement 1: an IEC deterministic wind
             from openfawe.ground.iec_wind import IecEventWind
-            extra.update(wind_shear=IecEventWind(iec[0], params.raw, ground_z_g_m=field_ground, event_t_start=iec[1]))
+            extra.update(wind_shear=IecEventWind(iec[0], params.raw, ground_z_g_m=field_ground, event_t_start=iec[1],
+                                                 **({} if iec_ecd_gust == "-" else                   # rev 7 add 44
+                                                    dict(coherent_gust_speed=float(iec_ecd_gust)))))
         else:
             extra.update(wind_shear=ShearWind.from_params(params, float(shear), ground_z_g_m=field_ground))
     if base is not None:                                   # OF-0011 revision 6 addendum 77 (F3c)
@@ -577,11 +752,15 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
     if spar is not None and spar["kind"] != "land-fixed":   # OF-0011 revision 7 addendum 3 (C1-V3)
         extra.update(record_terminal=True)
     if "slipstream" in ALL_SEGMENTS[segment]:              # revision 15 item 4 (B'): the airborne tether nodes
-        extra.update(record_nodes_every=B_PRIME_NODES_EVERY)
+        extra.update(record_nodes_every=B_PRIME_NODES_EVERY if tether_nodes_every == "-" else int(tether_nodes_every))
     if tether_events != "-":                               # OF-0011 revision 7 addendum 4 supplement 7
         extra.update(tether_events=tether_events)
     if return_period != "-":                               # OF-0011 revision 7 addendum 20 (as f3d.py tables, addendum 7)
         extra.update(stop_rules=dict(throttle_return_period=int(return_period)))
+    if park != "-":                                        # OF-0011 revision 7 addendum 28 (as f3d.py tables --park on)
+        extra.update(park=True)
+    if seat != "-":                                        # OF-0011 revision 7 addendum 44 (as f3d.py tables --seat on)
+        extra.update(seat=True)
     try:
         result = run_turnkey(params, api, aero, discs, inertia, blown_wing=blown_wing, on_record=on_record, keep_records=False,
                              max_periods=periods if window == "hover" or (window == "whole" and periods) else None,
@@ -595,6 +774,8 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
         print(f"the resume failed ({type(error).__name__}: {error}); a fresh start follows", flush=True)  # child again
         sys.exit(FR.RESTART_CODE)
     if spar is not None:                               # OF-0011 revision 7 addendum 1: HydroDyn and MoorDyn ended
+        if wave_field != "-":                          # addendum 30 supplement 2: after the last period, before the end
+            save_wave_field(base.hd, out_dir)
         spar["close"]()
     resumed = None if store is None else store.finish(out_dir)
     if store is None:
@@ -602,6 +783,7 @@ def child(out_dir, build, segment, window, periods, ladder="-", keep="-", power=
     end = dict(end=result["end"], active_from=getattr(hook, "active_from", None), hook_periods=dict(hook.periods),
                fallbacks=hook.fallbacks, settings=hook.settings(), elapsed_s=time.time()-started, rows=rows,
                energy=energy_report(account), **({} if store is None else dict(resume=resumed)),
+               **({} if seat == "-" else dict(turnkey_seat=result["settings"].get("seat"))),       # rev 7 add 44 (R2-1)
                **({} if wind_speed_changed is None else dict(wind_speed_m_s=wind_speed_changed)))
     (out_dir/"child.json").write_text(json.dumps(end, default=str)+"\n", encoding="utf-8")
 
@@ -721,7 +903,9 @@ def main(out_dir, argv):
                                    args.get("--checkpoint-every", "-"), args.get("--crosswind-periods", "-"),
                                    shear_slot(args), args.get("--turbulence", "-"),
                                    args.get("--turbulence-t0", "-"), args.get("--free-rows", "-"),
-                                   args.get("--frozen-drift", "-"), args.get("--stall-lag", "-"), args.get("--wind-speed", "-"),
+                                   args.get("--frozen-drift", "-"),
+                                   stall_lag_slot(args),                            # H6; OF-0017 D5
+                                   args.get("--wind-speed", "-"),
                                    args.get("--wake-frames-every", "-"), args.get("--gpu-precision", "-"),
                                    args.get("--gpu-control", "-"), args.get("--gpu-moments", "-"), args.get("--gpu-build", "-"),
                                    args.get("--floating", "-") + (LAND_CROSSWIND if "--crosswind-params" in args else ""),
@@ -729,7 +913,18 @@ def main(out_dir, argv):
                                    "on" if "--record-ring-inflow" in args else "-",
                                    "on" if "--balance" in args else "-",           # OF-0011 rev 7 add 14
                                    args.get("--tether-events", "-"),                # rev 7 add 4 supplement 7
-                                   args.get("--return-period", "-")],               # rev 7 add 20
+                                   args.get("--return-period", "-"),                # rev 7 add 20
+                                   args.get("--park", "-"),                         # rev 7 add 28
+                                   args.get("--flexible", "-"), args.get("--flexible-modes", "-"),   # OF-0012 add 19
+                                   args.get("--flexible-stiffness", "-"),
+                                   args.get("--flexible-kinematics", "-"),           # OF-0012 add 21
+                                   args.get("--flexible-rotor-moments", "-"),        # OF-0012 add 23
+                                   args.get("--wave-field", "-"),                    # OF-0011 rev 7 add 30 supplement 2
+                                   args.get("--tether-nodes-every", "-"),
+                                   args.get("--seat", "-"),                          # OF-0011 rev 7 add 44
+                                   "-" if "--sea-hs" not in args else f"{float(args['--sea-hs'])!r}:{float(args['--sea-tp'])!r}",
+                                   args.get("--iec-ecd-gust", "-"),
+                                   args.get("--circulation-solver", "-")],           # OF-0017 D3-2
                                   cwd=REPO, env=TC.child_env(build), stdout=log, stderr=subprocess.STDOUT, text=True)
         if "--checkpoint-every" not in args or done.returncode != 75 or attempt:      # flight_resume.RESTART_CODE
             break
@@ -774,6 +969,23 @@ def main(out_dir, argv):
                    **({} if "--balance" not in args else dict(balance=True)),                         # OF-0011 rev 7 add 14
                    **({} if "--tether-events" not in args else dict(tether_events=args["--tether-events"])),  # add 4 supp. 7
                    **({} if "--return-period" not in args else dict(return_period=int(args["--return-period"]))),  # add 20
+                   **({} if "--park" not in args else dict(park=args["--park"])),                      # rev 7 add 28
+                   **({} if "--flexible" not in args else dict(                                         # OF-0012 add 19
+                       flexible=args["--flexible"], flexible_modes=int(args.get("--flexible-modes", FLEXIBLE_MODES)),
+                       flexible_stiffness=float(args.get("--flexible-stiffness", "1")))),
+                   **({} if "--flexible-kinematics" not in args else dict(flexible_kinematics=args["--flexible-kinematics"])),
+                   **({} if "--flexible-rotor-moments" not in args else dict(flexible_rotor_moments=args["--flexible-rotor-moments"])),
+                   **({} if "--wave-field" not in args else dict(                        # OF-0011 rev 7 add 30 supplement 2
+                       wave_field=json.loads((out_dir/"wave-field.json").read_text(encoding="utf-8"))
+                       if (out_dir/"wave-field.json").exists() else None)),
+                   **({} if "--tether-nodes-every" not in args else dict(tether_nodes_every=int(args["--tether-nodes-every"]))),
+                   **({} if "--seat" not in args else dict(seat=args["--seat"])),                     # rev 7 add 44
+                   **({} if "--sea-hs" not in args else dict(sea=dict(hs_m=float(args["--sea-hs"]), tp_s=float(args["--sea-tp"])))),
+                   **({} if "--iec-ecd-gust" not in args else dict(iec_ecd_gust_m_s=float(args["--iec-ecd-gust"]))),
+                   **({} if "--circulation-solver" not in args else dict(circulation_solver=args["--circulation-solver"])),
+                   **({} if "--stall-lag-mode" not in args else dict(stall_lag_mode=args["--stall-lag-mode"])),   # OF-0017 D5
+                   **({} if "--stall-lag-continuation" not in args else                                          # OF-0017 D6
+                      dict(stall_lag_continuation=int(args["--stall-lag-continuation"]))),
                    **({} if device is None else dict(device=device)),                           # whole-step revision 10 (A)
                    returncode=done.returncode, seconds=time.time()-tick,
                    provenance=dict(git_commit=git("rev-parse", "HEAD"), **tree_state(git("status", "--porcelain"))),
@@ -787,7 +999,8 @@ def main(out_dir, argv):
                        fallbacks=data["fallbacks"][:50], fallback_count=len(data["fallbacks"]), settings=data["settings"],
                        summary=summarise(window, data), energy=data.get("energy"), status="complete",
                        **({} if "resume" not in data else dict(resume=data["resume"])),
-                       **({} if "wind_speed_m_s" not in data else dict(wind_speed_m_s=data["wind_speed_m_s"])))
+                       **({} if "wind_speed_m_s" not in data else dict(wind_speed_m_s=data["wind_speed_m_s"])),
+                       **({} if "turnkey_seat" not in data else dict(turnkey_seat=data["turnkey_seat"])))   # rev 7 add 44
     else:
         history["child_log_tail"] = (out_dir/"child.log").read_text(encoding="utf-8", errors="replace")[-4000:]
     text = json.dumps(history, default=str)
@@ -799,8 +1012,19 @@ def main(out_dir, argv):
     print(json.dumps(dict(status=history["status"], end=history.get("end"), seconds=history["seconds"])), flush=True)
 
 
+def child_arguments(argv):
+    """``child``'s arguments from the command line ``main`` starts it with (``sys.argv``), or None when it is not one:
+    every option main sends must come through here, so the window grows with each option (34 with --park, 37 with the
+    three of --flexible, 38 with --flexible-kinematics, 39 with --flexible-rotor-moments, 41 with --wave-field and
+    --tether-nodes-every, 44 with --seat, the sea and --iec-ecd-gust: OF-0011 revision 7 addendum 44; 45 with
+    --circulation-solver: OF-0017 D3-2)."""
+    if not (7 <= len(argv) <= 45 and argv[1] == "--child"):
+        return None
+    return (argv[2], argv[3], argv[4], argv[5], int(argv[6]), *argv[7:45])
+
+
 if __name__ == "__main__":
-    if 7 <= len(sys.argv) <= 33 and sys.argv[1] == "--child":
-        child(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], int(sys.argv[6]), *sys.argv[7:33])
-    else:
+    arguments = child_arguments(sys.argv)
+    if arguments is None:
         raise SystemExit("run as a runner job (main) or as '--child ...'")
+    child(*arguments)

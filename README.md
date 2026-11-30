@@ -39,6 +39,16 @@ power at the ground station and the energy so far drawn below the flight. The wa
 is the computed one, saved every 0.5 s of flight in the vortex modes; in the hover modes the aircraft
 flies on Makani's aerodynamic tables and no wake is drawn.
 
+## OpenFAWE Studio 2.0 pre-release
+
+A pre-release of the next version, `2.0.0-rc3`, is under
+[Releases](https://github.com/robytian/OpenFAWE/releases): the M600's ground station on a floating
+platform, the OC3 Hywind spar with OpenFAST's HydroDyn, SeaState and MoorDyn, in still water, regular or
+irregular waves, and farms of two or three spars on shared mooring lines, each kite flying its own whole
+flight. It computes the Makani M600 only; the V3 soft kite and the MegAWES rigid kite come in the next
+version. It has not yet been through all the checks planned for 2.0.0 (see the changelog); 1.0.0 below
+is the checked version.
+
 ## OpenFAWE Studio 1.0
 
 A Windows program that flies the Makani M600 energy kite with Makani's own flight controller, from the

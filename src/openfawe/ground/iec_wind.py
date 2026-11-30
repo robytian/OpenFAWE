@@ -46,6 +46,15 @@ REFERENCE_SPEED = dict(I=50.0, II=42.5, III=37.5)       # wind.cc:183-196
 TURBULENCE_INTENSITY = dict(A=0.16, B=0.14, C=0.12)     # wind.cc:198-213
 
 
+def check_coherent_gust_speed(load_case, value):
+    """Addendum 33: an ECD amplitude V_cg (m/s) other than IEC 61400-1's 15 m/s - only for the ECD, finite, >= 0."""
+    if load_case != "extreme_coherent_gust_with_direction_change":
+        raise ValueError("a coherent gust speed belongs to the extreme coherent gust with direction change only")
+    if isinstance(value, bool) or not math.isfinite(float(value)) or float(value) < 0.0:
+        raise ValueError("the coherent gust speed is a finite number >= 0 (m/s)")
+    return float(value)
+
+
 def longitudinal_scale(hub_height_agl):
     """wind.cc:215-223 (IEC 61400-1 eq. 5)."""
     return 0.7*hub_height_agl if hub_height_agl <= 60.0 else 42.0
@@ -72,7 +81,9 @@ def etm_sigma(hub_wind_speed, v_ref, i_ref):
 class IecWindModel:
     """wind.cc:249-420, function by function."""
 
-    def __init__(self, hub_height_agl, rotor_diameter, hub_wind_speed, turbulence_category="A", wind_turbine_class="I"):
+    def __init__(self, hub_height_agl, rotor_diameter, hub_wind_speed, turbulence_category="A", wind_turbine_class="I",
+                 coherent_gust_speed=None):
+        self.coherent_gust_speed = None if coherent_gust_speed is None else float(coherent_gust_speed)  # addendum 33
         self.hub_height_agl = float(hub_height_agl)
         self.rotor_diameter = float(rotor_diameter)
         self.hub_wind_speed = float(hub_wind_speed)
@@ -117,7 +128,7 @@ class IecWindModel:
     def extreme_coherent_gust_with_direction_change(self, t, height_agl):
         """(speed, direction change)."""
         sign = 1.0
-        coherent_gust_speed = 15.0
+        coherent_gust_speed = 15.0 if self.coherent_gust_speed is None else self.coherent_gust_speed
         direction_change = PI if self.hub_wind_speed < 4.0 else 4.0*PI/self.hub_wind_speed
         T = 10.0
         wind_speed = self.normal_wind_profile(height_agl)
@@ -169,7 +180,7 @@ class IecMeanWind:
     evaluated at ``t_z1``."""
 
     def __init__(self, load_case, *, hub_height_agl, rotor_diameter, event_t_start, wind_speed, wind_direction,
-                 wind_shear_ref_height_agl, wind_shear_exponent, ground_z):
+                 wind_shear_ref_height_agl, wind_shear_exponent, ground_z, coherent_gust_speed=None):
         if load_case not in CASES:
             raise ValueError(f"load case {load_case!r} is not one of {CASES}")
         want = 0.11 if load_case == "extreme_wind_speed_50year" else 0.2
@@ -178,8 +189,11 @@ class IecMeanWind:
         self.case = load_case
         self.t_start = float(event_t_start)
         self.ground_z = float(ground_z)
+        if coherent_gust_speed is not None:                # addendum 33: the ECD's amplitude, for that case only
+            check_coherent_gust_speed(load_case, coherent_gust_speed)
         self.model = IecWindModel(hub_height_agl, rotor_diameter,
-                                  calc_wind_shear(hub_height_agl, wind_shear_ref_height_agl, wind_speed, wind_shear_exponent))
+                                  calc_wind_shear(hub_height_agl, wind_shear_ref_height_agl, wind_speed, wind_shear_exponent),
+                                  coherent_gust_speed=coherent_gust_speed)
         self.dcm_mw2g = dcm_mw_to_g(wind_direction)
         self.t_z1 = -DBL_MAX
 
@@ -245,7 +259,8 @@ class IecEventWind:
     place (``wind_shear.WIND_SENSOR_POS_P_M``), as for the other wind fields. The extreme wind speeds are their mean only
     (Makani adds its surrogate turbulence; P1 result 1)."""
 
-    def __init__(self, load_case, params_raw, *, ground_z_g_m, event_t_start=10.0, rotor_diameter=220.0):
+    def __init__(self, load_case, params_raw, *, ground_z_g_m, event_t_start=10.0, rotor_diameter=220.0,
+                 coherent_gust_speed=None):
         phys = params_raw["phys_sim"]
         self.load_case = load_case
         self.ground_z_g_m = float(ground_z_g_m)
@@ -257,7 +272,8 @@ class IecEventWind:
                                 event_t_start=event_t_start, wind_speed=self.speed_m_s, wind_direction=self.direction_rad,
                                 wind_shear_ref_height_agl=self.ref_height_agl_m,
                                 wind_shear_exponent=0.11 if load_case == "extreme_wind_speed_50year" else 0.2,
-                                ground_z=self.ground_z_g_m)
+                                ground_z=self.ground_z_g_m,
+                                **({} if coherent_gust_speed is None else dict(coherent_gust_speed=coherent_gust_speed)))
         self.time_s = None
 
     def set_time(self, time_s):
@@ -275,7 +291,10 @@ class IecEventWind:
                     hub_height_agl_m=m.hub_height_agl, rotor_diameter_m=m.rotor_diameter, hub_wind_speed_m_s=m.hub_wind_speed,
                     speed_at_ref_m_s=self.speed_m_s, ref_height_agl_m=self.ref_height_agl_m,
                     direction_rad=self.direction_rad, ground_z_g_m=self.ground_z_g_m, environment_ts_s=ENVIRONMENT_TS_S,
-                    turbulence_category="A", wind_turbine_class="I", sensor_height_agl_m=self.sensor_height_agl_m())
+                    turbulence_category="A", wind_turbine_class="I", sensor_height_agl_m=self.sensor_height_agl_m(),
+                    **({} if m.coherent_gust_speed is None else dict(
+                        coherent_gust_speed_m_s=m.coherent_gust_speed,
+                        coherent_gust_note="OF-0011 rev 7 add 33: the ECD's amplitude V_cg, not IEC 61400-1's 15 m/s")))
 
     def wind_g(self, pos_g):
         self._ready()
@@ -324,12 +343,13 @@ class IecEventWind:
             return nwp, m.extreme_direction_change(t)
         if case == "extreme_coherent_gust_with_direction_change":         # as the scalar method, operation by operation
             change = PI if m.hub_wind_speed < 4.0 else 4.0*PI/m.hub_wind_speed
+            gust = 15.0 if m.coherent_gust_speed is None else m.coherent_gust_speed
             T = 10.0
             if t < 0.0:
                 return nwp, 0.0
             if t <= T:
-                return nwp + 0.5*15.0*(1.0 - math.cos(PI*t/T)), 1.0*0.5*change*(1.0 - math.cos(PI*t/T))
-            return nwp + 15.0, 1.0*change
+                return nwp + 0.5*gust*(1.0 - math.cos(PI*t/T)), 1.0*0.5*change*(1.0 - math.cos(PI*t/T))
+            return nwp + gust, 1.0*change
         T = 12.0
         if not 0.0 <= t <= T:
             return nwp, direction
@@ -368,3 +388,61 @@ class IecEventWind:
     def sensor_wind_g(self):
         from .wind_shear import WIND_SENSOR_POS_P_M
         return self.wind_g(np.array(WIND_SENSOR_POS_P_M, dtype=float))
+
+
+RAMPED_CASES = ("extreme_wind_speed_1year", "extreme_wind_speed_50year")
+
+
+def ramp_weight(t, start_s, ramp_s):
+    """OF-0011 revision 7 addendum 38 supplement 1: 3 tau^2 - 2 tau^3 with tau = (t - start)/ramp clipped to [0, 1]."""
+    tau = min(max((float(t) - float(start_s))/float(ramp_s), 0.0), 1.0)
+    return tau*tau*(3.0 - 2.0*tau)
+
+
+class IecRampedWind(IecEventWind):
+    """OF-0011 revision 7 addendum 38 supplement 1 (case C, opt-in): the normal wind profile until ``event_t_start``, then
+    in ``ramp_s`` seconds smoothly (``ramp_weight``) to an extreme wind speed (1-year or 50-year, their mean; Makani's
+    surrogate turbulence left out as for ``IecEventWind``), which then stays. Both winds are ``IecEventWind``'s own, each
+    with its own shear exponent (0.2 for the normal profile, 0.11 for the 50-year wind, environment.cc:82-88); the
+    weight goes by the environment's discrete time ``t_z1`` (0.1 s), as the events do."""
+
+    def __init__(self, load_case, params_raw, *, ground_z_g_m, event_t_start, ramp_s, rotor_diameter=220.0):
+        if load_case not in RAMPED_CASES:
+            raise ValueError(f"a ramp goes to an extreme wind speed ({', '.join(RAMPED_CASES)}), not {load_case!r}")
+        if not (math.isfinite(float(ramp_s)) and float(ramp_s) > 0.0):
+            raise ValueError("the ramp's duration is a finite number > 0 (s)")
+        super().__init__(load_case, params_raw, ground_z_g_m=ground_z_g_m, event_t_start=event_t_start,
+                         rotor_diameter=rotor_diameter)
+        self.normal = IecEventWind("normal_wind_profile", params_raw, ground_z_g_m=ground_z_g_m,
+                                   event_t_start=event_t_start, rotor_diameter=rotor_diameter)
+        self.ramp_s = float(ramp_s)
+
+    def set_time(self, time_s):
+        super().set_time(time_s)
+        self.normal.set_time(time_s)
+
+    def weight(self):
+        self._ready()
+        return ramp_weight(self.mean.t_z1, self.mean.t_start, self.ramp_s)
+
+    def settings(self):
+        out = super().settings()
+        out.update(ramp_s=self.ramp_s, ramp="OF-0011 rev 7 add 38 supp 1: the normal profile, then 3 tau^2 - 2 tau^3 to the "
+                   "extreme wind speed from event_t_start", normal=self.normal.settings())
+        return out
+
+    def wind_g(self, pos_g):
+        s = self.weight()
+        extreme = super().wind_g(pos_g)
+        if s >= 1.0:
+            return extreme
+        normal = self.normal.wind_g(pos_g)
+        return normal + s*(extreme - normal)
+
+    def winds_g(self, points_g):
+        s = self.weight()
+        extreme = super().winds_g(points_g)
+        if s >= 1.0:
+            return extreme
+        normal = self.normal.winds_g(points_g)
+        return normal + s*(extreme - normal)

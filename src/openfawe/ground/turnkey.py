@@ -91,6 +91,41 @@ MODE_ORDER = ("PilotHover", "Perched", "HoverAscend", "HoverPayOut", "HoverPrepT
 STOP_RULES = ("throttle_return_period", "stall_periods", "end_periods", "descend_periods", "gain_done_hold_periods")
 
 
+PARK_DEFAULTS = dict(speed_m_s=0.5, contacts=2, hold_periods=200)      # OF-0011 revision 7 addendum 28
+
+
+def park_rules_of(park):
+    """OF-0011 revision 7 addendum 28: the park's three numbers - those given (``True``: none), the rest the defaults.
+    ``speed_m_s``: the largest speed against the platform a closed contactor may have; ``contacts``: how many of the
+    contactors must be closed; ``hold_periods``: the periods flown parked before the run ends."""
+    given = {} if park is True else park
+    if not isinstance(given, dict):
+        raise ValueError("park: True or a dict of speed_m_s, contacts, hold_periods")
+    rules = dict(PARK_DEFAULTS)
+    for key, value in given.items():
+        if key not in PARK_DEFAULTS:
+            raise ValueError(f"park: unknown rule {key!r}; the rules are {tuple(PARK_DEFAULTS)}")
+        if key == "speed_m_s":
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value) or not value > 0.0:
+                raise ValueError(f"park: speed_m_s must be a positive number, not {value!r}")
+            rules[key] = float(value)
+        else:
+            if isinstance(value, bool) or not isinstance(value, int) or value < 1 or (key == "contacts" and value > 3):
+                raise ValueError(f"park: {key} must be a positive integer (contacts at most 3), not {value!r}")
+            rules[key] = int(value)
+    return rules
+
+
+def park_decision(rules, in_descend, report):
+    """Addendum 28: (park now?, the contactors closed, the largest speed against the platform among the closed ones or
+    None). Parks only in HoverDescend, with at least ``contacts`` contactors closed and every closed one at most
+    ``speed_m_s`` fast against the platform; ``report`` is ``PerchedSystem.contact_report``'s."""
+    speeds = [float(np.linalg.norm(row["relative_velocity_g_m_s"])) for row in report if row["closed"]]
+    fastest = max(speeds) if speeds else None
+    now = bool(in_descend) and len(speeds) >= rules["contacts"] and fastest <= rules["speed_m_s"]
+    return bool(now), len(speeds), fastest
+
+
 def stop_rules_of(stop_rules=None):
     """OF-0010 revision 19 addendum 22 (ST-05): the five stop rules a run uses - those given, the rest read from the module
     constants at the call (so a caller that sets the constants keeps working)."""
@@ -113,6 +148,20 @@ def joystick_at(api, period, return_period=None):
     throttle = 0.0 if period < THROTTLE_CROSSWIND_PERIOD else THROTTLE_CROSSWIND if period < back \
         else THROTTLE_RETURN
     return Joystick(switch_position=switch, throttle=throttle)
+
+
+def perched_joystick(api):
+    """OF-0011 revision 7 addendum 38 supplement 1 (``stay_perched``): TurnKey's joystick before take-off, held - switch
+    up, throttle off (``joystick_at`` before ``SWITCH_MIDDLE_PERIOD``)."""
+    from openfawe.flight.makani_full import Joystick
+    return Joystick(switch_position=api.kJoystickSwitchPositionUp, throttle=0.0)
+
+
+def lock_check(report, period):
+    """OF-0011 revision 7 addendum 38 supplement 1 (``lock_at_period``): the lock needs the three contactors closed at
+    its period's end (``contact_report``'s rows); otherwise an error."""
+    if len(report) != 3 or not all(row["closed"] for row in report):
+        raise RuntimeError(f"lock_at_period: not all three contactors are closed at period {period}")
 
 
 def mode_names(api):
@@ -142,6 +191,9 @@ class FlyingSystem(PerchedSystem):
                                # supplement 6: "depth" as "held", with each contactor's depth >= CONTACT_DEPTH_M located
     EVENT_BISECTIONS, EVENTS_PER_STEP = 50, 100                # F2-S's (f2s.py, addendum 81)
     CONTACT_DEPTH_M = 1e-8     # supplement 6: ten times Makani's 1e-9 floor of the contact normal (contactor.cc:60-97)
+    capture = None             # OF-0011 revision 7 addendum 37: the seat's pull once engaged (``ground.seat.Capture``)
+    lock_loads = False         # addendum 38 supplement 1: once parked, the wing's loads go to a spar base (see rates)
+    seat_pose = None           # addendum 37: the seat (centre of mass in platform axes, DCM body -> platform axes)
 
     def __init__(self, params, discs, rotor_inertia_kg_m2, wind_world_m_s, wind_shear=None, **kwargs):
         super().__init__(params, **kwargs)
@@ -267,14 +319,32 @@ class FlyingSystem(PerchedSystem):
         force = force + end_force + state.rotation@self.held.force_body_N
         moment = (moment + cross3(out["end_point"] - state.position_cm_m, end_force)
                   + state.rotation@self.held.moment_cm_body_Nm + self.rotor_moments(state))
+        if self.capture is not None:                    # OF-0011 revision 7 addendum 37: the seat's pull (None: as before)
+            pull_force, pull_moment = self.capture.load(self, state, gsx)
+            force = force + pull_force
+            moment = moment + pull_moment
         omega = state.angular_velocity_body_rad_s
         inertia = self.body.inertia_body_kg_m2
         acceleration = force/self.body.mass_kg + self.gravity
         spin = self.inverse_inertia@(state.rotation.T@moment - cross3(omega, inertia@omega))
         diag = dict(tether=out, contacts=each, contact_force=force)
+        if self.lock_loads:                             # addendum 38 supplement 1 (False: nothing here, as before)
+            self.floating.extra_load = None if self.parked is None else self.lock_load(state, out)
         if self.floating is not None:
             diag["base_rate"] = self.floating.rates(state.time_s, self.base_x, out)
         return state.velocity_cm_m_s, acceleration, spin, dx, dv, self.gs.derivatives(gsx), diag
+
+    def lock_load(self, state, out):
+        """OF-0011 revision 7 addendum 38 supplement 1: what the locked wing hands to the platform - the tether's force at
+        the bridle, the held aerodynamic, rotor and blown-wing loads and the wing's weight, at the wing's centre of mass,
+        with the moments about it (the tether's, the held moment, the rotors' gyroscopic and reaction moments). The
+        perch's contact forces act between the wing and the platform and cancel; the wing's own inertia is left out.
+        Returns (force, point, couple) in g (Makani's ground frame)."""
+        end_force = out["end"]
+        force = end_force + state.rotation@self.held.force_body_N + self.body.mass_kg*self.gravity
+        couple = (cross3(out["end_point"] - state.position_cm_m, end_force) + state.rotation@self.held.moment_cm_body_Nm
+                  + self.rotor_moments(state))
+        return G_TO_WORLD@force, G_TO_WORLD@state.position_cm_m, G_TO_WORLD@couple
 
 
 def rotor_freestreams(system, state, hub_induced=None):
@@ -400,8 +470,10 @@ def _power_system_disc_loads(disc, speed, apparent, density_kg_m3, axial_torque_
 
 
 def period_loads(system, aero, state, flaps_rad, thrust_coeff, density_kg_m3, *, blown_wing=False, aero_override=None,
-                 parts=False, rotor_axial_torques=None, wind_rates_body=None, hub_induced=None):
+                 parts=False, rotor_axial_torques=None, wind_rates_body=None, hub_induced=None, rotor_rows=None):
     """The loads held over one period at ``state``: aerodynamics, rotors (speeds ``system.omegas``), blown wing.
+    ``rotor_rows`` (OF-0012 addendum 23): a list that is given each disc's row of this evaluation (its ``moment_Nm``
+    in inertial axes among them); None: nothing more is done.
 
     Returns (HeldLoads about the centre of mass in body axes, the mean thrust coefficient for the next period, fields).
     ``aero_override`` (plan 3.8a, a segment hook): HeldLoads that take the place of the database term in the sum; the
@@ -433,6 +505,8 @@ def period_loads(system, aero, state, flaps_rad, thrust_coeff, density_kg_m3, *,
         force += row["force_N"]
         moment += cross3(disc.centre_m - pose.position_m, row["force_N"]) + row["moment_Nm"]
     rotor = held_loads(body, pose.rotation, force, moment)
+    if rotor_rows is not None:                          # OF-0012 addendum 23: for a hook that asks for them
+        rotor_rows.extend(rows)
     coefficient = float(np.mean([row["thrust_N"]/(0.5*density_kg_m3*row["area_m2"]*max(abs(row["axial_freestream_m_s"]), 30.0)**2)
                                  for row in rows]))
     blown = np.zeros(3)
@@ -462,11 +536,48 @@ def _vec(v):
     return [float(v.x), float(v.y), float(v.z)]
 
 
+def force_reel_decision(mode, prepare_mode, since, k, after_s):
+    """OF-0011 revision 7 addendum 35: the operator's force-reel input for period ``k``. ``mode`` is the planner's mode at
+    the period's start, ``since`` the first period of the current stay in ``prepare_mode`` (None when not in it) and
+    ``after_s`` the seconds after which the operator forces the reel. Returns (force_reel, since)."""
+    if mode != prepare_mode:
+        return False, None
+    since = k if since is None else since
+    return bool((k - since)*PERIOD_S >= after_s - 1e-9), since
+
+
 def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=False, step_s=1e-3, max_periods=None,
                 on_record=None, keep_records=True, tether_ground_contact=False, segment=None, power_system=None,
                 wind_shear=None, checkpoint=None, resume=None, record_nodes_every=None, stop_rules=None, floating=None,
-                record_terminal=False, tether_events=False, couple_every=None):
+                record_terminal=False, tether_events=False, couple_every=None, park=None, force_reel_after_s=None,
+                seat=None, stay_perched=False, lock_at_period=None, lock_loads_to_base=False):
     """TurnKey from the perch (see the module text). Returns dict(init, records, end, settings, wall_s).
+
+    ``seat`` (OF-0011 revision 7 addendum 37, opt-in; default None: nothing changes, bit for bit): ``True``, or
+    ``dict(pose=(centre, dcm))`` to give the seat instead of taking it from the flight. The wing is pulled onto its place on
+    the perch after the landing touch and parked once the three contactors are closed and slow (``ground.seat``); the
+    run then ends ``seated`` (or ``seat_timeout``). Once engaged, the end after the gain ramp no longer applies. Not with
+    ``park``. No checkpoint is saved once engaged.
+
+    OF-0011 revision 7 addendum 38 supplement 1 (case C; each opt-in, defaults: nothing changes, bit for bit):
+    ``stay_perched`` - the joystick's switch stays up and its throttle off: the kite does not take off (the stall rule is
+    not applied); ``lock_at_period`` K - at period K's end the wing is parked (addendum 28's carry) with its three
+    contactors closed, else an error; ``lock_loads_to_base`` (with ``lock_at_period`` and a base that takes
+    ``extra_load``) - from then on the platform also takes ``FlyingSystem.lock_load``, recorded every period. Not with
+    ``park`` or ``seat``; no checkpoint once locked.
+
+    ``force_reel_after_s`` (OF-0011 revision 7 addendum 35, opt-in; default None: nothing changes, bit for bit): after
+    that many seconds without a break in HoverPrepTransformGsDown (the planner's mode at the period's start) the
+    operator's input of the period is ``force_reel`` (``force_reel_decision``) - Makani's own override, with which the
+    planner goes on to HoverTransformGsDown whatever the readiness gates say (control_planner.c lines 404-414).
+
+    ``park`` (OF-0011 revision 7 addendum 28, opt-in; default None: nothing changes, bit for bit): ``True`` or a dict of
+    ``park_rules_of``. At the end of every period in HoverDescend the perch contactors are looked at
+    (``park_decision``); when enough of them are closed and slow enough against the platform the wing is parked: from the
+    next step on GS02's platform carries it (``PerchedSystem.park_now``, ``carried_state``) - a capture latch of our own
+    standing for the perch's mechanical lock, not a result of the contact model. The latch period's record carries
+    ``park_latch``, every later one ``parked`` and how far the carried wing is from its parked place (zero to round-off);
+    ``hold_periods`` later the run ends with the reason ``parked``. No checkpoint is saved once parked.
 
     ``floating`` (OF-0011 revision 6 addendum 73, F3a; default None: nothing changes): a floating base of
     ``floating.turnkey_base`` under GS02 (``PerchedSystem(floating=...)``). The controller's ground estimate is the
@@ -536,9 +647,25 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
     nothing changes): a dict of some of ``STOP_RULES`` - the return to perch, the stall, the end, the descent and the hold
     after the gain ramp, in periods - used instead of the module constants and recorded in ``settings["stop_rules"]``.
     """
-    from openfawe.flight.makani_full import FullController, gs02_sensors
+    from openfawe.flight.makani_full import FullController, GroundOperator, gs02_sensors
     from .gs02 import sensor_readings
     rules = stop_rules_of(stop_rules)                   # OF-0010 revision 19 addendum 22 (ST-05)
+    if stay_perched or lock_at_period is not None or lock_loads_to_base:     # add 38 supp 1: refused before anything is built
+        if park is not None or seat is not None:
+            raise ValueError("stay_perched, lock_at_period and lock_loads_to_base go without park and seat")
+        if lock_at_period is not None and (isinstance(lock_at_period, bool) or int(lock_at_period) != lock_at_period
+                                           or int(lock_at_period) < 1):
+            raise ValueError("lock_at_period is a period number >= 1")
+        if lock_loads_to_base and (lock_at_period is None or floating is None or not hasattr(floating, "extra_load")):
+            raise ValueError("lock_loads_to_base needs lock_at_period and a floating base that takes extra_load (the spar)")
+        if stay_perched:
+            rules = dict(rules, stall_periods=10**12)
+    if seat is not None:                                # OF-0011 revision 7 addendum 37: refused before anything is built
+        from . import seat as SE
+        if park is not None:
+            raise ValueError("seat and park: one of them (the seat parks the wing itself)")
+        if not (seat is True or (isinstance(seat, dict) and set(seat) == {"pose"})):
+            raise ValueError("seat: True, or dict(pose=(centre in platform axes, DCM body -> platform axes))")
     if floating is not None and tether_ground_contact:      # OF-0011 rev 7 add 6 (P2): a wind field is now taken with it
         raise ValueError("a floating base is not taken with the tether's ground contact (OF-0011 rev 6 add 73)")
     ground_z = GROUND_Z_G if floating is None else float(floating.ground_z_g_m)
@@ -623,6 +750,32 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
         raise ValueError("tether_events: False, True, 'all', 'branches', 'held' or 'depth'")
     if tether_events:                                   # OF-0011 revision 7 addendum 4: recorded only when given
         settings["tether_events"] = True if tether_events is True else tether_events  # supplements 3-6
+    if park is not None:                                # OF-0011 revision 7 addendum 28: recorded only when given
+        park = park_rules_of(park)
+        settings["park"] = dict(park, model="a capture latch: in HoverDescend, with the contactors closed and slow "
+                                            "against the platform, the wing is carried by GS02's platform")
+    park_period = None
+    lock_period = None                                  # addendum 38 supplement 1
+    if stay_perched or lock_at_period is not None:
+        settings["park_storm"] = dict(stay_perched=bool(stay_perched), lock_at_period=lock_at_period,
+                                      lock_loads_to_base=bool(lock_loads_to_base), stall_periods=int(rules["stall_periods"]),
+                                      model="case C: the kite stays on the perch and is locked there; with "
+                                            "lock_loads_to_base the platform takes the wing's loads (inertia left out)")
+    if force_reel_after_s is not None:                  # OF-0011 revision 7 addendum 35: recorded only when given
+        force_reel_after_s = float(force_reel_after_s)
+        if not force_reel_after_s > 0.0:
+            raise ValueError("force_reel_after_s must be positive")
+        if checkpoint is not None or resume is not None:            # the stay's first period is not saved
+            raise ValueError("force_reel_after_s is not for checkpointed or resumed runs")
+        settings["force_reel_after_s"] = force_reel_after_s
+    reel_since = None
+    if seat is not None:                                # OF-0011 revision 7 addendum 37: recorded only when given
+        settings["seat"] = dict(reference_period=SE.REFERENCE_PERIOD, path_s=SE.PATH_S, frequency_hz=SE.FREQUENCY_HZ,
+                                lock_speed_m_s=SE.LOCK_SPEED_M_S, hold_periods=SE.HOLD_PERIODS,
+                                limit_periods=SE.LIMIT_PERIODS, pose_given=seat is not True,
+                                model="a capture mechanism of our own: after the landing touch a spring and damper pull "
+                                      "the wing onto its pre-take-off place on the perch; parked once seated")
+    seat_engage, seat_period, seat_first = None, None, {}
 
     if couple_every is not None:
         settings["couple_every"] = couple_every
@@ -648,11 +801,15 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
                                         motor=dict(vars(power_system.motor)), dirs=list(power_system.dirs),
                                         inertia_kg_m2=list(power_system.inertia_kg_m2),
                                         **(dict(compiled=True) if getattr(power_system, "compiled", False) else {}))
+    segment_tether = None                               # OF-0012 addendum 19: an optional hook of the segment
+    segment_rotors = None                               # OF-0012 addendum 23: another one (the rotors' moments)
     if segment is not None:
         settings["segment"] = segment.settings()
         segment_sources = tuple(getattr(segment, "SOURCES", ("table", "shadow", "vortex")))       # plan 3.8b
         segment_applied = tuple(getattr(segment, "APPLIED", ("vortex",)))
         segment_after = getattr(segment, "after_loads", None)
+        segment_tether = getattr(segment, "tether_load", None)                                  # OF-0012 addendum 19
+        segment_rotors = getattr(segment, "rotor_moment_load", None)                            # OF-0012 addendum 23
         segment_hub = getattr(segment, "hub_induced", None)                                     # OF-0010 revision 15 (B')
     if wind_shear is not None:
         settings["wind_shear"] = wind_shear.settings()
@@ -689,6 +846,13 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
     # OF-0011 rev 7 addendum 4; bound here, after a resume has put its own system in place (bound before the resume it
     # stepped the discarded system: the R1 suite's test_resumed_equals_uninterrupted, 2026-11-15)
     advance = system.step_events if tether_events else system.step
+    if seat is not None:                                # addendum 37: after a resume has put its own system in place
+        if seat is not True:
+            centre, dcm = seat["pose"]
+            system.seat_pose = (np.array(centre, dtype=float).reshape(3), np.array(dcm, dtype=float).reshape(3, 3))
+        elif system.seat_pose is None and start > SE.REFERENCE_PERIOD:
+            raise ValueError(f"seat: the resumed state has no seat (period {SE.REFERENCE_PERIOD} was flown without it); "
+                             "give dict(pose=...)")
     if tether_events in ("all", "branches", "held", "depth"):    # supplements 3-6
         system.event_kinds = tether_events
 
@@ -702,7 +866,9 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
 
     try:
         for k in range(start, total):
-            if checkpoint is not None and k > start and k % checkpoint.every == 0:     # OF-0010 revision 12
+            if (checkpoint is not None and k > start and k % checkpoint.every == 0 and park_period is None  # OF-0010 rev 12
+                    and seat_engage is None             # OF-0011 rev 7 add 37: not once the seat is engaged
+                    and lock_period is None):           # add 38 supplement 1: not once locked
                 loop = dict(state=state, nodes=nodes, speeds=speeds, system=system, servo=servo, flap_command=flap_command,
                             speed_command=speed_command, omegas=omegas, thrust_coeff=thrust_coeff, pending=pending,
                             mode_entry=mode_entry, last_mode=last_mode, gain_done_period=gain_done_period,
@@ -750,18 +916,28 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
                     source, segment_held, segment_fields = segment.loads(k, state, fc.flight_mode, flaps, thrust_coeff)
                 if source not in segment_sources or (source in segment_applied and not isinstance(segment_held, HeldLoads)):
                     raise RuntimeError(f"the segment hook returned the source {source!r} with loads {type(segment_held).__name__}")
+                rotor_rows = None if segment_rotors is None else []
                 held, next_coeff, loads, held_parts = period_loads(
                     system, aero, state, flaps, thrust_coeff, density, blown_wing=blown_wing,
                     aero_override=segment_held if source in segment_applied else None, parts=True,
                     **({} if axial_torques is None else dict(rotor_axial_torques=axial_torques)),
                     **({} if hub is None else dict(hub_induced=hub)),
+                    **({} if rotor_rows is None else dict(rotor_rows=rotor_rows)),      # OF-0012 addendum 23
                     **loads_kw)                        # OF-0010 revision 19 addendum 6 (B1): empty without the shear
                 if segment_after is not None:          # plan 3.8b: e.g. the rotor rings of this period's thrust
                     segment_after(k, state, loads)
+                if segment_rotors is not None:         # OF-0012 addendum 23: each disc's aerodynamic moment (inertial
+                    segment_rotors(k, state, [row["moment_Nm"] for row in rotor_rows], omegas, omega_rates,   # axes), the
+                                   system.rotor_inertia, system.sense)                  # speeds, their rates, inertia, senses
             system.set_period(held, omegas, omega_rates)
             thrust_used, thrust_coeff = thrust_coeff, next_coeff
             velocity, acceleration, spin, _, _, _, diag = system.rates(state, nodes, speeds, gs.x)
             out = diag["tether"]
+            if segment_tether is not None:              # OF-0012 addendum 19: the tether's end force of this evaluation
+                from openfawe.flight.makani_interface import MAKANI_BODY_TO_BODY   # (on the wing, world axes), the bridle
+                segment_tether(k, state, out["end"], out["end_point"],             # point, and the perch contactors'
+                               [(MAKANI_BODY_TO_BODY@np.asarray(contactor["pos"], dtype=float), force)   # places (body
+                                for contactor, (force, _) in zip(system.contactors, diag["contacts"])])  # axes), forces
             direction_ned = G_TO_WORLD@line.start_direction(out["indices"], nodes, out["start_point"], out["end_point"])
             if floating is not None:                    # addendum 73: TetherDirToAngles takes the vessel frame's direction
                 vessel = floating.frame(system.base_x)
@@ -782,12 +958,20 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
                                    gsg_yoke_rad=readings["gsg_yoke_rad"], gsg_termination_rad=readings["gsg_termination_rad"],
                                    platform_azimuth_rate_rad_s=gs.platform_azi_vel)
             joystick = joystick_at(api, k, rules["throttle_return_period"])
+            if stay_perched:                            # addendum 38 supplement 1: switch up, throttle off - no take-off
+                joystick = perched_joystick(api)
             est = kite_estimate(api, system, state, acceleration, spin, out["end"], kite_wind_g, **estimate_kw)
+            operator = {}
+            if force_reel_after_s is not None:          # OF-0011 revision 7 addendum 35
+                forced, reel_since = force_reel_decision(fc.flight_mode, api.kFlightModeHoverPrepTransformGsDown,
+                                                         reel_since, k, force_reel_after_s)
+                if forced:
+                    operator = dict(operator=GroundOperator(force_reel=True))
             if floating is None:
-                est, _, _ = fc.ground_estimate(est, sensors, joystick)
+                est, _, _ = fc.ground_estimate(est, sensors, joystick, **operator)
             else:                                       # addendum 73: the base's true state as the ground estimate
                 message = floating.message(api, system.base_x, sensors)
-                est, _, _ = fc.ground_estimate(est, sensors, joystick,
+                est, _, _ = fc.ground_estimate(est, sensors, joystick, **operator,
                                                **({} if message is None else dict(ground_estimate_message=message)))
             ran, output = fc.step(est)
             telemetry = api.GetControlTelemetry().contents
@@ -917,12 +1101,118 @@ def run_turnkey(params, api, aero, discs, rotor_inertia_kg_m2, *, blown_wing=Fal
                 record["base_balance"] = floating.balance_fields()
             record["start_index_end"] = int(line.indices(gs.free_length()).start)
             record["free_length_end"] = float(gs.free_length())
+            if park is not None:                        # OF-0011 revision 7 addendum 28, at the period's end
+                if park_period is not None:
+                    place, attitude = system.platform_pose(state, gs.x)
+                    record["parked"] = True
+                    record["park_position_error_m"] = float(np.linalg.norm(place - system.parked[0]))
+                    record["park_attitude_error"] = float(np.max(np.abs(attitude - system.parked[1])))
+                else:
+                    report = system.contact_report(state, gs.x)
+                    latch, closed, fastest = park_decision(park, mode == descend, report)
+                    if latch:
+                        place, attitude = system.park_now(state, gs.x)
+                        park_period = k
+                        record["park_latch"] = dict(
+                            period=k, flight_mode=names.get(mode, mode), contacts_closed=[bool(r["closed"]) for r in report],
+                            closed=closed, fastest_closed_speed_m_s=fastest,
+                            relative_velocity_g_m_s=[[float(v) for v in r["relative_velocity_g_m_s"]] for r in report],
+                            position_platform_m=[float(v) for v in place], dcm_platform_to_body=attitude.tolist(),
+                            tension_anchor_N=record["tension_anchor_N"], thrust_command_N=record["thrust_moment"][0],
+                            gain_ramp_scale=record["gain_ramp_scale"], rules=dict(park))
+            if lock_at_period is not None:              # addendum 38 supplement 1, at the period's end
+                if lock_period is None and k == int(lock_at_period):
+                    report = system.contact_report(state, gs.x)
+                    lock_check(report, k)
+                    place, attitude = system.park_now(state, gs.x)
+                    lock_period = k
+                    if lock_loads_to_base:
+                        system.lock_loads = True
+                    record["lock"] = dict(period=k, position_platform_m=[float(v) for v in place],
+                                          dcm_platform_to_body=attitude.tolist(),
+                                          relative_speed_m_s=[float(np.linalg.norm(row["relative_velocity_g_m_s"]))
+                                                              for row in report])
+                if lock_period is not None:
+                    place, attitude = system.platform_pose(state, gs.x)
+                    record["parked"] = True
+                    record["park_position_error_m"] = float(np.linalg.norm(place - system.parked[0]))
+                    if system.lock_loads and system.floating.extra_load is not None:
+                        f, x, c = system.floating.extra_load
+                        record.update(lock_load_force_g_N=[float(v) for v in f], lock_load_point_g_m=[float(v) for v in x],
+                                      lock_load_couple_g_Nm=[float(v) for v in c])
+            if seat is not None:                        # OF-0011 revision 7 addendum 37, at the period's end
+                if seat_period is not None:
+                    place, attitude = system.platform_pose(state, gs.x)
+                    record["parked"] = True
+                    record["park_position_error_m"] = float(np.linalg.norm(place - system.parked[0]))
+                    record["park_attitude_error"] = float(np.max(np.abs(attitude - system.parked[1])))
+                else:
+                    if k == SE.REFERENCE_PERIOD and system.seat_pose is None:
+                        report = system.contact_report(state, gs.x)
+                        if not all(row["closed"] for row in report):
+                            raise RuntimeError(f"seat: not all three contactors are closed at period {k}")
+                        system.seat_pose = SE.reference_pose(system, state, gs.x)
+                        record["seat_reference"] = dict(period=k, centre_platform_m=system.seat_pose[0].tolist(),
+                                                        dcm_body_to_platform=system.seat_pose[1].tolist())
+                    if seat_engage is None and mode == descend:
+                        report = system.contact_report(state, gs.x)
+                        if SE.engage_decision(True, report, False):
+                            if system.seat_pose is None:
+                                raise RuntimeError(f"seat: no seat (period {SE.REFERENCE_PERIOD} not flown)")
+                            start_pose = SE.reference_pose(system, state, gs.x)
+                            system.capture = SE.Capture(state.time_s, start_pose, system.seat_pose)
+                            seat_engage = k
+                            speeds_now = [float(np.linalg.norm(row["relative_velocity_g_m_s"])) for row in report]
+                            seat_first = {i: (k, speeds_now[i]) for i, row in enumerate(report) if row["closed"]}
+                            record["seat_engage"] = dict(
+                                period=k, contacts_closed=[bool(row["closed"]) for row in report],
+                                relative_speed_m_s=speeds_now,
+                                position_to_seat_m=float(np.linalg.norm(system.seat_pose[0] - start_pose[0])),
+                                angle_to_seat_rad=float(np.linalg.norm(system.capture.phi)))
+                    elif seat_engage is not None:
+                        report = system.contact_report(state, gs.x)
+                        speeds_now = [float(np.linalg.norm(row["relative_velocity_g_m_s"])) for row in report]
+                        for i, row in enumerate(report):
+                            if row["closed"] and i not in seat_first:
+                                seat_first[i] = (k, speeds_now[i])
+                        pull, turn, e_p, e_r, _ = system.capture.platform_load(system, state, gs.x)
+                        record.update(seat_force_N=pull.tolist(), seat_moment_Nm=turn.tolist(),
+                                      seat_position_error_m=float(np.linalg.norm(e_p)),
+                                      seat_angle_error_rad=float(np.linalg.norm(e_r)),
+                                      seat_contacts_closed=[bool(row["closed"]) for row in report])
+                        latch, closed, fastest = SE.latch_decision(report)
+                        if latch:
+                            place, attitude = system.park_now(state, gs.x)
+                            system.capture = None
+                            seat_period = k
+                            record["seat_latch"] = dict(
+                                period=k, engage_period=seat_engage, seconds_from_engagement=(k - seat_engage)*PERIOD_S,
+                                relative_speed_m_s=speeds_now, fastest_m_s=fastest,
+                                first_closings=[dict(contactor=i, period=seat_first[i][0], speed_m_s=seat_first[i][1])
+                                                for i in sorted(seat_first)],
+                                position_platform_m=[float(v) for v in place], dcm_platform_to_body=attitude.tolist(),
+                                tension_anchor_N=record["tension_anchor_N"], thrust_command_N=record["thrust_moment"][0],
+                                gain_ramp_scale=record["gain_ramp_scale"])
             emit(record)
             if not (np.isfinite(state.position_cm_m).all() and np.isfinite(state.velocity_cm_m_s).all()
                     and np.isfinite(state.rotation).all() and np.isfinite(state.angular_velocity_body_rad_s).all()):
                 end = dict(reason="failure", type="non-finite", period=k, detail=["wing state"])
                 break
-            if gain_done_period is not None and k - gain_done_period >= rules["gain_done_hold_periods"]:
+            if park_period is not None:                 # addendum 28: once parked only the hold ends the flight
+                if k - park_period >= park["hold_periods"]:
+                    end = dict(reason="parked", period=k, park_period=park_period)
+                    break
+                continue
+            if seat_period is not None:                 # addendum 37: once seated only the hold ends the flight
+                if k - seat_period >= SE.HOLD_PERIODS:
+                    end = dict(reason="seated", period=k, seat_period=seat_period, engage_period=seat_engage)
+                    break
+                continue
+            if seat_engage is not None and k - seat_engage >= SE.LIMIT_PERIODS:
+                end = dict(reason="seat_timeout", period=k, engage_period=seat_engage)
+                break
+            if gain_done_period is not None and k - gain_done_period >= rules["gain_done_hold_periods"] \
+                    and seat_engage is None:            # addendum 37: not once the seat is engaged
                 end = dict(reason="gain_ramp_done", period=k, gain_done_period=gain_done_period)
                 break
             if descend_entry is not None and k - descend_entry >= rules["descend_periods"]:

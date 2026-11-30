@@ -19,6 +19,13 @@ is the period's start (ST-01: the plant's first evaluation of the period, the re
 ``run_turnkey``'s settings written to ``settings.json`` and the wind of the parameters to ``spec.json`` (ST-02); the
 records flushed every ``FLUSH_EVERY`` periods (ST-07).
 
+OF-0018 addendum 2: ``spec.motion`` 'floating_flight' is F3d's table flight (``f3d.fly_tables``) on the platform of
+``spec.platform`` and ``spec.sea``: the base from ``f3d.make_base`` (its work files in the run folder's ``work``), its
+parameter file, the controller's ground height set to the base's (``f3b.set_ground_z``), the compiled power system,
+``run_turnkey(floating=..., record_terminal=...)`` as there, the wind speed of ``spec.flight_wind_m_s`` as there. The run
+folder gets ``floating.json`` (the scene's platform, sea, mooring and the inputs' SHA-256) and, with waves, the flight's
+own wave field (``wave-field.npz``, read from its HydroDyn after the last period, as ``platform_flight.save_wave_field``).
+
 The flight runs in this process, a fresh one per flight (the controller library keeps state between calls). The records
 are run_turnkey's own (``on_record``). For the 3D view the worker also reads the tether's node positions where the plant
 evaluates them: ``FlyingSystem.rates`` is wrapped in this process only, to keep the newest ``nodes`` and the tether's
@@ -102,15 +109,84 @@ def library_sha256(build):
     return None
 
 
-def default_build():
-    """The Makani controller library: the Windows build in third_party on Windows, OPENFAWE_MAKANI_BUILD elsewhere."""
+def default_build(offshore=False):
+    """The Makani controller library: the Windows build in third_party on Windows, OPENFAWE_MAKANI_BUILD elsewhere.
+    ``offshore`` (OF-0018 addendum 2: the floating flight on the spar or the fixed deck): the Norway configuration,
+    OPENFAWE_MAKANI_BUILD_OFFSHORE elsewhere."""
     from . import resources
-    if os.environ.get("OPENFAWE_MAKANI_BUILD"):
-        return Path(os.environ["OPENFAWE_MAKANI_BUILD"])
+    variable = "OPENFAWE_MAKANI_BUILD_OFFSHORE" if offshore else "OPENFAWE_MAKANI_BUILD"
+    if os.environ.get(variable):
+        return Path(os.environ[variable])
+    if offshore:
+        return resources.offshore_controller_build()  # third_party/makani-controller-win-full-norway unless packaged
     return resources.controller_build()               # third_party/makani-controller-win-full unless packaged (OF-0013)
 
 
+def platform_motion(base_x):
+    """OF-0018 addendum 1 FR-5: the spar's six motions from its state - the reference point's position in OpenFAST's frame
+    and the ZYX angles of the global-to-body matrix (``frames.euler_zyx_from_dcm``, OpenFAST's convention), in degrees."""
+    import math
+    from openfawe import floating_render as FR
+    from openfawe.floating.frames import euler_zyx_from_dcm
+    position, rotation = FR.platform_pose(base_x)
+    roll, pitch, yaw = euler_zyx_from_dcm(rotation.T)
+    return dict(studio_platform_x_m=float(position[0]), studio_platform_y_m=float(position[1]),
+                studio_platform_z_m=float(position[2]), studio_platform_roll_deg=math.degrees(roll),
+                studio_platform_pitch_deg=math.degrees(pitch), studio_platform_yaw_deg=math.degrees(yaw))
+
+
+def floating_base(spec, path, f3d, T):
+    """OF-0018 addendum 2: ``f3d.make_base`` for the spec's platform and sea, as ``f3d.fly_tables`` calls it (the modules'
+    TMax from the periods, HydroDyn's step one period); its name is added to the returned dict."""
+    from .spec import floating_base_name
+    name = floating_base_name(spec.platform, spec.sea)
+    t_max, wave_t_max = f3d.base_times(int(spec.max_periods) or None, None)
+    built = f3d.make_base(name, path, t_max, dt=T.PERIOD_S,
+                          **({} if wave_t_max is None else dict(wave_t_max=wave_t_max)),
+                          **({} if spec.hs_m is None else dict(sea=dict(hs_m=float(spec.hs_m), tp_s=float(spec.tp_s)))),
+                          **({} if spec.wave_seed is None else dict(wave_seed=int(spec.wave_seed))))
+    built["name"] = name
+    return built
+
+
+SPAR_CASE = ("work", "spar", "5MW_OC3Spar_DLL_WTurb_WavesIrr")   # where f3d.make_base puts the spar's input files
+MOORDYN_FILE = "NRELOffshrBsline5MW_OC3Hywind_MoorDyn.dat"
+
+
+def floating_scene(built, path):
+    """What the 3D view needs of the platform (OF-0018 addendum 2), from the base and the input files the flight reads.
+    A fixed base ('fixed', 'land-fixed') has no platform motion, sea or mooring: only its ground height."""
+    out = dict(base=built["name"], kind=built["kind"], ground_z_g_m=float(built["ground_z"]), inputs=dict(built["inputs"]))
+    if built["kind"] not in ("still", "regular", "jonswap"):
+        return out
+    from openfawe import floating_render as FR
+    import floating_view as FV
+    x0 = np.asarray(built["base"].x0, dtype=float)
+    origin, deck = FR.base_origin(x0, float(built["ground_z"]))
+    moor = FV.moordyn(Path(path).joinpath(*SPAR_CASE)/MOORDYN_FILE)
+    depth = -min(a[2] for a in moor["anchors"])
+    out.update(base_x0=[float(v) for v in x0], origin_openfast_m=[float(v) for v in origin], deck_m=float(deck),
+               sea_level_z_m=float(-origin[2]), mooring=dict(moor, file=MOORDYN_FILE), depth_m=float(depth),
+               seabed_z_m=float(-depth - origin[2]))
+    for key in ("sea", "wave_seed", "mass_model", "hydrodyn_library"):
+        if key in built:
+            out[key] = built[key]
+    return out
+
+
+def write_floating(path, spec, built, ground_set, speed_change):
+    scene = floating_scene(built, path)
+    scene.update(what="OF-0018 addendum 2: the floating whole flight's platform, sea and mooring (the scene's data)",
+                 platform=spec.platform, sea=spec.sea if built["kind"] in ("still", "regular", "jonswap") else None,
+                 ground_z_set=ground_set, wind_speed_m_s=speed_change)
+    (path/"floating.json").write_text(json.dumps(scene, indent=1, default=str) + "\n", encoding="utf-8")
+    return scene
+
+
 def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
+    if spec_dict.get("motion") == "array_flight":     # OF-0018 addendum 4: imam_run.shared's units in their processes
+        from .array_worker import run as array_run
+        return array_run(spec_dict, run_dir, messages, frames, pause, stop, threads)
     from .worker import _offer
     try:
         from . import resources
@@ -128,7 +204,11 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
         from openfawe.rotor.table import RotorTable
         from .spec import AIRCRAFT, Spec
         spec = Spec.from_dict(spec_dict)
-        build = Path(spec.makani_build) if spec.makani_build else default_build()
+        problem = resources.disk_problem(spec, Path(run_dir).parent)        # OF-0018 addendum 5 (RS-5), before anything
+        if problem:                                                          # is loaded (0 for the 1.0 motions)
+            raise ValueError(problem)
+        build = Path(spec.makani_build) if spec.makani_build else \
+            default_build(offshore=spec.motion == "floating_flight" and spec.platform != "land_fixed")
         api = load_full_api(build)
         params = G.load_gs02_params(resources.path("cases/ground/makani_gs02_parker_ranch.json"))
         aero = MakaniDatabase.from_files(resources.path(f"{DATA}/m600_aswing_baseline.json"),
@@ -144,13 +224,18 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
             import numba
             numba.set_num_threads(max(1, min(int(threads), numba.config.NUMBA_NUM_THREADS)))
         hook, blown = (None, bool(spec.blown_wing)) if spec.flight_aero == "tables" else vortex_hook(spec, params, api, aero, discs)
+        floating = spec.motion == "floating_flight"   # OF-0018 addendum 2
         extra = {}
         if spec.power_system:                             # plan 3.9, as platform_flight's --power on
             resources.task_modules()                  # ARC-01 (OF-0010 revision 19 addendum 26)
             import turnkey_checks as TC
             import platform_flight as PFL
-            extra = dict(power_system=TC.power_system_config(discs, inertia))
+            extra = dict(power_system=TC.power_system_config(discs, inertia, **(dict(compiled=True) if floating else {})))
             account, cumulative = {}, dict(ground=0.0, motor=0.0)
+        if floating:
+            resources.floating_modules()
+            import f3b
+            import f3d
     except Exception as error:  # noqa: BLE001
         import traceback
         messages.put(("error", f"{type(error).__name__}: {error}\n{traceback.format_exc(limit=3)}"))
@@ -170,10 +255,34 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
     path = Path(run_dir)
     path.mkdir(parents=True, exist_ok=False)
     (path/"frames").mkdir()
+    built, ground_z_world = None, -T.GROUND_Z_G
+    if floating:                                      # OF-0018 addendum 2: f3d.fly_tables' base and settings
+        try:
+            built = floating_base(spec, path, f3d, T)
+            params = G.load_gs02_params(built["params"])
+            ground_set = f3b.set_ground_z(api, built["ground_z"])
+            speed_change = None
+            if spec.flight_wind_m_s is not None:      # as fly_tables' wind_speed
+                phys = params.raw["phys_sim"]
+                speed_change = [float(phys["wind_speed"]), float(spec.flight_wind_m_s)]
+                phys["wind_speed"] = float(spec.flight_wind_m_s)
+            wind_g = makani_wind_g(params)
+            ground_z_world = -float(built["ground_z"])
+            extra.update(floating=built["base"], record_terminal=built["kind"] != "land-fixed")
+            messages.put(("floating", write_floating(path, spec, built, ground_set, speed_change)))
+        except Exception as error:  # noqa: BLE001
+            import traceback
+            T.FlyingSystem.rates = original
+            if built is not None:
+                built["close"]()
+            messages.put(("error", f"{type(error).__name__}: {error}\n{traceback.format_exc(limit=3)}"))
+            return
     from . import __version__
     from .runstore import library_identity
     phys = params.raw["phys_sim"]
-    meta = dict(app="OpenFAWE Studio", version=__version__, spec=spec.to_dict(), mode="free flight (TurnKey)", makani_build=str(build),
+    meta = dict(app="OpenFAWE Studio", version=__version__, spec=spec.to_dict(),
+                mode="floating whole flight (TurnKey, F3d's table flight)" if floating else "free flight (TurnKey)",
+                makani_build=str(build),
                 makani_library_sha256=library_sha256(build),
                 library=library_identity(),
                 wind=dict(note="the free flight takes the wind of the GS02 parameter file, not the set-up's inflow fields (ST-02)",
@@ -185,7 +294,10 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
                 mode_names={str(k): v for k, v in names.items()},
                 blown_wing=blown, case_file=AIRCRAFT[spec.aircraft]["file"],
                 reference_area_m2=AIRCRAFT[spec.aircraft]["area_m2"], reference_chord_m=AIRCRAFT[spec.aircraft]["chord_m"],
-                frames="TurnKey world (z up, ground at -6.122 m); body frame x_downstream_y_span_z_up (the case frame)")
+                frames="TurnKey world (z up, ground at -6.122 m); body frame x_downstream_y_span_z_up (the case frame)"
+                if built is None else f"TurnKey world (z up, the deck point at {ground_z_world:.6f} m); body frame "
+                                      "x_downstream_y_span_z_up (the case frame); the platform in floating.json",
+                **({} if built is None else dict(floating=dict(base=built["name"], kind=built["kind"], file="floating.json"))))
     (path/"spec.json").write_text(json.dumps(meta, indent=1, default=str)+"\n", encoding="utf-8")
     records = (path/"records.jsonl").open("w", encoding="utf-8", newline="\n")
     status = dict(state="running", periods=0)
@@ -224,6 +336,8 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
             electrical = float(sum(electrical) if isinstance(electrical, list) else (electrical or 0.0))
             record.update(studio_ground_power_kW=float(record["power_ground_energy_J"])/T.PERIOD_S/1e3,
                           studio_motor_power_kW=electrical/T.PERIOD_S/1e3, studio_ground_energy_MJ=cumulative["ground"]/1e6)
+        if built is not None and built["kind"] in ("still", "regular", "jonswap"):     # OF-0018 FR-5: derived, for plots
+            record.update(platform_motion(record["base_x"]))
         records.write(json.dumps(record, default=float)+"\n")
         if (k+1) % FLUSH_EVERY == 0:                  # ST-07: a crash keeps the records up to the last hundred periods
             records.flush()
@@ -263,7 +377,7 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
             nodes = np.asarray(seen["nodes"], dtype=float)
             active = nodes[out["indices"].start:] if out["indices"].active else np.zeros((0, 3))
             line = np.vstack([np.asarray(out["start_point"], float)[None], active, np.asarray(out["end_point"], float)[None]])
-            ground = np.array([out["start_point"][0], out["start_point"][1], -T.GROUND_Z_G])   # the station on the ground
+            ground = np.array([out["start_point"][0], out["start_point"][1], ground_z_world])   # the station (or deck)
         force = rotation_body@np.asarray(record.get("held_aero_force_body_N", record.get("aero_force_body_N", record["held_force_body_N"])),
                                          dtype=float)
         arrays, has_wake = flight_frame(wing, hook, rotation, position)
@@ -271,7 +385,9 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
             arrays, has_wake = flight_frame(wing, None, rotation, position)
         frame = dict(step=k, time_s=float(record["t"]), rotation=rotation, position=position, **arrays,
                      force=force, line=line, ground=ground, wind=G_TO_WORLD@np.asarray(wind_g, dtype=float),
-                     mode=row["mode_name"], label=row["mode_name"]+(f" [{record.get('whole_model')}]" if hook else ""))
+                     mode=row["mode_name"], label=row["mode_name"]+(f" [{record.get('whole_model')}]" if hook else ""),
+                     **({} if built is None else dict(base_x=np.asarray(record["base_x"], dtype=float),    # OF-0018 add 2
+                                                      platform_azi=float(record.get("platform_azi") or 0.0))))
         shown["frame"] = frame
         if wants_store:
             store(frame)
@@ -299,6 +415,16 @@ def run(spec_dict, run_dir, messages, frames, pause, stop, threads=0):
     finally:
         T.FlyingSystem.rates = original
         records.close()
+        if built is not None:                         # OF-0018 addendum 2: output queries only, then the libraries end
+            try:
+                if built["kind"] in ("regular", "jonswap"):
+                    status["wave_field"] = PFL.save_wave_field(built["base"].hd, path)
+            except Exception as error:  # noqa: BLE001
+                status["wave_field_error"] = f"{type(error).__name__}: {error}"[:200]
+            try:
+                built["close"]()
+            except Exception as error:  # noqa: BLE001
+                status["close_error"] = f"{type(error).__name__}: {error}"[:200]
         if shown["frame"] is not None and shown["stored"] != shown["frame"]["step"]:
             try:                                      # the last frame shown (review STU-03)
                 store(shown["frame"])

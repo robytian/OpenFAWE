@@ -483,12 +483,44 @@ def _full_incidence_loads(gamma, load_ambient, load_operator, known_load, wing, 
     return induction, load_velocity, load_alpha, force, couple
 
 
+def lag_continuation(closure, closure_jacobian, closure_args, previous, weight, stages, settings):
+    """OF-0017 D6: the implicit stall lag's equation Gamma = previous + s w (T(Gamma) - previous) solved by Newton for
+    s = 1/m, 2/m, ..., 1 (m = ``stages``), each stage from the previous stage's root and the first from ``previous``
+    (the exact root at s = 0); ``closure`` is the unlagged full-incidence closure (its first output T), with
+    ``closure_jacobian`` its analytic Jacobian (used when ``settings.jacobian`` is 'active_segment'). Returns
+    (root of the last stage, the sum of the stages' Newton counts, dict(stages, stage_iterations)); a failing stage
+    raises its ``NonlinearSolveError`` with ``stages`` and the counts so far attached. Lag-weight continuation after
+    Kelley & Keyes (1998, SIAM J. Numer. Anal. 35(2):508-523), adapted: the pseudo-time is the stall lag."""
+    from .nonlinear import NonlinearSolveError, solve_newton
+    eye = np.eye(len(previous))
+    value, counts = np.array(previous, dtype=float, copy=True), []
+    for j in range(1, stages+1):
+        w = (j/stages)*weight
+
+        def target(x, w=w):
+            return previous+w*(closure(x, *closure_args)[0]-previous)
+        jacobian = None
+        if settings.jacobian == 'active_segment':
+            def jacobian(x, w=w):
+                return w[:, None]*(closure_jacobian(x, *closure_args)+eye)-eye
+        try:
+            value, count = solve_newton(target, value, settings, jacobian=jacobian,
+                                        diagnostics={} if jacobian is not None else None)
+        except (NonlinearSolveError, ValueError) as error:
+            error.stages = stages
+            error.stage_iterations = counts+[max(1, int(getattr(error, 'iterations', None) or 1))]
+            error.iterations = sum(error.stage_iterations)
+            raise
+        counts.append(int(count))
+    return value, sum(counts), dict(stages=stages, stage_iterations=counts)
+
+
 def solve_vsm_operator(wing, polar, inflow, operator_matrix, load_operator_matrix, *,
                        known_induction=(0.,0.,0.), known_load_induction=(0.,0.,0.),
                        structural_velocity=(0.,0.,0.), load_relative_ambient=None, density=1.225,
                        kinematic_viscosity=1.4639e-5, initial=None,
                        settings=SolveSettings(relaxation=.03, max_iterations=2000), diagnostics=None,
-                       regularization=None, circulation_mask=None):
+                       regularization=None, circulation_mask=None, circulation_lag=None):
     """Solve the unchanged VSM closure using explicit current/history operators.
 
     ``operator_matrix`` maps current Gamma to induction at 3/4 chord and must
@@ -511,6 +543,14 @@ def solve_vsm_operator(wing, polar, inflow, operator_matrix, load_operator_matri
     the full-incidence closure's circulation weight W (``onset_weight``; W = 1 where no regime parameter is declared):
     a panel with mask 0 carries no bound circulation in this solve and its load follows strip theory at the local
     total flow, as a panel of weight zero does. Only with the full-incidence closure, not with ``regularization``.
+    ``circulation_lag`` (default None: unchanged; OF-0017 D5) is ``(previous, weight)``, one finite previous circulation
+    and one weight in (0, 1] per panel: the target becomes previous + weight (T - previous) for the closure's target T,
+    and the analytic Jacobian of the residual becomes diag(weight) (J + I) - I; a panel of mask 0 keeps weight 1. The
+    solvers, tolerances and loads are otherwise those of the closure. Only with the full-incidence closure.
+    OF-0017 D6 (opt-in): ``(previous, weight, stages)`` with an integer ``stages`` m >= 2 and a ``newton_anderson*``
+    solver adds the lag continuation after a failed Newton attempt: the weights s*weight for s = 1/m, ..., 1, each
+    stage solved by Newton (the same settings and Jacobian kind) from the previous stage's root, the first from
+    ``previous`` (the exact root at s = 0); the last stage is the lagged equation itself.
     """
     rho, nu = positive(density, 'density'), positive(kinematic_viscosity, 'viscosity')
     if not isinstance(settings, SolveSettings):
@@ -601,9 +641,35 @@ def solve_vsm_operator(wing, polar, inflow, operator_matrix, load_operator_matri
             raise ValueError('the closure regularization needs the full-incidence closure')
         closure_args = (ambient, matrix, known, chord, tangent, normal, span, cross_speed, polar)
         closure_function, closure_jacobian = _vsm_closure, _vsm_closure_jacobian
+    if circulation_lag is not None:                    # OF-0017 D5 (opt-in): the implicit stall lag
+        if not full_incidence:
+            raise ValueError('the circulation lag needs the full-incidence closure')
+        if len(circulation_lag) not in (2, 3):
+            raise ValueError('the circulation lag is (previous, weight) or (previous, weight, stages)')
+        lag_stages = 0 if len(circulation_lag) == 2 else circulation_lag[2]
+        if len(circulation_lag) == 3 and (type(lag_stages) is not int or lag_stages < 2
+                                          or not settings.solver.startswith('newton_anderson')):
+            raise ValueError('the lag continuation needs an integer stages >= 2 and a newton_anderson solver (OF-0017 D6)')
+        lag_previous, lag_weight = (_real(value, 'circulation lag') for value in circulation_lag[:2])
+        if (lag_previous.shape != (wing.panels,) or lag_weight.shape != (wing.panels,)
+                or not np.isfinite(lag_previous).all() or not np.isfinite(lag_weight).all()
+                or np.any(lag_weight <= 0.) or np.any(lag_weight > 1.)):
+            raise ValueError('the circulation lag needs one finite previous circulation and one weight in (0, 1] per panel')
+        if circulation_mask is not None:
+            lag_weight = np.where(circulation_mask == 0., 1., lag_weight)
+        lag_closure, lag_jacobian, lag_eye = closure_function, closure_jacobian, np.eye(wing.panels)
+
+        def closure_function(value, *args):
+            result = lag_closure(value, *args)
+            return (lag_previous+lag_weight*(result[0]-lag_previous),)+tuple(result[1:])
+
+        def closure_jacobian(value, *args):
+            return lag_weight[:, None]*(lag_jacobian(value, *args)+lag_eye)-lag_eye
+    else:
+        lag_stages = 0
     newton_iterations = 0
     solver_trace = None
-    if settings.solver in ('newton','newton_picard'):
+    if settings.solver in ('newton','newton_picard') or settings.solver.startswith('newton_anderson'):
         from .nonlinear import solve_newton, solve_newton_picard, section_solver_trace
         def target(value):
             return closure_function(value, *closure_args)[0]
@@ -627,6 +693,23 @@ def solve_vsm_operator(wing, polar, inflow, operator_matrix, load_operator_matri
                     iterations=newton_iterations,residual_m2_s=maximum,residual_limit_m2_s=limit)],
                     delta_seed_linf_m2_s=float(np.max(abs(gamma-seed))),
                     stability='not_enforced; active-segment root does not establish uniqueness'),sort_keys=True)
+        elif settings.solver.startswith('newton_anderson'):   # OF-0017 D3/D4 (opt-in): regime-preserving Anderson
+            from .nonlinear import NEWTON_ANDERSON_SOLVERS, solve_newton_anderson
+            start, memory = NEWTON_ANDERSON_SOLVERS[settings.solver]
+
+            def regime(value):
+                out = closure_function(value, *closure_args)
+                return out[0], (out[7] if len(out) > 7 else None)
+            continuation = None
+            if lag_stages:                             # OF-0017 D6: along the lag weights after a failed Newton
+                def continuation():
+                    return lag_continuation(lag_closure, lag_jacobian, closure_args, lag_previous, lag_weight,
+                                            lag_stages, settings)
+            gamma, newton_iterations, solver_trace = solve_newton_anderson(target, gamma, settings, jacobian=jacobian,
+                                                                           diagnostics=diagnostics, regime=regime,
+                                                                           anderson_start=start, anderson_memory=memory,
+                                                                           **({} if continuation is None else
+                                                                              dict(continuation=continuation)))
         else:
             gamma, newton_iterations, solver_trace = solve_newton_picard(target, gamma, settings,
                                                         jacobian=jacobian, diagnostics=diagnostics)

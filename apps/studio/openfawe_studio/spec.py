@@ -56,7 +56,41 @@ MOTIONS = {
                                "motors computed; Makani aerodynamic database (OF-0008 G5)"),
     "makani_loop": dict(label="Makani crosswind loop (with tether)",
                         status="Makani's nominal loop for the wind speed, section hand-over, lumped tether (OF-0007 A5)"),
+    "floating_flight": dict(label="Floating whole flight: Makani controller on a platform (tables)",
+                            status="OF-0011 F3d's table flight - the free flight's plant on the OC3 spar (HydroDyn + SeaState "
+                                   "+ MoorDyn-C) or a fixed base; OE-1 against OpenFAST passed (OF-0018 addendum 2)"),
+    "array_flight": dict(label="Array whole flight: OC3 spars on a shared mooring (tables)",
+                         status="OF-0011 imam_run's shared mooring - each unit F3b's flight in its own process, one farm "
+                                "MoorDyn-C, in lockstep; shared mooring against FAST.Farm passed (F4a-R', F4b; OF-0018 addendum 4)"),
 }
+
+#: The floating whole flight's platforms (OF-0018 addendum 2): ``f3d.make_base``'s bases.
+PLATFORMS = {
+    "oc3_spar": dict(label="OC3 Hywind spar (HydroDyn + SeaState + MoorDyn-C)", seas=True,
+                     status="the platform of paper 3 (OE-1 against OpenFAST passed)"),
+    "oc3_spar_fixed": dict(label="Fixed base at the spar's deck height (Norway parameters)", seas=False,
+                           status="F3d 'oc3-spar-fixed': the same flight without platform motion"),
+    "land_fixed": dict(label="Fixed base on land (Parker Ranch parameters)", seas=False,
+                       status="F3d 'land-fixed': the land flight with a frozen base"),
+}
+#: The sea for the spar: still water, or Makani's sea (or the given Hs, Tp) as regular or JONSWAP waves.
+SEAS = {"still": "still water", "regular": "regular waves", "jonswap": "JONSWAP irregular waves"}
+FLIGHT_WIND_RANGE_M_S = (3.0, 25.0)
+#: The motions run by the whole-flight TurnKey worker (``turnkey_worker.run``) rather than the prescribed-motion worker.
+TURNKEY_MOTIONS = ("free_flight", "floating_flight", "array_flight")
+#: OF-0018 addendum 4: the shared-mooring layouts (``imam_layout``'s; the farm's +x turned downwind) and their units.
+ARRAY_LAYOUTS = {"L2": dict(label="Two spars side by side, 400 m, one shared line", units=2,
+                            status="OF-0011 revision 7 addendum 16 (IMAM), whole flights judged on node 3"),
+                 "L3": dict(label="Three spars in a line, 400 m, two shared lines (the middle unit on two anchor lines)",
+                            units=3, status="OF-0011 revision 7 addendum 16 (IMAM), whole flights judged on node 3")}
+ARRAY_SEAS = ("still", "jonswap")                 # jonswap: Makani's sea, r-test's seed (imam_run --sea jonswap)
+
+
+def floating_base_name(platform, sea):
+    """``f3d.make_base``'s name of a platform and sea (OF-0018 addendum 2)."""
+    if platform == "oc3_spar":
+        return {"still": "oc3-spar", "regular": "oc3-spar-regular", "jonswap": "oc3-spar-jonswap"}[sea]
+    return {"oc3_spar_fixed": "oc3-spar-fixed", "land_fixed": "land-fixed"}[platform]
 
 #: The free flight's aerodynamics (OF-0010 revision 13): the hook of platform_flight.py for the vortex choices.
 FLIGHT_AERO = {
@@ -133,6 +167,15 @@ class Spec:
     frame_every: int = 1                # a 3D frame is stored every that many steps (and the last)
     flight_frame_every: int = 100       # free flight: a frame (pose, tether, rings) every that many periods (ST-07)
     wake_frame_every: int = 200         # free flight: a frame with the vortex method's wake every that many periods
+    # floating whole flight (OF-0018 addendum 2)
+    platform: str = "oc3_spar"          # PLATFORMS
+    sea: str = "jonswap"                # SEAS (the spar only)
+    hs_m: float | None = None           # empty: Makani's sea (f3d.makani_sea); both or neither of hs_m and tp_s
+    tp_s: float | None = None
+    wave_seed: int | None = None        # empty: r-test's WaveSeed(1)
+    flight_wind_m_s: float | None = None    # empty: the parameter file's wind speed
+    # array whole flight (OF-0018 addendum 4)
+    array_layout: str = "L2"            # ARRAY_LAYOUTS
 
     def to_dict(self):
         return dict(schema=SCHEMA, **asdict(self))
@@ -212,6 +255,79 @@ class Spec:
             problems.append("the vortex free flight runs on 'CPU - tree code' or 'CPU + GPU'")
         if self.keep_rows is not None and (isinstance(self.keep_rows, bool) or int(self.keep_rows) <= 187):
             problems.append("kept wake rows: above 187, or empty for 1872")
+        problems += self.floating_problems()
+        problems += self.array_problems()
         if problems:
             raise ValueError("; ".join(problems))
         return self
+
+    def floating_problems(self):
+        """OF-0018 addendum 2: what the floating whole flight would refuse (the names are checked for every motion)."""
+        import math
+        problems = []
+        if self.platform not in PLATFORMS:
+            problems.append(f"unknown platform {self.platform!r}")
+        if self.sea not in SEAS:
+            problems.append(f"unknown sea {self.sea!r}")
+        if self.motion != "floating_flight" or problems:
+            return problems
+        sea_given = [name for name in ("hs_m", "tp_s", "wave_seed") if getattr(self, name) is not None]
+        if not PLATFORMS[self.platform]["seas"] and sea_given:
+            problems.append(f"a fixed base takes no sea ({', '.join(sea_given)} given)")
+        elif self.sea == "still" and sea_given:
+            problems.append(f"still water takes no sea height, period or wave seed ({', '.join(sea_given)} given)")
+        if (self.hs_m is None) != (self.tp_s is None):
+            problems.append("give both the sea's height and its peak period, or neither (Makani's sea)")
+        for name in ("hs_m", "tp_s"):
+            value = getattr(self, name)
+            if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))
+                                      or not math.isfinite(value) or not value > 0):
+                problems.append(f"{name} must be a positive finite number")
+        if not problems and self.hs_m is not None and self.tp_s is not None:      # OF-0018 addendum 5 (RS-5)
+            wavelength = 9.81*float(self.tp_s)**2/(2.0*math.pi)                 # deep water, at the peak period
+            steepness = float(self.hs_m)/wavelength
+            if steepness > 1.0/7.0:
+                problems.append(f"waves of {self.hs_m:g} m at {self.tp_s:g} s are steeper than the breaking limit "
+                                f"(height / wavelength {steepness:.2f} > 1/7)")
+        seed = self.wave_seed
+        if seed is not None and (isinstance(seed, bool) or not isinstance(seed, (int, float)) or not math.isfinite(seed)
+                                 or int(seed) != seed or not -2147483648 <= int(seed) <= 2147483647):   # RS-5: inf, nan
+            problems.append("the wave seed is a whole number that fits 32 bits")
+        wind = self.flight_wind_m_s
+        low, high = FLIGHT_WIND_RANGE_M_S
+        if wind is not None and (isinstance(wind, bool) or not isinstance(wind, (int, float)) or not math.isfinite(wind)
+                                 or not low <= wind <= high):
+            problems.append(f"the flight's wind speed is between {low:g} and {high:g} m/s, or empty")
+        if self.flight_aero != "tables":
+            problems.append("the floating whole flight runs on the Makani tables (the vortex method on a platform is not "
+                            "offered yet)")
+        if not self.power_system:
+            problems.append("the floating whole flight carries the power system (F3d's flight)")
+        if not self.blown_wing:
+            problems.append("the floating whole flight has the blown-wing term (F3d's flight)")
+        return problems
+
+    def array_problems(self, cpus=None):
+        """OF-0018 addendum 4: what the array whole flight would refuse (the layout's name is checked for every motion).
+        ``cpus``: the CPU threads of the computer that is to fly it (a unit's process each); not given (reading a stored
+        run), the count is not checked - a run flown elsewhere opens on any computer."""
+        if self.array_layout not in ARRAY_LAYOUTS:
+            return [f"unknown array layout {self.array_layout!r}"]
+        if self.motion != "array_flight":
+            return []
+        problems = []
+        if self.sea not in ARRAY_SEAS:
+            problems.append("the array flies in still water or in Makani's JONSWAP sea")
+        given = [name for name in ("hs_m", "tp_s", "wave_seed", "flight_wind_m_s") if getattr(self, name) is not None]
+        if given:
+            problems.append(f"the array flight takes Makani's sea and the parameter file's wind ({', '.join(given)} given)")
+        if self.platform != "oc3_spar":
+            problems.append("the array's units are OC3 spars")
+        units = ARRAY_LAYOUTS[self.array_layout]["units"]
+        threads = cpus
+        if threads is not None and units > int(threads):
+            problems.append(f"layout {self.array_layout} flies {units} units, one process each, and this computer has "
+                            f"{threads} CPU threads")
+        if self.flight_aero != "tables" or not self.power_system or not self.blown_wing:
+            problems.append("the array whole flight runs F3b's flight: Makani tables, the power system, the blown wing")
+        return problems

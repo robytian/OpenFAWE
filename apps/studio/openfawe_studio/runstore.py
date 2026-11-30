@@ -220,10 +220,29 @@ def surface_quads(frame):
     return points, quads
 
 
+def floating_of(run):
+    """OF-0018 addendum 2: (floating.json, wave field or None) of a floating run with a platform, else (None, None)."""
+    file = Path(run.path)/"floating.json"
+    if not file.exists():
+        return None, None
+    data = json.loads(file.read_text(encoding="utf-8"))
+    if "origin_openfast_m" not in data:               # a fixed base: nothing to draw of it
+        return None, None
+    waves = None
+    if (Path(run.path)/"wave-field.npz").exists():
+        from openfawe.floating.wave_field import WaveField
+        waves = WaveField.load(Path(run.path)/"wave-field.npz")
+    return data, waves
+
+
 def export_paraview(run, out_dir, *, steps=None):
+    """Per stored frame: the wake and the lifting surfaces; a floating run (OF-0018 addendum 2) also the platform (spar
+    and station), the mooring lines and, with waves, the sea surface (``scene.floating_parts``)."""
     import pyvista as pv
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    floating, waves = floating_of(run)
+    extra = ("platform", "station", "mooring") + (("sea",) if waves is not None else ()) if floating is not None else ()
     entries = []
     for step in (run.frame_steps if steps is None else steps):
         frame = run.frame(step)
@@ -237,11 +256,109 @@ def export_paraview(run, out_dir, *, steps=None):
         surface = pv.PolyData(points, faces=np.column_stack([np.full(len(quads), 4), quads]).ravel())
         surface.cell_data["bound_Gamma_m2_s"] = frame["bound_gamma"]
         surface.save(out/f"surfaces_{step:06d}.vtp", binary=True)
+        if extra:
+            from .scene import floating_parts
+            parts = floating_parts(floating, waves, frame)
+            groups = dict(platform=[p for n, (p, k) in parts.items() if k == "spar"],      # the spar alone (FR-4)
+                          station=[p for n, (p, k) in parts.items() if n.startswith("station-")],
+                          mooring=[p for n, (p, k) in parts.items() if k == "mooring"],
+                          sea=[p for n, (p, k) in parts.items() if k == "sea"])
+            for name in extra:
+                part = groups[name][0] if len(groups[name]) == 1 else groups[name][0].merge(groups[name][1:], merge_points=False)
+                pv.wrap(part).save(out/f"{name}_{step:06d}.vtp", binary=True)
         entries.append((frame["time_s"], step))
     collection = ['<?xml version="1.0"?>', '<VTKFile type="Collection" version="0.1">', "  <Collection>"]
     for time_s, step in entries:
         collection.append(f'    <DataSet timestep="{time_s!r}" part="0" file="wake_{step:06d}.vtp"/>')
         collection.append(f'    <DataSet timestep="{time_s!r}" part="1" file="surfaces_{step:06d}.vtp"/>')
+        for part, name in enumerate(extra, start=2):
+            collection.append(f'    <DataSet timestep="{time_s!r}" part="{part}" file="{name}_{step:06d}.vtp"/>')
     collection += ["  </Collection>", "</VTKFile>", ""]
     (out/"run.pvd").write_text("\n".join(collection), encoding="utf-8")
     return out/"run.pvd"
+
+
+class ArrayRun:
+    """OF-0018 addendum 4: a stored array run - ``array.json``, the units' run folders (``units/N``, ``RunFolder``s), the
+    records of one unit for the plots (``unit``, default the first), and the frames of every unit by period. ``frame``
+    gives dict(step, time_s, units={N: the unit's frame at that period, or its last before it}) for ``ArrayScene``."""
+    is_array = True
+
+    def __init__(self, path, records=True, unit=None):
+        self.path = Path(path)
+        if not (self.path/"array.json").exists() or not (self.path/"spec.json").exists():
+            raise ValueError(f"{self.path} is not a studio array run (no array.json or spec.json)")
+        self.array = json.loads((self.path/"array.json").read_text(encoding="utf-8"))
+        self.meta = json.loads((self.path/"spec.json").read_text(encoding="utf-8"))
+        self.spec = Spec.from_dict(self.meta["spec"])
+        status = self.path/"status.json"
+        self.status = json.loads(status.read_text(encoding="utf-8")) if status.exists() else dict(state="unknown")
+        self.units, self.floating = {}, {}
+        for n in self.array["units"]:
+            folder = self.path/"units"/str(n)
+            if (folder/"spec.json").exists() and (folder/"floating.json").exists():
+                self.units[str(n)] = RunFolder(folder, records=False)
+                self.floating[str(n)] = json.loads((folder/"floating.json").read_text(encoding="utf-8"))
+        from .array_case import layout_of
+        self.layout = layout_of(self.array)
+        self.read_records = bool(records)
+        self.select(unit if unit is not None else (next(iter(self.units)) if self.units else None))
+        self.frame_steps = sorted(set().union(*(set(u.frame_steps) for u in self.units.values()))) if self.units else []
+
+    def select(self, unit):
+        """The unit whose records the plots show (its RunFolder's records, thinned as RunFolder thins them)."""
+        self.unit = None if unit is None else str(unit)
+        shown = RunFolder(self.path/"units"/self.unit, records=self.read_records) if self.unit in self.units else None
+        self.records = [] if shown is None else shown.records
+        self.stride = 1 if shown is None else shown.stride
+        return shown
+
+    @property
+    def area_m2(self):
+        return float(self.meta["reference_area_m2"])
+
+    @property
+    def chord_m(self):
+        return float(self.meta["reference_chord_m"])
+
+    def frame(self, step):
+        units, times = {}, []
+        for n, run in self.units.items():
+            earlier = [s for s in run.frame_steps if s <= int(step)]
+            if earlier:
+                units[n] = run.frame(earlier[-1])
+                times.append(units[n]["time_s"])
+        return dict(step=int(step), time_s=max(times) if times else 0.0, units=units)
+
+
+def export_array_paraview(run, out_dir, *, steps=None):
+    """OF-0018 addendum 4: per stored period, each unit's kite surfaces, tether, spar and station and the farm's mooring
+    lines (``scene.array_parts``), one .vtp a part, in the farm's frame; a .pvd collection of them."""
+    import pyvista as pv
+    from .scene import array_parts
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for step in (run.frame_steps if steps is None else steps):
+        frame = run.frame(step)
+        groups = {}
+        for name, (part, key) in array_parts(run, frame).items():
+            if name.startswith("station-"):
+                group = f"station_{name.rsplit('-', 1)[1]}"
+            elif key == "mooring":
+                group = "mooring"
+            else:
+                group = name.replace("-", "_")
+            groups.setdefault(group, []).append(part)
+        for group, parts in sorted(groups.items()):
+            part = parts[0] if len(parts) == 1 else parts[0].merge(parts[1:], merge_points=False)
+            file = f"{group}_{step:06d}.vtp"
+            pv.wrap(part).save(out/file, binary=True)
+            entries.append((frame["time_s"], group, file))
+    names = sorted({group for _, group, _ in entries})
+    collection = ['<?xml version="1.0"?>', '<VTKFile type="Collection" version="0.1">', "  <Collection>"]
+    for time_s, group, file in entries:
+        collection.append(f'    <DataSet timestep="{time_s!r}" part="{names.index(group)}" file="{file}"/>')
+    collection += ["  </Collection>", "</VTKFile>", ""]
+    (out/"array.pvd").write_text("\n".join(collection), encoding="utf-8")
+    return out/"array.pvd"

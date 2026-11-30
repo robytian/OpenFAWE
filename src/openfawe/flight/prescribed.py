@@ -669,6 +669,19 @@ def blend_active(choice):
     return bool(np.any(weights > 0.) and np.any(weights < 1.))
 
 
+def solver_attempts(trace_json):
+    """OF-0017 D4-0: one row per attempt [solver, status, iterations, rejected, restarts, relaxation] of a
+    ``newton_anderson_v1`` circulation trace; None for any other trace (or none), so other records are unchanged."""
+    if not trace_json:
+        return None
+    import json
+    trace = json.loads(trace_json)
+    if trace.get('schema') != 'newton_anderson_v1':
+        return None
+    return [[a.get('solver'), a.get('status'), a.get('iterations'), a.get('rejected'), a.get('restarts'),
+             a.get('relaxation')] for a in trace.get('attempts', [])]
+
+
 def handover_record(state, placed, choice, seeding_used, zero_seed_failure=None):
     """Hand-over fields of a step record: weight, closure, seeding and the roughness indicators.
 
@@ -698,6 +711,8 @@ def handover_record(state, placed, choice, seeding_used, zero_seed_failure=None)
     if outside is not None and (getattr(polar, "out_of_range", "error") != "hover" or not blend_active(choice)):
         outside = None
     per_panel = None if choice.panel_weights is None else np.asarray(choice.panel_weights, dtype=float)
+    attempts = solver_attempts(getattr(solution, 'solver_trace_json', None))
+    extra = {} if attempts is None else dict(solver_attempts=attempts)     # OF-0017 D4-0: newton_anderson only
     return dict(handover_weight=float(choice.weight), closure=solution.closure, seeding=seeding_used,
                 zero_seed_failure=zero_seed_failure,
                 stall_switches=switches, main_panels_not_attached=not_attached, incidence_steps=incidence_steps(solution, placed),
@@ -709,7 +724,7 @@ def handover_record(state, placed, choice, seeding_used, zero_seed_failure=None)
                 panel_weight_range=None if per_panel is None else [float(per_panel.min()), float(per_panel.max())],
                 panels_by_weight=None if per_panel is None else dict(
                     crosswind_only=int(np.sum(per_panel == 0.)), blend=int(np.sum((per_panel > 0.) & (per_panel < 1.))),
-                    hover_only=int(np.sum(per_panel == 1.))))
+                    hover_only=int(np.sum(per_panel == 1.))), **extra)
 
 
 def run_prescribed(backend, wing, polar, motion, wind, *, handover=None, rotors=None, tether=None, steps=None, keep_states=(),

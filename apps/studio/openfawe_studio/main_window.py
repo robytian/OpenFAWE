@@ -1,4 +1,5 @@
 """The studio window: set-up on the left, the 3D view in the middle, live plots below, run controls on the toolbar."""
+import json
 import multiprocessing as mp
 import queue
 import zipfile
@@ -10,7 +11,8 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from . import APP_NAME, COPYRIGHT, __version__
 from .runstore import RunFolder, export_csv, export_paraview, new_run_dir
 from .scene import MODES, Scene
-from .spec import AIRCRAFT, COMPUTE, FLIGHT_AERO, GUSTS, METHODS, MOTIONS, Spec
+from .spec import (AIRCRAFT, ARRAY_LAYOUTS, COMPUTE, FLIGHT_AERO, GUSTS, METHODS, MOTIONS, PLATFORMS, SEAS, TURNKEY_MOTIONS,
+                   Spec)
 
 PLOT_DEFAULTS = ("CL", "CD")
 
@@ -89,6 +91,15 @@ class SetupPanel(QtWidgets.QScrollArea):
             # review STR-03: the free flight's own frame intervals (frame_every above is the prescribed motions')
             ("flight_frame_every", self._int(s.flight_frame_every, 1, 100000), "Store frame every (periods)"),
             ("wake_frame_every", self._int(s.wake_frame_every, 1, 100000), "Store wake every (periods)")])
+        self._group("Floating platform", [                         # OF-0018 addendum 2
+            ("platform", self._combo(PLATFORMS, s.platform), "Platform"),
+            ("sea", self._combo({k: dict(label=v) for k, v in SEAS.items()}, s.sea), "Sea"),
+            ("hs_m", self._float(0.0, 0.0, 30.0, 0.5, " m"), "Significant height (0: Makani's)"),
+            ("tp_s", self._float(0.0, 0.0, 30.0, 0.5, " s"), "Peak period (0: Makani's)"),
+            ("wave_seed", self._line(""), "Wave seed (empty: r-test's)"),
+            ("flight_wind_m_s", self._float(0.0, 0.0, 25.0, 0.5, " m/s"), "Wind speed (0: the parameter file's)"),
+            ("array_layout", self._combo(ARRAY_LAYOUTS, s.array_layout), "Array layout (shared mooring)")])   # add 4
+        self.widgets["wave_seed"].setPlaceholderText("123456789")
         self.note = QtWidgets.QLabel()
         self.note.setWordWrap(True)
         self.note.setStyleSheet("color:#555; font-size:11px")
@@ -156,7 +167,7 @@ class SetupPanel(QtWidgets.QScrollArea):
         get = lambda name: self.widgets[name].currentData() if name in self.widgets else None  # noqa: E731
         if "blown_wing" in self.widgets:                # the vortex choices set the blown wing themselves (STU-08)
             self.widgets["blown_wing"].setEnabled((get("flight_aero") or "tables") == "tables")
-        free = get("motion") == "free_flight"           # review STR-03 (ST-02): what the free flight does not use is grey
+        free = get("motion") in TURNKEY_MOTIONS         # review STR-03 (ST-02): what the free flight does not use is grey
         groups = getattr(self, "groups", {})
         if "Inflow" in groups:
             groups["Inflow"].setEnabled(not free)
@@ -165,12 +176,35 @@ class SetupPanel(QtWidgets.QScrollArea):
         for name, used in (("frame_every", not free), ("flight_frame_every", free), ("wake_frame_every", free)):
             if name in self.widgets:
                 self.widgets[name].setEnabled(used)
+        floating = get("motion") == "floating_flight"   # OF-0018 addendum 2: the platform's choices only there
+        array = get("motion") == "array_flight"         # OF-0018 addendum 4: the layout and the sea only
+        if "Floating platform" in groups:
+            groups["Floating platform"].setEnabled(floating or array)
+            spar = (get("platform") or "oc3_spar") == "oc3_spar"
+            waves = spar and (get("sea") or "jonswap") != "still" and not array
+            for name, used in (("platform", not array), ("sea", spar or array), ("hs_m", waves), ("tp_s", waves),
+                               ("wave_seed", waves), ("flight_wind_m_s", not array), ("array_layout", array)):
+                if name in self.widgets:
+                    self.widgets[name].setEnabled(used)
         method, compute = get("method") or "vsm_free_wake", get("compute") or "cpu_tree"
         text = (f"<b>{METHODS[method]['label']}</b>: {METHODS[method]['status']}.<br>"
                 f"<b>Compute</b>: {COMPUTE[compute]['status']}.")
         if method in ("vlm", "vlm_free_wake"):
             text += "<br>The lattice methods sum directly; the compute choice does not change them."
-        if get("motion") == "free_flight":
+        if get("motion") == "array_flight":           # OF-0018 addendum 4
+            layout = get("array_layout") or "L2"
+            text += (f"<br><br><b>Array whole flight</b>: {ARRAY_LAYOUTS[layout]['label']} ({ARRAY_LAYOUTS[layout]['status']}). "
+                     f"Each unit flies F3b's whole flight (Makani's controller, OC3 spar, tables) in a process of its own; one "
+                     f"farm MoorDyn-C carries the shared lines; the units step together period by period. Sea: still water or "
+                     f"Makani's JONSWAP sea. {ARRAY_LAYOUTS[layout]['units']} CPU threads are needed. While it flies only the "
+                     f"progress is shown; the whole field replays when it ends (units/N are the units' own runs).")
+        elif get("motion") == "floating_flight":
+            platform = get("platform") or "oc3_spar"
+            text += (f"<br><br><b>Floating whole flight</b>: F3d's table flight - Makani's controller flies the whole flight "
+                     f"with the ground station, winch, tether, rotors, motors and power system on "
+                     f"<b>{PLATFORMS[platform]['label']}</b> ({PLATFORMS[platform]['status']}). The aerodynamics are the "
+                     f"Makani tables; the vortex model and time step above are not used.")
+        elif get("motion") == "free_flight":
             aero = get("flight_aero") or "tables"
             text += (f"<br><br><b>Free flight</b>: Makani's controller flies the whole flight (perch, hover, transition, "
                      f"crosswind loops, landing) with the ground station, winch, tether, rotors and motors. "
@@ -199,6 +233,16 @@ class SetupPanel(QtWidgets.QScrollArea):
                 values[name] = w.value()
         for name in ("free_convection_rows", "retained_rows", "retained_ring_steps", "free_convection_ring_steps", "keep_rows"):
             values[name] = int(values[name]) or None
+        for name in ("hs_m", "tp_s", "flight_wind_m_s"):    # OF-0018 addendum 2: 0 is the default (empty)
+            values[name] = float(values[name]) or None
+        seed = str(values.get("wave_seed") or "").strip()
+        if seed in ("", "run"):
+            values["wave_seed"] = None
+        else:
+            try:
+                values["wave_seed"] = int(seed)
+            except ValueError:
+                raise ValueError(f"the wave seed {seed!r} is not a whole number") from None
         for name in ("steps", "threads", "ring_nodes", "frame_every", "max_periods", "flight_frame_every", "wake_frame_every"):
             values[name] = int(values[name])
         return Spec(**values).validate()
@@ -211,7 +255,7 @@ class SetupPanel(QtWidgets.QScrollArea):
             elif isinstance(w, QtWidgets.QCheckBox):
                 w.setChecked(bool(value))
             elif isinstance(w, QtWidgets.QLineEdit):
-                w.setText(str(value))
+                w.setText("" if value is None else str(value))
             else:
                 w.setValue(0 if value is None else value)
 
@@ -376,6 +420,13 @@ class StudioWindow(QtWidgets.QMainWindow):
         act("Screenshot", QtWidgets.QStyle.SP_DesktopIcon, self.screenshot)
         act("Export video", QtWidgets.QStyle.SP_MediaVolume, self.export_video)              # A3
         bar.addSeparator()
+        self.unit_label = QtWidgets.QLabel(" Plots of: ")               # OF-0018 addendum 4: an array run's unit
+        self.unit_box = QtWidgets.QComboBox()
+        self.unit_box.currentIndexChanged.connect(self.select_unit)
+        self.unit_label_action = bar.addWidget(self.unit_label)
+        self.unit_box_action = bar.addWidget(self.unit_box)
+        self.unit_label_action.setVisible(False)
+        self.unit_box_action.setVisible(False)
         self.mode_box = QtWidgets.QComboBox()
         for key, label in MODES.items():
             self.mode_box.addItem(label, key)
@@ -402,7 +453,7 @@ class StudioWindow(QtWidgets.QMainWindow):
     def new_scene(self, spec):
         self.view3d.clear()
         from .scene import ground_point
-        self.scene = Scene(self.view3d, rotors=spec.rotors or spec.motion == "free_flight", fuselage=spec.fuselage,
+        self.scene = Scene(self.view3d, rotors=spec.rotors or spec.motion in TURNKEY_MOTIONS, fuselage=spec.fuselage,
                            station=spec.tether_drawn,
                            ground=ground_point(spec) if spec.tether_drawn and spec.motion == "circle" else None)
         self.restyle(redraw=False)
@@ -419,8 +470,12 @@ class StudioWindow(QtWidgets.QMainWindow):
 
     def draw(self, frame):
         self.last_frame = frame
+        if "units" in frame:                          # OF-0018 addendum 4: an array run's whole field
+            self.scene.draw(frame, label=f"Array whole flight ({self.spec_shown.array_layout}):   ")
+            return
         mode = frame.get("label") or (str(frame["mode"]) if "mode" in frame else "")      # stored frames keep 'mode' (A1)
-        label = (f"Free flight (Makani controller): {mode}   " if self.spec_shown.motion == "free_flight"
+        label = (f"Floating whole flight (Makani controller): {mode}   " if self.spec_shown.motion == "floating_flight"
+                 else f"Free flight (Makani controller): {mode}   " if self.spec_shown.motion == "free_flight"
                  else f"{METHODS[self.spec_shown.method]['label']}   ")
         self.scene.draw(frame, label=label)
         self.plots.spanwise(frame)
@@ -438,6 +493,19 @@ class StudioWindow(QtWidgets.QMainWindow):
         self._stop_replay()
         try:
             spec = self.setup.spec()
+            if spec.motion == "array_flight":         # OF-0018 addendum 4: a process per unit on this computer
+                import os
+                problems = spec.array_problems(cpus=os.cpu_count())
+                if problems:
+                    raise ValueError("; ".join(problems))
+            from .resources import disk_problem       # OF-0018 addendum 5 (RS-5): the disk, before the run starts
+            problem = disk_problem(spec, self.runs_root)
+            if problem:
+                raise ValueError(problem)
+            from .resources import farmwave_problem   # OF-0018 addendum 11: an array in waves needs the farm-wave library
+            problem = farmwave_problem(spec)
+            if problem:
+                raise ValueError(problem)
         except ValueError as error:
             QtWidgets.QMessageBox.warning(self, APP_NAME, str(error))
             return
@@ -446,17 +514,17 @@ class StudioWindow(QtWidgets.QMainWindow):
         self.messages, self.frames = self.ctx.Queue(), self.ctx.Queue(maxsize=1)
         self.pause_event, self.stop_event = self.ctx.Event(), self.ctx.Event()
         from . import turnkey_worker, worker
-        target = turnkey_worker.run if spec.motion == "free_flight" else worker.run
+        target = turnkey_worker.run if spec.motion in TURNKEY_MOTIONS else worker.run
         self.process = self.ctx.Process(target=target, args=(spec.to_dict(), str(run_dir), self.messages, self.frames,
                                                                   self.pause_event, self.stop_event, spec.threads),
-                                        daemon=True)
+                                        daemon=spec.motion != "array_flight")   # OF-0018 add 4: the units are its children
         self.process.start()
         self.spec_shown = spec
         self.live = True
         self.run = None
-        self.count = int(spec.steps) if spec.motion != "free_flight" else int(spec.max_periods or 144000)
+        self.count = int(spec.steps) if spec.motion not in TURNKEY_MOTIONS else int(spec.max_periods or 144000)
         self.new_scene(spec)
-        self.plots.defaults(("CL", "CD") if spec.motion != "free_flight" else ("studio_ground_power_kW", "studio_ground_energy_MJ")
+        self.plots.defaults(("CL", "CD") if spec.motion not in TURNKEY_MOTIONS else ("studio_ground_power_kW", "studio_ground_energy_MJ")
                             if spec.power_system else ("tension_bridle_N", "origin_height_m"))
         self.plots.clear()
         self.slider.setEnabled(False)
@@ -500,7 +568,10 @@ class StudioWindow(QtWidgets.QMainWindow):
                 row["seconds"] = seconds
                 self.plots.add(row)
                 left = (self.count-index)*seconds
-                if spec.motion == "free_flight":
+                if spec.motion == "array_flight":        # OF-0018 addendum 4: the farm's progress
+                    self.status.setText(f"period {index + 1}   t = {record['time_s']:.2f} s   {record.get('mode_name', '')}"
+                                        + (f"   {seconds:.3f} s/period" if seconds else ""))
+                elif spec.motion in TURNKEY_MOTIONS:
                     power = record.get("studio_ground_power_kW")
                     self.status.setText(f"period {index}   t = {record['time_s']:.2f} s   {record.get('mode_name', '')}"
                                         f"{'' if not record.get('whole_model') else ' (' + str(record['whole_model']) + ')'}   "
@@ -512,6 +583,10 @@ class StudioWindow(QtWidgets.QMainWindow):
                                         f"about {left/60:.1f} min left   {COMPUTE[spec.compute]['label']}")
             elif kind == "started":
                 self.status.setText(f"Running in {message[1]}")
+            elif kind == "floating" and self.scene is not None:      # OF-0018 addendum 2
+                self.scene.set_floating(message[1], self.run_dir)
+            elif kind == "array":                                      # OF-0018 addendum 4
+                self.status.setText(f"Array {message[1].get('layout')}: {len(message[1].get('units', []))} units starting")
             elif kind in ("failed", "error", "finished"):
                 done = message
         self.plots.redraw()
@@ -543,7 +618,9 @@ class StudioWindow(QtWidgets.QMainWindow):
         self.status.setText(text.splitlines()[0])
         if message is not None and message[0] == "error":
             QtWidgets.QMessageBox.warning(self, APP_NAME, message[1])
-        if self.run_dir and Path(self.run_dir).exists():
+        if self.run_dir and (Path(self.run_dir)/"array.json").exists():      # OF-0018 addendum 4: the whole field
+            self.open_folder(self.run_dir)
+        elif self.run_dir and Path(self.run_dir).exists():
             self.attach(RunFolder(self.run_dir, records=False))  # the plots have the records already (STU-01)
 
     # stored runs
@@ -574,6 +651,10 @@ class StudioWindow(QtWidgets.QMainWindow):
 
     def open_folder(self, folder):
         self._stop_replay()
+        if (Path(folder)/"array.json").exists():      # OF-0018 addendum 4
+            return self.open_array(folder)
+        self.unit_box_action.setVisible(False)
+        self.unit_label_action.setVisible(False)
         try:
             run = RunFolder(folder)
         except (ValueError, OSError) as error:
@@ -582,6 +663,11 @@ class StudioWindow(QtWidgets.QMainWindow):
         from .engine import flat_record
         self.setup.load(run.spec)
         self.new_scene(run.spec)
+        if (Path(folder)/"floating.json").exists():   # OF-0018 addendum 2: the platform, mooring and sea of the run
+            try:
+                self.scene.set_floating(json.loads((Path(folder)/"floating.json").read_text(encoding="utf-8")), folder)
+            except (OSError, ValueError, KeyError) as error:
+                self.status.setText(f"floating.json not drawn: {type(error).__name__}: {error}")
         self.plots.clear()
         for record in run.records:
             self.plots.add(dict(flat_record(record, run.area_m2, run.chord_m), seconds=record.get("seconds", np.nan)))
@@ -591,6 +677,53 @@ class StudioWindow(QtWidgets.QMainWindow):
             self.show_stored(len(run.frame_steps)-1)
         self.status.setText(f"{run.path.name}: {len(run.records)} steps ({run.status.get('state')})"
                             + ("" if run.stride == 1 else f", every {run.stride}th record shown"))
+
+    def open_array(self, folder, unit=None):
+        """OF-0018 addendum 4: an array run - the whole field in 3D, one unit's records in the plots."""
+        from .runstore import ArrayRun
+        from .scene import ArrayScene
+        try:
+            run = ArrayRun(folder, unit=unit)
+        except (ValueError, OSError, KeyError) as error:
+            QtWidgets.QMessageBox.warning(self, APP_NAME, str(error))
+            return
+        from .engine import flat_record
+        self.setup.load(run.spec)
+        self.view3d.clear()
+        self.scene = ArrayScene(self.view3d, run, rotors=True, fuselage=run.spec.fuselage)
+        self.last_frame = None
+        self.unit_box.blockSignals(True)
+        self.unit_box.clear()
+        for n in run.units:
+            self.unit_box.addItem(f"unit {n}", n)
+        self.unit_box.setCurrentIndex(max(0, self.unit_box.findData(run.unit)))
+        self.unit_box.blockSignals(False)
+        self.unit_box_action.setVisible(True)
+        self.unit_label_action.setVisible(True)
+        self.plots.clear()
+        for record in run.records:
+            self.plots.add(dict(flat_record(record, run.area_m2, run.chord_m), seconds=record.get("seconds", np.nan)))
+        self.plots.redraw()
+        self.attach(run)
+        if run.frame_steps:
+            self.show_stored(len(run.frame_steps)-1)
+        state = run.status.get("state")
+        missing = [n for n in run.array["units"] if str(n) not in run.units]
+        self.status.setText(f"{run.path.name}: array {run.array['layout']}, {len(run.units)} units ({state})"
+                            + (f"; plots: unit {run.unit}" if run.unit else "")
+                            + (f"; not converted: {', '.join(map(str, missing))}" if missing else ""))
+
+    def select_unit(self, _index=None):
+        """OF-0018 addendum 4: the plots show another unit of the array run."""
+        if self.run is None or not getattr(self.run, "is_array", False):
+            return
+        from .engine import flat_record
+        self.run.select(self.unit_box.currentData())
+        self.plots.clear()
+        for record in self.run.records:
+            self.plots.add(dict(flat_record(record, self.run.area_m2, self.run.chord_m), seconds=record.get("seconds", np.nan)))
+        self.plots.redraw()
+        self.status.setText(f"{self.run.path.name}: plots of unit {self.run.unit}")
 
     def show_stored(self, index):
         if self.run is None or not self.run.frame_steps:
@@ -643,11 +776,17 @@ class StudioWindow(QtWidgets.QMainWindow):
     def export_csv(self):
         if not self._need_run():
             return
-        path, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Export records", str(self.run.path/"records.csv"), "CSV (*.csv)")
+        run = self.run
+        if getattr(run, "is_array", False):           # OF-0018 addendum 4: the plotted unit's records
+            if run.unit is None:
+                QtWidgets.QMessageBox.information(self, APP_NAME, "This array run has no converted unit to export.")
+                return
+            run = RunFolder(run.path/"units"/run.unit, records=False)
+        path, _ = QtWidgets.QFileDialog.getSaveFileName(self, "Export records", str(run.path/"records.csv"), "CSV (*.csv)")
         if path:
             from .freeflight_io import export_flight_csv, is_flight
             try:                                      # review STR-07
-                (export_flight_csv if is_flight(self.run) else export_csv)(self.run, path)        # ST-06
+                (export_flight_csv if is_flight(run) else export_csv)(run, path)        # ST-06
             except (ValueError, OSError, MemoryError) as error:
                 QtWidgets.QMessageBox.warning(self, APP_NAME, f"Export failed: {type(error).__name__}: {error}")
                 return
@@ -663,7 +802,7 @@ class StudioWindow(QtWidgets.QMainWindow):
         from .video import export_video
         try:
             QtWidgets.QApplication.setOverrideCursor(QtCore.Qt.WaitCursor)
-            out = export_video(self.run, path, rotors=self.spec_shown.rotors or self.spec_shown.motion == "free_flight",
+            out = export_video(self.run, path, rotors=self.spec_shown.rotors or self.spec_shown.motion in TURNKEY_MOTIONS,
                                fuselage=self.spec_shown.fuselage, mode=self.mode_box.currentData())
         except (RuntimeError, ValueError, OSError, MemoryError) as error:          # review STR-06
             QtWidgets.QMessageBox.warning(self, APP_NAME, f"{type(error).__name__}: {error}")
@@ -678,8 +817,12 @@ class StudioWindow(QtWidgets.QMainWindow):
         folder = QtWidgets.QFileDialog.getExistingDirectory(self, "Folder for the ParaView files", str(self.run.path))
         if folder:
             from .freeflight_io import export_flight_paraview, is_flight
+            from .runstore import export_array_paraview
             try:                                      # review STR-07
-                out = (export_flight_paraview if is_flight(self.run) else export_paraview)(self.run, Path(folder)/"paraview")   # A2
+                if getattr(self.run, "is_array", False):          # OF-0018 addendum 4: the whole field
+                    out = export_array_paraview(self.run, Path(folder)/"paraview")
+                else:
+                    out = (export_flight_paraview if is_flight(self.run) else export_paraview)(self.run, Path(folder)/"paraview")   # A2
             except (ValueError, OSError, MemoryError) as error:
                 QtWidgets.QMessageBox.warning(self, APP_NAME, f"Export failed: {type(error).__name__}: {error}")
                 return

@@ -58,6 +58,10 @@ after the marks) and ``<name>_local_strip_share`` (the marked panels' strip circ
 flow over that plus the unmarked panels' |Gamma|, summed; None without marks). With the option off (the default)
 nothing changes, bit for bit. Not with the spanwise viscosity, and not on ``prescribed.handover_step``'s path (seeding
 'zero' without surfaces).
+OF-0017 D5' (contract D5 supplement 1, opt-in): ``seeding='previous'`` starts every step after a state's first from the
+previous step's circulation on every panel ('previous_first', zero on masked panels), with one retry from zero; meant for
+the implicit stall lag (``WakeConfig.stall_lag_mode='implicit'`` of the backend, which the group requires), whose lagged target lies
+near the previous circulation. The 'mixed' record fields are written, without the seed counts (no panel gets another seed).
 
 Nothing in the package imports this module; with it unused every result is unchanged.
 """
@@ -84,7 +88,8 @@ from .prescribed import FAILURES, failure_info, handover_record, handover_step
 MAIN_SURFACES = ("Wing", "Horizontal tail", "Vertical tail")
 SEEDINGS_USED = ("start", "zero", "retry_previous")
 SEEDINGS = dict(zero=SEEDINGS_USED, mixed=("start", "mixed_first", "retry_zero"),      # P5a: the seedings of each option
-                strip=("start", "strip_first", "retry_zero"))                           # P5a' (revision 6)
+                strip=("start", "strip_first", "retry_zero"),                           # P5a' (revision 6)
+                previous=("start", "previous_first", "retry_zero"))                     # OF-0017 D5' (opt-in)
 STALL_WINDOW_DEG = (-30.0, 30.0)
 STALLED_BRANCH_DEG = 25.0           # P5a criteria: a main-wing panel "on the stalled branch" above its tables' attached range
 LOCAL_STRIP_ROUNDS = 3              # P5d (revision 9): the rounds of marking and re-solving before the error is raised
@@ -192,6 +197,9 @@ class PlatformGroup:
             raise ValueError("surfaces must be SurfaceCores")
         if seeding not in SEEDINGS:
             raise ValueError(f"seeding must be one of {sorted(SEEDINGS)}")
+        if seeding == "previous" and getattr(backend.wake, "stall_lag_mode", "explicit") != "implicit":
+            raise ValueError("seeding 'previous' only with the implicit stall lag (WakeConfig.stall_lag_mode='implicit'; "
+                             "OF-0017 D5')")
         if viscosity not in (False, True):
             raise ValueError("viscosity must be True or False")
         if viscosity and seeding == "zero" and surfaces is None:
@@ -219,15 +227,23 @@ class PlatformGroup:
         self.local_strip = bool(local_strip)           # P5d (revision 9)
         self.diagnostics = diagnostics                 # OF-0010 revision 22 addendum 8: two extra record fields (opt-in)
 
-    def extra_loads(self, pose, record, wing, polar):
+    def extra_loads(self, pose, record, wing, polar, elastic=None):
         """Solve the group at the pose of this step with ``wing`` (body axes) and ``polar``; force and moment about the
-        body origin (inertial), and fields."""
+        body origin (inertial), and fields. ``elastic`` (OF-0012 addendum 19, opt-in; None: the arithmetic as before):
+        given the placed surfaces it returns a function points -> the structure's elastic velocity there (inertial),
+        which is added to the rigid body's."""
         if self.last_time_s is not None and not pose.time_s > self.last_time_s:
             raise RuntimeError(f"the platform group '{self.name}' was called twice for one step, or out of order")
         placed = wing.transformed(pose.rotation, pose.position_m)
 
-        def velocity(points, time_s):
-            return pose.point_velocity(points)
+        if elastic is None:
+            def velocity(points, time_s):
+                return pose.point_velocity(points)
+        else:
+            elastic_velocity = elastic(placed)
+
+            def velocity(points, time_s):
+                return pose.point_velocity(points) + elastic_velocity(points)
         choice = HandoverChoice(float("nan"), polar, self.solve, True)
         built = False
         if self.use_viscosity and self.viscosity is None:
@@ -262,6 +278,9 @@ class PlatformGroup:
                 elif self.seeding == "strip":          # P5a' (revision 6): the strip-theory seed on stalled panels
                     solved, seeding, failure = strip_choice_step(self.state, choice, self.backend.wake, placed, self.wind,
                                                                  velocity, pose.time_s, self.surfaces, **options)
+                elif self.seeding == "previous":       # OF-0017 D5': the previous circulation on every panel
+                    solved, seeding, failure = previous_choice_step(self.state, choice, self.backend.wake, placed, self.wind,
+                                                                    velocity, pose.time_s, self.surfaces, **options)
                 elif self.surfaces is None:
                     solved, seeding, failure = handover_step(self.state, choice, self.backend.wake, placed, self.wind,
                                                              velocity, pose.time_s)
@@ -314,11 +333,12 @@ class PlatformGroup:
         fields[f"{prefix}_solve_settings"] = solve_settings_metadata(self.solve)
         if self.surfaces is not None:
             fields[f"{prefix}_surface_cores"] = True
-        if self.seeding in ("mixed", "strip"):         # P5a (addendum 2 part B): the label of the failure, the wing's branch
+        if self.seeding in ("mixed", "strip", "previous"):   # P5a (addendum 2 part B): the label of the failure, the wing's branch
             fields[f"{prefix}_first_seed_failure"] = fields.pop(f"{prefix}_zero_seed_failure")
             fields[f"{prefix}_seeding_option"] = ("mixed (after Piszkin & Levinsky, adapted)" if self.seeding == "mixed" else
                                                   "strip (after Piszkin & Levinsky, adapted: the stalled section restarts "
-                                                  "from its geometric angle)")
+                                                  "from its geometric angle)" if self.seeding == "strip" else
+                                                  "previous (OF-0017 D5': the implicit step starts from the previous circulation)")
             for key, value in (seed_report or {}).items():
                 fields[f"{prefix}_seed_{key}"] = value
             self.previous_polar = polar
@@ -480,6 +500,37 @@ def mixed_choice_step(state, choice, base_config, placed, wind, structural_veloc
                                 initial_circulation=_masked_seed(start, state, circulation_mask), **extra)
     try:
         return advance(seed), "mixed_first", None
+    except FAILURES as first:
+        info = failure_info(first)
+    try:
+        return advance(np.zeros(placed.panels)), "retry_zero", info
+    except FAILURES as second:
+        second.first_seed_failure = info
+        raise
+
+
+def previous_choice_step(state, choice, base_config, placed, wind, structural_velocity, time_s, surfaces, regularization=None,
+                         circulation_mask=None):
+    """OF-0017 D5' (opt-in): as ``mixed_choice_step`` with the previous step's circulation on every panel
+    ('previous_first'; a masked panel zero, ``_masked_seed``); on FAILURES once more from zero ('retry_zero')."""
+    config = replace(base_config, solve=choice.solve)
+    extra = {} if surfaces is None else dict(surfaces=surfaces)
+    extra.update(_solver_options(regularization, circulation_mask))
+    if state is None:
+        return start_vsm_wake(placed, choice.polar, config, wind, time_s=time_s,
+                              structural_velocity=structural_velocity, **extra), "start", None
+    if state.config != config:
+        if replace(state.config, solve=config.solve) != config:
+            raise RuntimeError("hand-over re-binding would change more than the solve settings")
+        state = replace(state, config=config)
+    seed = np.asarray(state.solution.circulation, dtype=float)
+
+    def advance(start):
+        return advance_vsm_wake(state, choice.polar, config, wind, next_wing=placed,
+                                structural_velocity=structural_velocity, next_time_s=time_s,
+                                initial_circulation=_masked_seed(start, state, circulation_mask), **extra)
+    try:
+        return advance(seed), "previous_first", None
     except FAILURES as first:
         info = failure_info(first)
     try:

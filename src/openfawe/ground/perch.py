@@ -307,6 +307,8 @@ class PerchedSystem:
     indices -> bridle point from the last node -> tether forces -> wing loads.
     """
     held_branches = None        # OF-0011 rev 7 add 4 supplement 5: each contactor's branch held within an event step
+    parked = None               # OF-0011 rev 7 add 28: (position in GS02's platform frame, DCM platform -> Makani body)
+                                # once the wing is parked - it is then carried by the platform, not integrated
 
     def __init__(self, params, body=None, bridle=None, line=None, tether_ground_contact=False, ground_z_g_m=None,
                  floating=None):
@@ -393,6 +395,46 @@ class PerchedSystem:
         dcm_g2b = MAKANI_BODY_TO_BODY@pose.rotation.T@G_TO_WORLD
         omega_b = MAKANI_BODY_TO_BODY@(pose.rotation.T@pose.angular_velocity_rad_s)
         return makani_wing_frame(G_TO_WORLD@pose.position_m, G_TO_WORLD@pose.velocity_m_s, dcm_g2b, omega_b)
+
+    # ----- the park (OF-0011 revision 7 addendum 28; opt-in: nothing here is called unless a run asks for it) -----------
+    def platform_pose(self, state, gsx):
+        """The wing in GS02's platform frame at a state: (origin of Makani's body axes in platform axes, DCM from
+        platform axes to Makani's body axes). With a floating base the vessel frame must be the present one."""
+        frame = self.makani_frame(state.pose(self.body))
+        platform = self.gs.frames(gsx).platform
+        return platform.from_root("position", frame.pos), frame.dcm@platform.dcm.T
+
+    def carried_state(self, time_s, gsx):
+        """The parked wing's state at a ground-station state: carried rigidly by the platform frame at ``self.parked``."""
+        from openfawe.flight.makani_interface import G_TO_WORLD, MAKANI_BODY_TO_BODY
+        from openfawe.flight.kinematics import Pose
+        from openfawe.flight.rigid_body import state_from_pose
+        position_p, dcm_p2b = self.parked
+        wing = self.gs.frames(gsx).platform.child(position_p, dcm_p2b)      # no velocity of its own in the platform
+        pose = Pose(float(time_s), G_TO_WORLD@wing.pos, G_TO_WORLD@wing.dcm.T@MAKANI_BODY_TO_BODY, G_TO_WORLD@wing.vel,
+                    G_TO_WORLD@wing.omega)
+        return state_from_pose(pose, self.body)
+
+    def contact_report(self, state, gsx):
+        """Per contactor: whether it touches the panel, and its velocity relative to the platform - the contactor point's
+        velocity minus that of the platform's point at the same place (components in Makani's ground axes, NED)."""
+        frame = self.makani_frame(state.pose(self.body))
+        frames = self.gs.frames(gsx)
+        _, _, each = self.contact_loads(state, gsx)
+        rows = []
+        for contactor, (_, hit) in zip(self.contactors, each):
+            point = frame.child(np.asarray(contactor["pos"], dtype=float))
+            fixed = frames.platform.child(frames.platform.from_root("position", point.pos))
+            rows.append(dict(closed=bool(np.any(hit)), relative_velocity_g_m_s=point.vel - fixed.vel))
+        return rows
+
+    def park_now(self, state, gsx):
+        """Park the wing where it is: from the next step on it is carried by the platform (``step``)."""
+        if self.parked is not None:
+            raise RuntimeError("the wing is parked already")
+        position_p, dcm_p2b = self.platform_pose(state, gsx)
+        self.parked = (np.array(position_p, dtype=float), np.array(dcm_p2b, dtype=float))
+        return self.parked
 
     # ----- loads ----------------------------------------------------------------------------------------------------
     def contact_loads(self, state, gsx):
@@ -481,6 +523,8 @@ class PerchedSystem:
             rotation = r0 if theta is zero else r0@rotation_from_vector(theta)
             omega = w0 + dw
             s = RigidState(time, p0 + dp, rotation, v0 + dv, omega)
+            if self.parked is not None:                 # addendum 28: carried by the platform of this stage
+                s = self.carried_state(time, g0 + dg)
             velocity, acceleration, spin, node_x, node_v, gs_rate, _ = self.rates(s, nodes + dx, speeds + du, g0 + dg)
             return velocity, acceleration, _theta_rate(theta, omega), spin, node_x, node_v, gs_rate
 
@@ -492,6 +536,8 @@ class PerchedSystem:
         new = RigidState(t0 + h, p0 + dp, r0@rotation_from_vector(theta), v0 + dv, w0 + dw)
         nodes, speeds = nodes + dx, speeds + du
         self.gs.x = g0 + dg
+        if self.parked is not None:                     # addendum 28
+            new = self.carried_state(t0 + h, self.gs.x)
         if not (np.isfinite(nodes).all() and np.isfinite(speeds).all() and np.isfinite(self.gs.x).all()):
             raise FloatingPointError("a state left the finite range")
         return new, nodes, speeds
@@ -512,6 +558,9 @@ class PerchedSystem:
             omega = w0 + dw
             s = RigidState(time, p0 + dp, rotation, v0 + dv, omega)
             self.base_x = b0 + db
+            if self.parked is not None:                 # addendum 28: carried by the platform on this stage's base
+                self.set_base(self.base_x)
+                s = self.carried_state(time, g0 + dg)
             velocity, acceleration, spin, node_x, node_v, gs_rate, diag = self.rates(s, nodes + dx, speeds + du, g0 + dg)
             return velocity, acceleration, _theta_rate(theta, omega), spin, node_x, node_v, gs_rate, diag["base_rate"]
 
@@ -525,6 +574,8 @@ class PerchedSystem:
         self.gs.x = g0 + dg
         self.base_x = b0 + db
         self.set_base(self.base_x)                      # the frame of the step's end, for what follows the step
+        if self.parked is not None:                     # addendum 28
+            new = self.carried_state(t0 + h, self.gs.x)
         if not (np.isfinite(nodes).all() and np.isfinite(speeds).all() and np.isfinite(self.gs.x).all()
                 and np.isfinite(self.base_x).all()):
             raise FloatingPointError("a state left the finite range")

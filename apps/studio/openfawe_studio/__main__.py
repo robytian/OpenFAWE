@@ -19,10 +19,19 @@ def main(argv=None):
                         help="check the installation (OF-0013 RS-2): bundled cases, a 20-period flight, exports, the GPU")
     parser.add_argument("--write-selftest-reference", nargs=3, default=None, metavar=("OUT_JSON", "RUN_DIR", "BUILD"),
                         help=argparse.SUPPRESS)          # the packaging job, from source (OF-0013 addendum 4)
+    parser.add_argument("--write-selftest-offshore-reference", nargs=3, default=None, metavar=("OUT_DIR", "RUN_DIR", "BUILD"),
+                        help=argparse.SUPPRESS)          # the packaging job, from source (OF-0018 addendum 11)
     args = parser.parse_args(argv)
     if args.self_test is not None:
         from . import selftest
         return selftest.main(args.self_test or None)
+    if args.write_selftest_offshore_reference:
+        from . import selftest
+        out, run_dir, build = args.write_selftest_offshore_reference
+        values = selftest.write_offshore_reference(out, run_dir, build)
+        print({kind: dict(periods=v["periods"], sha256=v["sha256"]) for kind, v in values.items()})
+        return 0 if all(all(n == selftest.PERIODS for n in v["periods"].values()) and v["periods"]
+                        for v in values.values()) else 1
     if args.write_selftest_reference:
         from . import selftest
         out, run_dir, build = args.write_selftest_reference

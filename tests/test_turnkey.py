@@ -149,6 +149,23 @@ class PeriodLoads(unittest.TestCase):
         self.assertEqual(coefficient, 0.0)
         self.assertEqual(fields["rotor_thrust_N"], [0.0]*8)
 
+    def test_the_rotor_rows_for_a_hook(self):
+        """OF-0012 addendum 23: ``rotor_rows`` is given each disc's row of the evaluation; the loads are the same."""
+        wind = np.array([7.66, 6.43, 0.0])
+        system = T.FlyingSystem(self.params, self.discs, self.inertia, wind)
+        state, _, _, system = initialised(system)
+        system.set_period(HeldLoads(), np.linspace(150.0, 190.0, 8), np.zeros(8))
+        plain, coefficient, f_plain = T.period_loads(system, self.aero, state, np.zeros(8), 0.0, 1.026)
+        rows = []
+        held, same, fields = T.period_loads(system, self.aero, state, np.zeros(8), 0.0, 1.026, rotor_rows=rows)
+        self.assertEqual(len(rows), 8)
+        self.assertEqual([row["thrust_N"] for row in rows], fields["rotor_thrust_N"])
+        self.assertTrue(all(np.asarray(row["moment_Nm"]).shape == (3,) for row in rows))
+        self.assertGreater(max(float(np.linalg.norm(row["moment_Nm"])) for row in rows), 0.0)
+        np.testing.assert_array_equal(held.force_body_N, plain.force_body_N)
+        np.testing.assert_array_equal(held.moment_cm_body_Nm, plain.moment_cm_body_Nm)
+        self.assertEqual((same, fields["rotor_thrust_N"]), (coefficient, f_plain["rotor_thrust_N"]))
+
     def test_rotor_loads_and_blown_wing(self):
         from openfawe.flight.free_flight import held_loads
         from openfawe.rotor.makani_corrections import blown_wing_force
