@@ -34,7 +34,7 @@ Source-derived files (transcriptions with the source routine named in the file):
   CalcBlownWingForceMomentPos and config/m600/sim/rotor_sim.py parameters (comparison only).
 - cases/rotors/m600_rotors_makani.json: config/m600/rotors.py positions/axes and
   config/prop/propellers.py Rev4 directions, mapped with diag(-1, 1, -1).
-- paper1/crosswind/mesh fuselage mesh (display only): see CAMBER-SOURCES.md.
+- paper/paper1/crosswind/mesh fuselage mesh (display only): see CAMBER-SOURCES.md.
 
 Changes in 2026: Python/NumPy implementations with explicit input validation and honest
 failures; the actuator-disc vortex-ring wake, the free-wake coupling and the full-incidence

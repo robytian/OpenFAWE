@@ -23,14 +23,14 @@ over from Makani as they are; [Scope and limitations](guide/limitations.md) give
 | [`cases`](https://github.com/robytian/OpenFAWE/tree/main/cases) | Aircraft, polars, rotors, power train, ground station and tether data |
 | [`tests`](https://github.com/robytian/OpenFAWE/tree/main/tests) | Unit tests |
 | [`third_party`](https://github.com/robytian/OpenFAWE/tree/main/third_party) | Licences and notices; Makani's controller built without the GSL |
-| [`paper1`](https://github.com/robytian/OpenFAWE/tree/main/paper1) | Code and data of the arXiv paper |
+| [`paper/paper1`](https://github.com/robytian/OpenFAWE/tree/main/paper/paper1) | Code and data of the arXiv paper |
 
 ## Reproduce the paper
 
 Everything behind the figures and tables of
 [arXiv:2610.37313](https://doi.org/10.48550/arXiv.2610.37313) is in
-[`paper1/`](https://github.com/robytian/OpenFAWE/tree/main/paper1), with the command line of every run in
-[`RUNS.md`](https://github.com/robytian/OpenFAWE/blob/main/paper1/crosswind/RUNS.md) and the versions pinned in
-[`requirements-paper1.txt`](https://github.com/robytian/OpenFAWE/blob/main/requirements-paper1.txt).
+[`paper/paper1/`](https://github.com/robytian/OpenFAWE/tree/main/paper/paper1), with the command line of every run in
+[`RUNS.md`](https://github.com/robytian/OpenFAWE/blob/main/paper/paper1/crosswind/RUNS.md) and the versions pinned in
+[`paper/paper1/requirements.txt`](https://github.com/robytian/OpenFAWE/blob/main/paper/paper1/requirements.txt).
 
 The source is published as it is, with the internal labels of its development records still in the comments.

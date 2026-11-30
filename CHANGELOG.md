@@ -13,8 +13,21 @@ is published that says so and the archived record is annotated; the original is 
 
 ### Added
 
-- `paper3/`: the figure data, figure scripts and supplementary videos of OpenFAWE-II, the second part of the
-  paper pair (floating kites and arrays), under the same data-use terms as `paper2/`.
+- `paper/paper3`: the figure data, figure scripts and supplementary videos of OpenFAWE-II, the second part of the
+  paper pair (floating kites and arrays), under the same data-use terms as `paper/paper2`.
+
+### Changed
+
+- The three paper folders are now under `paper/`: `paper/paper1` (submitted to Physics of Fluids), `paper/paper2` and
+  `paper/paper3` (submitted to Energy). Their scripts take the repository root one level higher; the manifests of
+  `paper/paper1` record the files the move edited. `requirements-paper1.txt` is now `paper/paper1/requirements.txt`.
+- The front page and the user guide (English and Chinese) describe the floating system and farms first; the guide is
+  organised by module.
+- Fewer files at the root: the release manifests moved to `docs/manifests/`, the contribution guide to `.github/`.
+
+### Removed
+
+- `ROADMAP.md`, the development plan of version 0.1.0 (it stays in the tags up to 1.0.0).
 
 ## [2.0.0-rc3] — 2026-11-30 — pre-release
 

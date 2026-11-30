@@ -116,9 +116,9 @@ bound fixed before the run. The [validation chapter](docs/user-guide.md#validati
 
 | Folder | Paper |
 |---|---|
-| [`paper3/`](paper3) | *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part II: Floating kites and arrays* (Energy, manuscript): figure data, figure scripts and the three videos |
-| [`paper2/`](paper2) | Part I of the same pair, on the land-based whole flight and a cycle-energy model (submitted to Energy): figure data, scripts and two videos |
-| [`paper1/`](paper1) | Y. Tian, S. Wang, *Free-vortex-wake dynamics of airborne wind energy kites in crosswind flight*, [arXiv:2610.37313](https://doi.org/10.48550/arXiv.2610.37313): code and data |
+| [`paper/paper3`](paper/paper3) | *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part II: Floating kites and arrays*, submitted to Energy: figure data, figure scripts and the three videos |
+| [`paper/paper2`](paper/paper2) | Part I of the same pair, on the land-based whole flight and a cycle-energy model, submitted to Energy: figure data, scripts and two videos |
+| [`paper/paper1`](paper/paper1) | Y. Tian, S. Wang, *Free-vortex-wake dynamics of airborne wind energy kites in crosswind flight*, submitted to Physics of Fluids, [arXiv:2610.37313](https://doi.org/10.48550/arXiv.2610.37313): code and data |
 
 ## The land system (OpenFAWE Studio 1.0)
 
@@ -167,7 +167,7 @@ SeaState, MoorDyn).
 One M600 on its crosswind loop at 9 m/s with its tether, a few steps on the CPU tree code:
 
 ```bash
-.venv/bin/python paper1/crosswind/c3_pair.py local/runs/demo --single --laps 1 --steps 50
+.venv/bin/python paper/paper1/crosswind/c3_pair.py local/runs/demo --single --laps 1 --steps 50
 ```
 
 ## Repository layout
@@ -178,7 +178,7 @@ One M600 on its crosswind loop at 9 m/s with its tether, a few steps on the CPU 
 | [`apps/studio`](apps/studio) | OpenFAWE Studio: the program, its packaging scripts and its tests |
 | [`cases`](cases) | Kite, rotor, tether, ground-station and offshore site models |
 | [`tests`](tests) | Unit and regression tests |
-| [`paper1`](paper1), [`paper2`](paper2), [`paper3`](paper3) | Code and data of the three papers |
+| [`paper`](paper) | Code and data of the three papers: `paper1` (Physics of Fluids), `paper2` and `paper3` (Energy) |
 | [`docs`](docs) | The user guide, the documentation site, design documents and the media of this page. Its `tasks` subfolder holds scripts the program loads at run time (the whole flight on the vortex method, the floating and array drivers, the energy account); the folder names there carry the numbers of development records that are not published |
 | [`third_party`](third_party) | Licences and attributions of ported and transcribed sources; Makani's flight controller (land and offshore parameters); the OpenFAST licence, Python interface and OC3 inputs |
 
@@ -207,7 +207,7 @@ and farms (2.0 pre-release). Results are research output and are not validated f
 ## Data use
 
 The example flights distributed with OpenFAWE Studio and their results, the videos and pictures made from them, and
-the data and videos in `paper2/` and `paper3/` belong to the two papers above. Until they are published they may be
+the data and videos in `paper/paper2/` and `paper/paper3/` belong to the two Energy papers above. Until they are published they may be
 used to check an installation, to learn the program and to compare with your own simulations, citing this repository;
 they may not be republished or used as the data of a publication or a thesis without the author's written
 permission. Contact: yinong.tian@tecnico.ulisboa.pt. The terms in full are in [DATA-USE.md](DATA-USE.md).
@@ -233,10 +233,10 @@ OpenFAWE 是作者自费开展的独立研究，用开源程序仿真漂浮式�
 电力系统一起算。这一版只能计算 M600，V3 软翼与 MegAWES 刚性翼在下一版加入。
 
 下载 Releases 里的 `OpenFAWE-Studio-2.0.0-rc3-win64.zip`，解压到只含英文字母、数字与空格的短路径（如 `C:\OpenFAWE`），
-运行 `OpenFAWE Studio.exe`。帮助文档按模块编写，见[中文帮助文档](docs/user-guide.zh.md)。`paper2/`、`paper3/` 分别是
-两篇论文（第一部分、第二部分）的作图数据、脚本与视频。计算结果为研究结果，不能用于设计。
+运行 `OpenFAWE Studio.exe`。帮助文档按模块编写，见[中文帮助文档](docs/user-guide.zh.md)。`paper/` 文件夹里是三篇论文的代码与数据：
+`paper1`（投 Physics of Fluids）、`paper2` 与 `paper3`（投 Energy，第一、第二部分）。计算结果为研究结果，不能用于设计。
 
-**数据使用**：随 OpenFAWE Studio 发布的示例飞行及其结果、用它们做的视频与图，以及 `paper2/`、`paper3/` 中的数据与视频，
-属于上面两篇论文。在论文发表之前，可用于检查安装、学习本程序以及与您自己的仿真结果对比，并请引用本仓库；未经作者
+**数据使用**：随 OpenFAWE Studio 发布的示例飞行及其结果、用它们做的视频与图，以及 `paper/paper2/`、`paper/paper3/` 中的数据与视频，
+属于上面两篇 Energy 论文。在论文发表之前，可用于检查安装、学习本程序以及与您自己的仿真结果对比，并请引用本仓库；未经作者
 书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。条款全文见
 [DATA-USE.md](DATA-USE.md)。

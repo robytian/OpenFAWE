@@ -1,5 +1,5 @@
 """Frames of the animation and the still in docs/media: the two M600 units of the tandem at one loop diameter with their
-rotors (run p2a-m600-pair-d1-rotors-adp-5laps of paper1/crosswind, the 24 wake networks stored over the last lap with
+rotors (run p2a-m600-pair-d1-rotors-adp-5laps of paper/paper1/crosswind, the 24 wake networks stored over the last lap with
 --frames 24 and the final one), drawn from the stored filaments on a dark background. Illustration only: the airframes
 and the young rotor rings are drawn three times their size about the body origin and the youngest 70 wake rows of the
 main wing are moved along their own span so that the tip filaments leave the enlarged wing tips; the filaments are
@@ -79,7 +79,7 @@ def main(argv):
     p.add_argument("--box", type=float, nargs=6, default=None)
     p.add_argument("--marks", default=None)
     a = p.parse_args(argv)
-    repo = Path(a.repo); task = repo/"paper1/crosswind"
+    repo = Path(a.repo); task = repo/"paper/paper1/crosswind"
     sys.path.insert(0, str(repo/"src")); sys.path.insert(0, str(task))
     import pyvista as pv
     import wake_figures as wf, wake_render as wr, airframe

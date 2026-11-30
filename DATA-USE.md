@@ -2,30 +2,30 @@
 
 Copyright (c) 2026 Yinong Tian.
 
-The example flights distributed with OpenFAWE Studio 1.0.0 and their results – the program's `examples` folder, the power-curve table, the whole-flight video and the pictures made from them – and the data and videos of `paper2/` belong to the paper *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I* by Y. Tian, W. Shi, Y. Yi, D. Zou, Y. Yang and S. Wang, submitted to Energy. Until that paper is published they may be used to check an installation, to learn the program and to compare with your own simulations, citing this repository (see `CITATION.cff`). They may not be republished, or used as the data of a publication or a thesis, without the author's written permission. Contact: yinong.tian@tecnico.ulisboa.pt.
+The example flights distributed with OpenFAWE Studio 1.0.0 and their results – the program's `examples` folder, the power-curve table, the whole-flight video and the pictures made from them – and the data and videos of `paper/paper2/` belong to the paper *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I* by Y. Tian, W. Shi, Y. Yi, D. Zou, Y. Yang and S. Wang, submitted to Energy. Until that paper is published they may be used to check an installation, to learn the program and to compare with your own simulations, citing this repository (see `CITATION.cff`). They may not be republished, or used as the data of a publication or a thesis, without the author's written permission. Contact: yinong.tian@tecnico.ulisboa.pt.
 
 The files of the repository covered by these terms are the whole-flight video and the pictures made from the example
 flights: `docs/media/openfawe-v1-whole-flight-12ms.mp4`, `docs/media/openfawe-v1-crosswind-12ms.gif` and
-`docs/media/openfawe-land-system.png`, and the folders `paper2/data/` and `paper2/videos/`. They are not covered by the Apache License 2.0 of the repository. The source
-code, the models, `paper2/scripts/` and the code and data of paper 1 (`paper1/`) remain under the Apache License 2.0 (see `LICENSE` and
+`docs/media/openfawe-land-system.png`, and the folders `paper/paper2/data/` and `paper/paper2/videos/`. They are not covered by the Apache License 2.0 of the repository. The source
+code, the models, `paper/paper2/scripts/` and the code and data of paper 1 (`paper/paper1/`) remain under the Apache License 2.0 (see `LICENSE` and
 `NOTICE`); the program itself is under `LICENSE-BINARIES.md`.
 
 The example flights added in the 2.0 pre-release (2.0.0-rc3) and their results – the floating whole
 flights on the OC3 spar and on the held deck and the three-spar shared-mooring farm in the program's
-`examples` folder – belong to the second part of that work, a manuscript in preparation by Y. Tian and
+`examples` folder – belong to the second part of that work, submitted to Energy by Y. Tian and
 co-authors, and the same terms apply to them until it is published.
-The figure data and the supplementary videos of that manuscript, the folders `paper3/data/` and `paper3/videos/`,
-are covered by these terms as well and are not under the Apache License 2.0; the scripts in `paper3/scripts/`
+The figure data and the supplementary videos of that manuscript, the folders `paper/paper3/data/` and `paper/paper3/videos/`,
+are covered by these terms as well and are not under the Apache License 2.0; the scripts in `paper/paper3/scripts/`
 remain under the Apache License 2.0. The animations and the picture of the front page made from the flights of
 that part (`docs/media/openfawe-v2-floating-orbit.gif`, `docs/media/openfawe-v2-floating-orbit.mp4`,
 `docs/media/openfawe-v2-array-orbit.gif` and `docs/media/openfawe-floating-system.png`) are covered as well.
 
 ## 数据使用
 
-随 OpenFAWE Studio 1.0.0 发布的示例飞行及其结果——程序的 `examples` 文件夹、功率曲线表、整次飞行视频以及用它们做的图——以及 `paper2/` 中的数据与视频，属于 Y. Tian、W. Shi、Y. Yi、D. Zou、Y. Yang 与 S. Wang 投稿 Energy 的论文 *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I*。在该论文发表之前，它们可用于检查安装、学习使用本程序以及与您自己的仿真结果对比，并请引用本仓库（见 `CITATION.cff`）；未经作者书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。
+随 OpenFAWE Studio 1.0.0 发布的示例飞行及其结果——程序的 `examples` 文件夹、功率曲线表、整次飞行视频以及用它们做的图——以及 `paper/paper2/` 中的数据与视频，属于 Y. Tian、W. Shi、Y. Yi、D. Zou、Y. Yang 与 S. Wang 投稿 Energy 的论文 *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part I*。在该论文发表之前，它们可用于检查安装、学习使用本程序以及与您自己的仿真结果对比，并请引用本仓库（见 `CITATION.cff`）；未经作者书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。
 
 本条款涵盖的仓库文件是整次飞行视频和用示例飞行做的图：`docs/media/openfawe-v1-whole-flight-12ms.mp4`、
-`docs/media/openfawe-v1-crosswind-12ms.gif`、`docs/media/openfawe-land-system.png` 以及 `paper2/data/`、`paper2/videos/` 两个文件夹，它们不适用本仓库的 Apache 2.0 许可。
-源代码、模型、`paper2/scripts/` 以及论文 1 的代码与数据（`paper1/`）仍按 Apache 2.0（见 `LICENSE`、`NOTICE`）；程序本身按 `LICENSE-BINARIES.md`。
+`docs/media/openfawe-v1-crosswind-12ms.gif`、`docs/media/openfawe-land-system.png` 以及 `paper/paper2/data/`、`paper/paper2/videos/` 两个文件夹，它们不适用本仓库的 Apache 2.0 许可。
+源代码、模型、`paper/paper2/scripts/` 以及论文 1 的代码与数据（`paper/paper1/`）仍按 Apache 2.0（见 `LICENSE`、`NOTICE`）；程序本身按 `LICENSE-BINARIES.md`。
 
-2.0 预发布版（2.0.0-rc3）新加的示例飞行及其结果——程序 `examples` 文件夹中 OC3 单柱与固定甲板上的漂浮式整次飞行、三台共享系泊阵列——属于这项工作的第二部分，即 Y. Tian 等正在准备的论文，在其发表之前按上面相同的条款使用。该论文的作图数据与补充视频，即 `paper3/data/` 与 `paper3/videos/` 两个文件夹，同样按这些条款使用，不适用 Apache 2.0；`paper3/scripts/` 中的脚本仍按 Apache 2.0。首页上用这一部分的飞行做的动图与图（`docs/media/openfawe-v2-floating-orbit.gif`、`docs/media/openfawe-v2-floating-orbit.mp4`、`docs/media/openfawe-v2-array-orbit.gif` 与 `docs/media/openfawe-floating-system.png`）同样适用这些条款。
+2.0 预发布版（2.0.0-rc3）新加的示例飞行及其结果——程序 `examples` 文件夹中 OC3 单柱与固定甲板上的漂浮式整次飞行、三台共享系泊阵列——属于这项工作的第二部分，即 Y. Tian 等投 Energy 的论文，在其发表之前按上面相同的条款使用。该论文的作图数据与补充视频，即 `paper/paper3/data/` 与 `paper/paper3/videos/` 两个文件夹，同样按这些条款使用，不适用 Apache 2.0；`paper/paper3/scripts/` 中的脚本仍按 Apache 2.0。首页上用这一部分的飞行做的动图与图（`docs/media/openfawe-v2-floating-orbit.gif`、`docs/media/openfawe-v2-floating-orbit.mp4`、`docs/media/openfawe-v2-array-orbit.gif` 与 `docs/media/openfawe-floating-system.png`）同样适用这些条款。
