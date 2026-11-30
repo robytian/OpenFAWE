@@ -224,7 +224,7 @@ Questions and bug reports: please open an issue.
 
 ## 中文说明
 
-OpenFAWE 是作者自费开展的独立研究，用开源程序仿真漂浮式空中风能系统。2.0 预发布版的 Windows 程序 OpenFAWE Studio
+OpenFAWE 是漂浮式空中风能系统仿真模拟软件。2.0 预发布版的 Windows 程序 OpenFAWE Studio
 把 Makani M600 的地面站放到系泊的 OC3 单柱浮式平台上：风筝在 Makani 自己的飞行控制器下从栖架起飞、转入横风圈发电、
 再落回栖架，平台在海浪里随之运动；水动力与系泊用 OpenFAST 5.0.0 的 HydroDyn、SeaState 与 MoorDyn。两台或三台浮式
 平台可以共用系泊缆组成阵列，每台风筝各自完成整次飞行。气动可选 Makani 的气动表或带自由尾迹的涡步法，旋翼、电机与
