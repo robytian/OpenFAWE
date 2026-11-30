@@ -68,12 +68,14 @@ farms, and how each of them was checked.
 ## Farms on shared moorings
 
 <p align="center">
-  <img src="docs/media/openfawe-v2-array-orbit.gif" alt="Two OC3 spars 400 m apart in still water, joined by a shared mooring line with a clump weight, each with its own M600 and free vortex wake, frozen at one instant of a vortex-method array flight while the camera circles the farm" width="100%">
+  <a href="docs/media/openfawe-v2-farm-flight.mp4"><img src="docs/media/openfawe-v2-farm-flight.gif" alt="Two OC3 spars 400 m apart in still water, joined by a shared mooring line with a clump weight, each M600 flying its crosswind loops on its own tether while the platforms move; the coloured lines trace the last ten seconds of each kite" width="100%"></a>
 </p>
 
 Two spars 400 m apart, joined by one shared line with a clump weight at its middle and held by their own anchor lines,
-each carrying an M600 that flies its own whole flight. The picture is one instant of the vortex-method array flight,
-with both kites leaving their loops; the wakes, tethers, platform poses and line shapes are the run's.
+each carrying an M600 that flies its own whole flight. The animation plays 42 s of the vortex-method array flight six
+times faster than real time, as both kites fly their last crosswind loops; the coloured lines trace where each kite
+was in the ten seconds before. Kite poses, tethers and platform poses are the run's records; the lines are drawn as
+static catenaries through the recorded platform poses.
 
 ## Example flights
 
@@ -197,7 +199,7 @@ The software itself is described in [`CITATION.cff`](CITATION.cff) (GitHub: *Cit
 
 ## Status
 
-OpenFAWE is independent research carried out and funded by the author. The repository holds the source of what
+OpenFAWE is simulation software for floating airborne wind energy systems. The repository holds the source of what
 OpenFAWE Studio runs, published as it is, with the internal labels of its development records still in the comments:
 the aerodynamic module of paper 1 (release 0.2.0), the land whole flight (1.0.0) and the floating platform, mooring
 and farms (2.0 pre-release). Results are research output and are not validated for design use.
