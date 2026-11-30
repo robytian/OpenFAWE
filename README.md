@@ -51,9 +51,7 @@ under Makani's own flight controller, while the platform under it heaves, pitche
 | **Output** | 3-D replay with the moving sea, platforms and lines; plots of the platform's six motions; ParaView, CSV and video exports that carry the platform |
 
 **This version computes the Makani M600 only.** The V3 soft kite and the MegAWES rigid kite come with the next
-version. 2.0.0-rc3 is a pre-release: the self-test on a second computer with an NVIDIA GPU and the independent review
-planned for 2.0.0 are still to be done; [1.0.0](https://github.com/robytian/OpenFAWE/releases/tag/v1.0.0) remains the
-fully checked land version.
+version.
 
 **Get it.** Download `OpenFAWE-Studio-2.0.0-rc3-win64.zip` from
 [Releases](https://github.com/robytian/OpenFAWE/releases) and compare its SHA-256 with the release page. Unzip it into a
