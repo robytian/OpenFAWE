@@ -1,0 +1,13 @@
+setting,run,payout_reelin_s,wait_s,T_oh_s,E_oh_MJ,Pbar_kW,Tstar_h
+None (baseline),c0,556.49,122.64,1014.74,-538.59,56.64,2.64
+Winch speed limit 1.5 m/s,w15,694.77,122.68,1151.03,-615.76,56.69,3.02
+Winch speed limit 2.5 m/s,w25r,473.24,122.61,931.39,-491.67,56.65,2.41
+Winch speed limit 3.0 m/s,w30r,417.65,122.75,875.9,-460.26,56.7,2.25
+Hover translation speed limits × 0.75,h075,556.43,163.05,1055.63,-569.8,56.64,2.79
+Hover translation speed limits × 1.5,h150,556.49,83.46,983.26,-521.84,56.71,2.56
+Ground-station transform gates × 2,g2,556.49,118.99,1011.1,-536.28,56.64,2.63
+Minimum staging time 5 s,st5,556.49,123.01,1003.26,-534.65,56.64,2.62
+Forced reel-in after 30 s of the wait,f30,556.5,30.01,922.3,-479.75,56.64,2.35
+Forced reel-in after 60 s of the wait,f60,556.49,60.01,952.31,-498.86,56.64,2.45
+Transition-out airspeed 28 m/s,t28,556.49,144.46,1038.1,-554.26,56.64,2.72
+Transition-out airspeed 36 m/s,t36,556.49,118.88,1010.64,-535.88,56.64,2.63

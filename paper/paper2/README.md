@@ -1,15 +1,13 @@
-# OpenFAWE-I: figure data, figure scripts and supplementary videos
+# Paper 2: figure data, figure scripts, table data and supplementary videos
 
-This folder holds the data plotted in the figures, the figure scripts, the data of Tables 10 and 11 and the two
+This folder holds the data plotted in the figures, the figure scripts, the data of the tables and the two
 supplementary videos of
 
-> Y. Tian, W. Shi, Y. Yi, D. Zou, Y. Yang, S. Wang, *OpenFAWE: An open framework for coupled floating airborne
-> wind energy kite dynamics—Part I: Whole-flight simulation of land-based on-board generation and a cycle-energy
-> model*, submitted to Energy (2026).
+> Y. Tian, W. Shi, Y. Yi, D. Zou, Y. Yang, S. Wang, *Closed-loop whole-flight energy conversion of an airborne wind
+> energy kite with onboard generation*, submitted to Energy Conversion and Management (2026).
 
-The paper calls the land-based whole-flight simulation of this repository OpenFAWE-I. Its code is the OpenFAWE
-v1.0.0 source in [`../../src/openfawe`](../../src/openfawe) and [`../../apps/studio`](../../apps/studio), with the M600
-models in [`../../cases`](../../cases).
+All whole flights of the paper were computed with the OpenFAWE v1.0.0 source in [`../../src/openfawe`](../../src/openfawe)
+and [`../../apps/studio`](../../apps/studio), with the M600 models in [`../../cases`](../../cases).
 
 ## Terms of use
 
@@ -56,6 +54,12 @@ repository.
 |---|---|---|
 | 10 | Cycle-energy model of the table-based and vortex-method flights | `res/cycle-energy-tables.json`, `cycle/cycle-power-curve.csv`, `cycle/cycle-overhead.csv`, `cycle/cycle-vortex-flights.json`, `cycle/cycle-vortex-anchors.json` |
 | 11 | Net ground energy of flights flown directly with longer crosswind | `cycle/cycle-direct-check.csv` |
+
+[`data/ecm/`](data/ecm) (added 2026-12-20) holds the table data of the submission to Energy Conversion and
+Management: the whole-flight summary of every flight (`r3-whole-flights.csv`), the energy chain, the rotors and the
+vertical force balance of flight E4 (`r1-*-E4-p2r0.csv`), the two aerodynamic models compared by flight mode
+(`r2-*.csv`), the operating settings (`R5_operating_levers_*.csv`) and the data of the figures of the wind
+conditions and the operating settings (`fig15_wind_conditions_data.csv`, `fig17_operating_settings_data.csv`).
 
 ## Videos
 

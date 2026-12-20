@@ -1,18 +1,19 @@
 {
- "what": "Figure data, figure scripts, data of Tables 10 and 11 and supplementary videos of OpenFAWE-I (Part I), submitted to Energy",
- "assembled": "2026-11-16 (data), 2026-11-24 (this folder)",
+ "what": "Figure data, figure scripts, table data and supplementary videos of the paper 'Closed-loop whole-flight energy conversion of an airborne wind energy kite with onboard generation', submitted to Energy Conversion and Management",
+ "assembled": "2026-11-16 (data), 2026-11-24 (this folder), 2026-12-20 (data/ecm)",
  "notes": [
   "Absolute paths of the run machines in data/res/s1a-static.json and data/s8-bp6/*.json replaced by file names",
   "Scripts read the repository's src/ and cases/ instead of a copy",
   "Stored wake states (VTK, 87 MB) used by Figs. 1 and 12 and the graphical abstract are not included",
-  "2026-11-30: the folder moved into paper/; README.md, scripts/fig03_sections.py, scripts/m600mesh.py, scripts/render_vortex_system.py edited for the new paths and the journal"
+  "2026-11-30: the folder moved into paper/; README.md, scripts/fig03_sections.py, scripts/m600mesh.py, scripts/render_vortex_system.py edited for the new paths and the journal",
+  "2026-12-20: submitted to Energy Conversion and Management as a standalone paper; README.md title and journal changed; data/ecm/ added (table data and the data of the wind-condition and operating-setting figures, copied unchanged)"
  ],
  "terms": "data/ and videos/: DATA-USE.md; scripts/: Apache-2.0",
  "files": [
   {
    "path": "README.md",
-   "bytes": 5414,
-   "sha256": "3e6649e044fb6d06ed4fea50fc170346bce62aea0e6fbaf9bced135ab6ce2ca1"
+   "bytes": 5866,
+   "sha256": "ef45da6d62e631425d203289c87e9cfab931b8fceecf42e0dc40e679ea7c6c24"
   },
   {
    "path": "data/attitude/bp7-attitude.csv",
@@ -73,6 +74,61 @@
    "path": "data/cycle/cycle-vortex-flights.json",
    "bytes": 1348,
    "sha256": "24007d8db99d42a74b254702e2ff05196a42dd03e22e1ddd4d57b864b622c114"
+  },
+  {
+   "path": "data/ecm/R5_operating_levers_by_mode.csv",
+   "bytes": 7836,
+   "sha256": "b51a7c34ebc57698ad867b15d3787df2bdbb0f77e176149fc7ef43e60d0ad5a3"
+  },
+  {
+   "path": "data/ecm/R5_operating_levers_summary.csv",
+   "bytes": 2908,
+   "sha256": "3ac275a5a36d15a791f8acfdc59d82ce53d9cef5534fbc725135aeeb82bf1322"
+  },
+  {
+   "path": "data/ecm/fig15_wind_conditions_data.csv",
+   "bytes": 690,
+   "sha256": "99cee06b2bd5cb731ea67156b5117554cd1f86ea3113a8e00d1aba96c0c16fc5"
+  },
+  {
+   "path": "data/ecm/fig17_operating_settings_data.csv",
+   "bytes": 963,
+   "sha256": "6e3914b29a61ef6a012de21cf4e1e0d6d3897f07399697c7f0bc43dd4485d9c1"
+  },
+  {
+   "path": "data/ecm/r1-balance-E4-p2r0.csv",
+   "bytes": 6108,
+   "sha256": "81f15a9c92624773e9450e8045ec5be0dbb16bef2c93b30d1fcad8fb588eb310"
+  },
+  {
+   "path": "data/ecm/r1-energy-chain-E4-p2r0.csv",
+   "bytes": 12555,
+   "sha256": "b7b1de31e69f8bb5b8d92b82f6cf20f3d2612c68cc7505f31c7e437d4142d606"
+  },
+  {
+   "path": "data/ecm/r1-rotors-E4-p2r0.csv",
+   "bytes": 28440,
+   "sha256": "cf829699fc08493a632cbddbef12bd52151ee6c179b4781dc1937395d30f0373"
+  },
+  {
+   "path": "data/ecm/r2-by-mode.csv",
+   "bytes": 2523,
+   "sha256": "aaa6ecb49f934b26ec4655e678929dde9a83708c6082fc60ac3a5632aaa0f1d5"
+  },
+  {
+   "path": "data/ecm/r2-pairs-by-mode.csv",
+   "bytes": 14503,
+   "sha256": "8367c919c5fca9f3b3e8962829bf31ee76ca304277ffe2253a3ddb1ff5dcf102"
+  },
+  {
+   "path": "data/ecm/r2-pairs-summary.csv",
+   "bytes": 1936,
+   "sha256": "2e7f6e955255c84db054af1c071c8aedaec674025799412f63a62bd00089070d"
+  },
+  {
+   "path": "data/ecm/r3-whole-flights.csv",
+   "bytes": 20392,
+   "sha256": "5586a2746ca4fc4a95d3b47f69e98e54db5fa990e4a1924e0cfc68c32c79b004"
   },
   {
    "path": "data/fl6p/fl6p-cl-by-loop-angle.csv",
