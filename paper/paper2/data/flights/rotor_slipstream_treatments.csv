@@ -1,0 +1,5 @@
+case,rotor_slipstream,CL,CD,Cm
+1,ring tubes (flights of the paper),2.2774,0.1055,-0.1692
+2,"ring tubes, hub inflow without induced velocity",2.2748,0.1061,-0.1694
+3,no rings,2.2546,0.1126,-0.1744
+4,freely convected rings,2.2295,0.1032,-0.1836

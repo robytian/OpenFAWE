@@ -1,0 +1,49 @@
+site,setting,run,net,change_MWh,change_pct
+IE_BangorErris,None (baseline),c0,1092.97,0,0
+IE_BangorErris,Winch speed limit 1.5 m/s,w15,1087.74,-5.22902,-0.478424
+IE_BangorErris,Winch speed limit 2.5 m/s,w25r,1096.15,3.18347,0.291268
+IE_BangorErris,Winch speed limit 3.0 m/s,w30r,1098.28,5.31194,0.486011
+IE_BangorErris,Hover translation speed limits × 0.75,h075,1090.98,-1.99209,-0.182265
+IE_BangorErris,Hover translation speed limits × 1.5,h150,1094.12,1.15134,0.105341
+IE_BangorErris,Ground-station transform gates × 2,g2,1093.12,0.152734,0.0139743
+IE_BangorErris,Minimum staging time 5 s,st5,1093.27,0.305957,0.0279933
+IE_BangorErris,Forced reel-in after 30 s of the wait,f30,1096.86,3.88803,0.355731
+IE_BangorErris,Forced reel-in after 60 s of the wait,f60,1095.59,2.62539,0.240207
+IE_BangorErris,Transition-out airspeed 28 m/s,t28,1091.94,-1.02459,-0.0937443
+IE_BangorErris,Transition-out airspeed 36 m/s,t36,1093.15,0.177713,0.0162597
+NO_Karmoy_METCentre,None (baseline),c0,949.799,0,0
+NO_Karmoy_METCentre,Winch speed limit 1.5 m/s,w15,943.888,-5.91047,-0.622287
+NO_Karmoy_METCentre,Winch speed limit 2.5 m/s,w25r,953.397,3.59833,0.378852
+NO_Karmoy_METCentre,Winch speed limit 3.0 m/s,w30r,955.803,6.00419,0.632154
+NO_Karmoy_METCentre,Hover translation speed limits × 0.75,h075,947.547,-2.25195,-0.237098
+NO_Karmoy_METCentre,Hover translation speed limits × 1.5,h150,951.1,1.30135,0.137013
+NO_Karmoy_METCentre,Ground-station transform gates × 2,g2,949.971,0.172646,0.0181771
+NO_Karmoy_METCentre,Minimum staging time 5 s,st5,950.145,0.345751,0.0364026
+NO_Karmoy_METCentre,Forced reel-in after 30 s of the wait,f30,954.194,4.39492,0.462721
+NO_Karmoy_METCentre,Forced reel-in after 60 s of the wait,f60,952.766,2.96766,0.312452
+NO_Karmoy_METCentre,Transition-out airspeed 28 m/s,t28,948.641,-1.15819,-0.121941
+NO_Karmoy_METCentre,Transition-out airspeed 36 m/s,t36,950,0.200885,0.0211503
+PT_PortoSanto,None (baseline),c0,441.235,0,0
+PT_PortoSanto,Winch speed limit 1.5 m/s,w15,438.365,-2.86977,-0.650394
+PT_PortoSanto,Winch speed limit 2.5 m/s,w25r,442.981,1.74598,0.395703
+PT_PortoSanto,Winch speed limit 3.0 m/s,w30r,444.149,2.91408,0.660437
+PT_PortoSanto,Hover translation speed limits × 0.75,h075,440.108,-1.12722,-0.25547
+PT_PortoSanto,Hover translation speed limits × 1.5,h150,441.863,0.627347,0.14218
+PT_PortoSanto,Ground-station transform gates × 2,g2,441.32,0.0848713,0.0192349
+PT_PortoSanto,Minimum staging time 5 s,st5,441.392,0.157132,0.0356118
+PT_PortoSanto,Forced reel-in after 30 s of the wait,f30,443.396,2.16118,0.489802
+PT_PortoSanto,Forced reel-in after 60 s of the wait,f60,442.695,1.4593,0.330731
+PT_PortoSanto,Transition-out airspeed 28 m/s,t28,440.663,-0.572602,-0.129773
+PT_PortoSanto,Transition-out airspeed 36 m/s,t36,441.334,0.0991679,0.0224751
+CN_XiaoQingDao_Rushan,None (baseline),c0,374.387,0,0
+CN_XiaoQingDao_Rushan,Winch speed limit 1.5 m/s,w15,370.826,-3.56045,-0.951009
+CN_XiaoQingDao_Rushan,Winch speed limit 2.5 m/s,w25r,376.553,2.16641,0.578656
+CN_XiaoQingDao_Rushan,Winch speed limit 3.0 m/s,w30r,378.003,3.61566,0.965754
+CN_XiaoQingDao_Rushan,Hover translation speed limits × 0.75,h075,372.995,-1.39222,-0.371868
+CN_XiaoQingDao_Rushan,Hover translation speed limits × 1.5,h150,375.166,0.779175,0.20812
+CN_XiaoQingDao_Rushan,Ground-station transform gates × 2,g2,374.492,0.105103,0.0280734
+CN_XiaoQingDao_Rushan,Minimum staging time 5 s,st5,374.584,0.196951,0.0526063
+CN_XiaoQingDao_Rushan,Forced reel-in after 30 s of the wait,f30,377.063,2.67625,0.714834
+CN_XiaoQingDao_Rushan,Forced reel-in after 60 s of the wait,f60,376.194,1.8071,0.482682
+CN_XiaoQingDao_Rushan,Transition-out airspeed 28 m/s,t28,373.678,-0.708505,-0.189244
+CN_XiaoQingDao_Rushan,Transition-out airspeed 36 m/s,t36,374.51,0.122732,0.0327821

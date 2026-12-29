@@ -1,19 +1,165 @@
 {
- "what": "Figure data, figure scripts, table data and supplementary videos of the paper 'Closed-loop whole-flight energy conversion of an airborne wind energy kite with onboard generation', submitted to Energy Conversion and Management",
- "assembled": "2026-11-16 (data), 2026-11-24 (this folder), 2026-12-20 (data/ecm)",
+ "what": "Figure data, table data, scripts of the annual analysis and of the figures, and supplementary videos of the paper 'Launch and landing energy of an onboard-generation airborne wind energy kite from single flights to annual operation' (manuscript, 2026)",
+ "assembled": "2026-11-16 (flight data), 2026-11-24 (this folder), 2026-12-20 (data/flights), 2026-12-29 (data/annual, data/figures_main)",
  "notes": [
   "Absolute paths of the run machines in data/res/s1a-static.json and data/s8-bp6/*.json replaced by file names",
   "Scripts read the repository's src/ and cases/ instead of a copy",
   "Stored wake states (VTK, 87 MB) used by Figs. 1 and 12 and the graphical abstract are not included",
   "2026-11-30: the folder moved into paper/; README.md, scripts/fig03_sections.py, scripts/m600mesh.py, scripts/render_vortex_system.py edited for the new paths and the journal",
-  "2026-12-20: submitted to Energy Conversion and Management as a standalone paper; README.md title and journal changed; data/ecm/ added (table data and the data of the wind-condition and operating-setting figures, copied unchanged)"
+  "2026-12-20: submitted to Energy Conversion and Management as a standalone paper; README.md title and journal changed; data/ecm/ added (table data and the data of the wind-condition and operating-setting figures, copied unchanged)",
+  "2026-12-29: new title; data/annual/, data/figures_main/, scripts/figures.py and the scripts of the annual analysis added; data/ecm/ renamed data/flights/, with rotor_slipstream_treatments.csv added"
  ],
  "terms": "data/ and videos/: DATA-USE.md; scripts/: Apache-2.0",
  "files": [
   {
    "path": "README.md",
-   "bytes": 5866,
-   "sha256": "ef45da6d62e631425d203289c87e9cfab931b8fceecf42e0dc40e679ea7c6c24"
+   "bytes": 8294,
+   "sha256": "0dcc8e2c1a06538ce48d8b7ea62353d263118a4489338bcf360f1efefb388578"
+  },
+  {
+   "path": "data/annual/annual_aerodynamic_model.csv",
+   "bytes": 1780,
+   "sha256": "c59d989202e66c64a8794b6f3b3ed0f27c75c05fedfe1c8c66f2782271565214"
+  },
+  {
+   "path": "data/annual/annual_by_year.csv",
+   "bytes": 6421,
+   "sha256": "7ce8134a1b058a56a641293804400810905a1893866d1997ce534479f4626b5d"
+  },
+  {
+   "path": "data/annual/annual_curves.csv",
+   "bytes": 21789,
+   "sha256": "326a3dd2090a0b97ff9a7670f5de92f3370d99be47a2c4e2309bc5f351270366"
+  },
+  {
+   "path": "data/annual/annual_curves_monthly.csv",
+   "bytes": 16375,
+   "sha256": "c22ee10a0a480ae68f053ba34526d841cbbf625dc4ba2f07d31ce6610aa98a92"
+  },
+  {
+   "path": "data/annual/annual_curves_sensitivity.csv",
+   "bytes": 14042,
+   "sha256": "bfd6c81827d07a5ab31ae92b621c5df71e3dff71ef4243936d1a09a63de96366"
+  },
+  {
+   "path": "data/annual/annual_endurance.csv",
+   "bytes": 3424,
+   "sha256": "d55ccc5f61b6f4392462913629c304d1b26587e3009bd3456df20ebcbdb84e85"
+  },
+  {
+   "path": "data/annual/annual_mx2_overhead.csv",
+   "bytes": 2171,
+   "sha256": "5aff915db22e0f0729f78a7c0d99819edc30fa5096e87bded75f71a4d5786b2b"
+  },
+  {
+   "path": "data/annual/annual_operation_results.csv",
+   "bytes": 6042,
+   "sha256": "2f37f756f3eefd99b158df57c02feebced89ab3bab3525df156a88acdca9f9cb"
+  },
+  {
+   "path": "data/annual/annual_operation_split.csv",
+   "bytes": 286,
+   "sha256": "c91b8eae48cba5d148b5395b947a1217704934a5c25fee1ea282ec0d29b5fc1b"
+  },
+  {
+   "path": "data/annual/annual_operation_threshold_maps.csv",
+   "bytes": 75896,
+   "sha256": "9a5eb4af6aad00fc40d4565ba236efc0a7fd1f1b8f96a65f0b362b798f908061"
+  },
+  {
+   "path": "data/annual/annual_settings.csv",
+   "bytes": 3765,
+   "sha256": "5852b4b3a1fa967655a280b6a8a0e2dd2b8162f0f3bce793b9d5803f69a7a6fb"
+  },
+  {
+   "path": "data/annual/annual_winch.csv",
+   "bytes": 830,
+   "sha256": "42bf73971ac9472e846f8b969b6b8d0102b0cab4850d6414d0450c94c00c7459"
+  },
+  {
+   "path": "data/annual/closed_form_cut_in.csv",
+   "bytes": 4627,
+   "sha256": "35d10107ea638bd63790ad02eb0a420acfe11b89032873c8179691d6bbac4d38"
+  },
+  {
+   "path": "data/annual/closed_form_overhead.csv",
+   "bytes": 12787,
+   "sha256": "fda05918b3d0c5624d5dd6d9a7d53edccbe57fa856c43e90c41065f42cd50e23"
+  },
+  {
+   "path": "data/annual/closed_form_test.csv",
+   "bytes": 19302,
+   "sha256": "ce7bf1cf565b6c55663d341354545a282e5d4fcc0227ef7fd6f0a4d37d4b7d05"
+  },
+  {
+   "path": "data/annual/era5_hourly_4sites_2018_2025.csv.gz",
+   "bytes": 4805860,
+   "sha256": "1f26a9ab64ce1724d4317da9fbaabd3ba4e17afbffeaa6086ac12461801afe35"
+  },
+  {
+   "path": "data/annual/example_paths.npz",
+   "bytes": 1333636,
+   "sha256": "c0eb6c4a69a092233501ef9519a71ab4323d42659800f4f9c325738b5d349a07"
+  },
+  {
+   "path": "data/annual/field_points.csv",
+   "bytes": 308,
+   "sha256": "78c6ab6b3f74c3261b1b1d8ebc2d3c7992d0ad24cabcad406d951de6a5af3126"
+  },
+  {
+   "path": "data/annual/m600_300m_tether_flights.csv",
+   "bytes": 3185,
+   "sha256": "b13f44d054ef3a80e49d3a86f3f67d234beac00bda402be058c7d69b0a57afdc"
+  },
+  {
+   "path": "data/annual/m600_reference_flights_rho1026.csv",
+   "bytes": 226,
+   "sha256": "1185b16bcec716b69ac862f415789db3befa856c62d1b4e49c9e955ed7cee97f"
+  },
+  {
+   "path": "data/annual/m600_reference_flights_rho1225.csv",
+   "bytes": 779,
+   "sha256": "e940e9ac0e2f3e8e7aa361225154e699a96cc007d8a8bab4d9d8ee9d66ee7d4e"
+  },
+  {
+   "path": "data/annual/m600_vortex_flights_rho1225.csv",
+   "bytes": 166,
+   "sha256": "d5cb0f4ed5ddf7eb0d37834d92bb3efeddc3f34d730a0ab4e36449d86c5a2690"
+  },
+  {
+   "path": "data/annual/overhead_scaled_300m.csv",
+   "bytes": 201,
+   "sha256": "e6c0ef1f39ccb318d7d95a77aaf1e558cadd1a0dea3d807816ab4f9f3de8e6ca"
+  },
+  {
+   "path": "data/annual/overhead_scaled_mx2.csv",
+   "bytes": 449,
+   "sha256": "af4cab1e3e7e670f88b98293c39572248b3dffad1d665f14a204fcec686ec9c6"
+  },
+  {
+   "path": "data/annual/power_curves_kW.csv",
+   "bytes": 2316,
+   "sha256": "0a6f8172b3f39fb8701d9709d5b12289c9608e0568cc6c1e9bbdeacb1a3d44bd"
+  },
+  {
+   "path": "data/annual/rules_holdout.csv",
+   "bytes": 14099,
+   "sha256": "c855bede147b7dc441ef5adb190d2d3b82cacfe75bd4aeb4b4b5c976d6e20021"
+  },
+  {
+   "path": "data/annual/rules_losses.csv",
+   "bytes": 1806,
+   "sha256": "b6a2df298aa366b2fec6f25b34698022aa1a0b9c2cd9bbaf80e9b10a5416ca20"
+  },
+  {
+   "path": "data/annual/rules_min_wind.csv",
+   "bytes": 1082,
+   "sha256": "057b93aea60fd63cd4a210e68c95ba87023cbdc3d0f2a32a7a739cc74f115c26"
+  },
+  {
+   "path": "data/annual/rules_random_order.csv",
+   "bytes": 298,
+   "sha256": "d41bb98840d50cef8f24114c2b881f952cfe39d0cf34ac4e60bf2eba7630e68b"
   },
   {
    "path": "data/attitude/bp7-attitude.csv",
@@ -76,64 +222,149 @@
    "sha256": "24007d8db99d42a74b254702e2ff05196a42dd03e22e1ddd4d57b864b622c114"
   },
   {
-   "path": "data/ecm/R5_operating_levers_by_mode.csv",
-   "bytes": 7836,
-   "sha256": "b51a7c34ebc57698ad867b15d3787df2bdbb0f77e176149fc7ef43e60d0ad5a3"
+   "path": "data/figures_main/fig03_sections_data.csv",
+   "bytes": 66401,
+   "sha256": "8cbd7213b0b03a631565c1a7ff1e89f23a7840c9a971db2009de749e3296b272"
   },
   {
-   "path": "data/ecm/R5_operating_levers_summary.csv",
-   "bytes": 2908,
-   "sha256": "3ac275a5a36d15a791f8acfdc59d82ce53d9cef5534fbc725135aeeb82bf1322"
+   "path": "data/figures_main/render_phase_1.png",
+   "bytes": 99883,
+   "sha256": "2824cba751923554f3173762e5884d377b78a8e964947eb0e9f0e8d0f54f731e"
   },
   {
-   "path": "data/ecm/fig15_wind_conditions_data.csv",
-   "bytes": 690,
-   "sha256": "99cee06b2bd5cb731ea67156b5117554cd1f86ea3113a8e00d1aba96c0c16fc5"
+   "path": "data/figures_main/render_phase_2.png",
+   "bytes": 99750,
+   "sha256": "c5bbeb166d2aff03f25d5df68712554aa55f5ecde85c57c972c52d72ffcb7d7f"
   },
   {
-   "path": "data/ecm/fig17_operating_settings_data.csv",
-   "bytes": 963,
-   "sha256": "6e3914b29a61ef6a012de21cf4e1e0d6d3897f07399697c7f0bc43dd4485d9c1"
+   "path": "data/figures_main/render_phase_3.png",
+   "bytes": 206440,
+   "sha256": "8d1fc13b3d28d534a65a65827cc029a7ac730c0fb3da7395c9bd0d969be36d7b"
   },
   {
-   "path": "data/ecm/r1-balance-E4-p2r0.csv",
-   "bytes": 6108,
-   "sha256": "81f15a9c92624773e9450e8045ec5be0dbb16bef2c93b30d1fcad8fb588eb310"
+   "path": "data/figures_main/render_phase_4.png",
+   "bytes": 243222,
+   "sha256": "85b8c24cf4dfefe50f2912baf469b9dea31e5cc50928925c6ac5d03035951c41"
   },
   {
-   "path": "data/ecm/r1-energy-chain-E4-p2r0.csv",
-   "bytes": 12555,
-   "sha256": "b7b1de31e69f8bb5b8d92b82f6cf20f3d2612c68cc7505f31c7e437d4142d606"
+   "path": "data/figures_main/render_phase_5.png",
+   "bytes": 229865,
+   "sha256": "75332964ceef8888f530eccd90536584c146da6571afa70a293db7546407a009"
   },
   {
-   "path": "data/ecm/r1-rotors-E4-p2r0.csv",
-   "bytes": 28440,
-   "sha256": "cf829699fc08493a632cbddbef12bd52151ee6c179b4781dc1937395d30f0373"
+   "path": "data/figures_main/render_phase_6.png",
+   "bytes": 221034,
+   "sha256": "d442a0fe94b597ccc56f7e4ea38fbf7942639591e1b2de1357fd8a0e87397290"
   },
   {
-   "path": "data/ecm/r2-by-mode.csv",
-   "bytes": 2523,
-   "sha256": "aaa6ecb49f934b26ec4655e678929dde9a83708c6082fc60ac3a5632aaa0f1d5"
+   "path": "data/figures_main/render_phases.json",
+   "bytes": 1126,
+   "sha256": "5801ec16edc5984c02ae0718e8395572253f00bcddf337033ca6c9a803b6cf06"
   },
   {
-   "path": "data/ecm/r2-pairs-by-mode.csv",
-   "bytes": 14503,
-   "sha256": "8367c919c5fca9f3b3e8962829bf31ee76ca304277ffe2253a3ddb1ff5dcf102"
+   "path": "data/figures_main/render_vortex_system.json",
+   "bytes": 1014,
+   "sha256": "40d661c98bd4c54130bc8d043a86b5d68609321f0f0e820ea9fa02d5772ec5c9"
   },
   {
-   "path": "data/ecm/r2-pairs-summary.csv",
-   "bytes": 1936,
-   "sha256": "2e7f6e955255c84db054af1c071c8aedaec674025799412f63a62bd00089070d"
+   "path": "data/figures_main/render_vortex_system.png",
+   "bytes": 1789526,
+   "sha256": "a67db409b178440060a0266d948505579cb4e155c3257bc7d47212fe08b6000c"
   },
   {
-   "path": "data/ecm/r3-whole-flights.csv",
-   "bytes": 20392,
-   "sha256": "5586a2746ca4fc4a95d3b47f69e98e54db5fa990e4a1924e0cfc68c32c79b004"
+   "path": "data/figures_main/render_wake_0038759.png",
+   "bytes": 554589,
+   "sha256": "63ce538773d41325e2491b3afba293ad3cfda5aa428b235b14c0185a2a1377c6"
+  },
+  {
+   "path": "data/figures_main/render_wake_0039261.png",
+   "bytes": 769682,
+   "sha256": "551fd0bf9ddbf062055d8e942447a125f4b5483b0eca1695437ebd3276bb2767"
+  },
+  {
+   "path": "data/figures_main/render_wake_0044979.png",
+   "bytes": 369474,
+   "sha256": "80b22d9c27fe7554d58a2026958b71ae40110b70c048fea030f43458b6624f4f"
+  },
+  {
+   "path": "data/figures_main/render_wake_0044979_side.png",
+   "bytes": 236415,
+   "sha256": "7ecbe99b5bec42acc1642cd9fa31347e3a3cfbc4643bd1806145fa6b27344831"
+  },
+  {
+   "path": "data/figures_main/render_wake_0091389.png",
+   "bytes": 988929,
+   "sha256": "dc5a37ff7afb18c842f294d83d9d2db30ba028243c179635440b7b3242cb07be"
+  },
+  {
+   "path": "data/figures_main/render_wake_states.json",
+   "bytes": 1768,
+   "sha256": "8005683429d67b9e721e67426795188a86ef7bf27745cc0b9bcd074bfa64874a"
   },
   {
    "path": "data/fl6p/fl6p-cl-by-loop-angle.csv",
    "bytes": 5917,
    "sha256": "af93d384ff2392826eb5e3c0397da7bbce6f13649190c0cfba035c692a280bec"
+  },
+  {
+   "path": "data/flights/R5_operating_levers_by_mode.csv",
+   "bytes": 7836,
+   "sha256": "b51a7c34ebc57698ad867b15d3787df2bdbb0f77e176149fc7ef43e60d0ad5a3"
+  },
+  {
+   "path": "data/flights/R5_operating_levers_summary.csv",
+   "bytes": 2908,
+   "sha256": "3ac275a5a36d15a791f8acfdc59d82ce53d9cef5534fbc725135aeeb82bf1322"
+  },
+  {
+   "path": "data/flights/fig15_wind_conditions_data.csv",
+   "bytes": 690,
+   "sha256": "99cee06b2bd5cb731ea67156b5117554cd1f86ea3113a8e00d1aba96c0c16fc5"
+  },
+  {
+   "path": "data/flights/fig17_operating_settings_data.csv",
+   "bytes": 963,
+   "sha256": "6e3914b29a61ef6a012de21cf4e1e0d6d3897f07399697c7f0bc43dd4485d9c1"
+  },
+  {
+   "path": "data/flights/r1-balance-E4-p2r0.csv",
+   "bytes": 6108,
+   "sha256": "81f15a9c92624773e9450e8045ec5be0dbb16bef2c93b30d1fcad8fb588eb310"
+  },
+  {
+   "path": "data/flights/r1-energy-chain-E4-p2r0.csv",
+   "bytes": 12555,
+   "sha256": "b7b1de31e69f8bb5b8d92b82f6cf20f3d2612c68cc7505f31c7e437d4142d606"
+  },
+  {
+   "path": "data/flights/r1-rotors-E4-p2r0.csv",
+   "bytes": 28440,
+   "sha256": "cf829699fc08493a632cbddbef12bd52151ee6c179b4781dc1937395d30f0373"
+  },
+  {
+   "path": "data/flights/r2-by-mode.csv",
+   "bytes": 2523,
+   "sha256": "aaa6ecb49f934b26ec4655e678929dde9a83708c6082fc60ac3a5632aaa0f1d5"
+  },
+  {
+   "path": "data/flights/r2-pairs-by-mode.csv",
+   "bytes": 14503,
+   "sha256": "8367c919c5fca9f3b3e8962829bf31ee76ca304277ffe2253a3ddb1ff5dcf102"
+  },
+  {
+   "path": "data/flights/r2-pairs-summary.csv",
+   "bytes": 1936,
+   "sha256": "2e7f6e955255c84db054af1c071c8aedaec674025799412f63a62bd00089070d"
+  },
+  {
+   "path": "data/flights/r3-whole-flights.csv",
+   "bytes": 20392,
+   "sha256": "5586a2746ca4fc4a95d3b47f69e98e54db5fa990e4a1924e0cfc68c32c79b004"
+  },
+  {
+   "path": "data/flights/rotor_slipstream_treatments.csv",
+   "bytes": 243,
+   "sha256": "e6d7525f585586b7beb3074711bb788ba7e268c46627dade7edd02f9f39baf34"
   },
   {
    "path": "data/geo/fuselage-s030-r16.npz",
@@ -166,6 +397,11 @@
    "sha256": "dee0f14ebe5f05df145b65de93fda8d34ac1e8ce7d6ab5be6553405ceab52750"
   },
   {
+   "path": "data/s8/s8-trajectory3d-E4.csv",
+   "bytes": 938638,
+   "sha256": "c3b300ff3919924d967194c82f1ac03ecc722ccfaf1fb4d038c2706573041de9"
+  },
+  {
    "path": "data/s8-bp6/s8-loops.json",
    "bytes": 24391,
    "sha256": "0a0b96fa05781f4d82ab3976db20227be45807b80a0f30479666a5a8b518ff05"
@@ -191,9 +427,34 @@
    "sha256": "f55113a4aa6645fbec021497de87a36be4f18c61f80b4834abf631e1a7881fd3"
   },
   {
-   "path": "data/s8/s8-trajectory3d-E4.csv",
-   "bytes": 938638,
-   "sha256": "c3b300ff3919924d967194c82f1ac03ecc722ccfaf1fb4d038c2706573041de9"
+   "path": "scripts/annual_aerodynamic_model.py",
+   "bytes": 2111,
+   "sha256": "70c163f1648512f5e46690f46f20d19e25192fb115a91005f33cdc6569341df9"
+  },
+  {
+   "path": "scripts/annual_curves.py",
+   "bytes": 6227,
+   "sha256": "d3584f4d35fcc64548bf643a228678c611ac402005ab62ef3721e04572a945da"
+  },
+  {
+   "path": "scripts/annual_endurance.py",
+   "bytes": 2001,
+   "sha256": "4a53224bf6e67e207cbafb29c39a9521396b4b958a1f6c9e5c0357c220343287"
+  },
+  {
+   "path": "scripts/annual_extra.py",
+   "bytes": 3562,
+   "sha256": "cf2233949f8098e439801dfcfaafe8100e3647bb5bea064b52e4b4982f954b1f"
+  },
+  {
+   "path": "scripts/annual_mx2_overhead.py",
+   "bytes": 883,
+   "sha256": "f91d2ae36ee2a79f2ffaeb285ae5af15ec9f89c035a2471e55eaf1a2d29c2292"
+  },
+  {
+   "path": "scripts/annual_operation.py",
+   "bytes": 6369,
+   "sha256": "72c230380c5dd29e5e8422c2022def1fdfabaa275e427e95af5837c7e6d7ff08"
   },
   {
    "path": "scripts/build_fig05_control.js",
@@ -204,6 +465,16 @@
    "path": "scripts/build_schematics_pptx.js",
    "bytes": 10871,
    "sha256": "c50bfb3376fad6c682686783561d544f4324ef3147a08caa359fe16c640dc206"
+  },
+  {
+   "path": "scripts/closed_form_figure_data.py",
+   "bytes": 2696,
+   "sha256": "700f008cb5ed83938452bc24052a68ebbcdc03c426c93ba726f91736ba4f43b7"
+  },
+  {
+   "path": "scripts/closed_form_test.py",
+   "bytes": 2152,
+   "sha256": "c1626e95f1862949b54e47c2e8e2ef0d1a45eff379664cfe5b4db9925cccc624"
   },
   {
    "path": "scripts/fig02_vortex.py",
@@ -276,6 +547,11 @@
    "sha256": "bffd88b00e6de57da370cdb02a61b6046028e33976cbbd59960197eda801d391"
   },
   {
+   "path": "scripts/figures.py",
+   "bytes": 44231,
+   "sha256": "53a8636e827f2adfd21e596f67d63af824eaf53d7887b9511e1176935d3451f9"
+  },
+  {
    "path": "scripts/graphical_abstract_v2.py",
    "bytes": 3670,
    "sha256": "1db8a49e6afa45ebdadc8e94a8d1f0236611dcd4b7967d0e87c47f2af8bc93b9"
@@ -309,6 +585,11 @@
    "path": "scripts/render_wake_states.py",
    "bytes": 7476,
    "sha256": "ee8df250ebdc0e0193af905449792ceefe2e75f34437ebaa74cbc89dc6f66972"
+  },
+  {
+   "path": "scripts/rule_tests.py",
+   "bytes": 5133,
+   "sha256": "dac76a85a992073350eb1ce82676f7ebceaa441e0a2c1a298f98766031469f8a"
   },
   {
    "path": "videos/Video_S1_still.png",

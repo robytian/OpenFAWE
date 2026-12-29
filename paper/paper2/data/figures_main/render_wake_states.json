@@ -1,0 +1,103 @@
+{
+ "states": [
+  {
+   "k": 38759,
+   "mode": "HoverAccel",
+   "view": "close",
+   "file": "render_wake_0038759.png",
+   "box": [
+    60,
+    241,
+    1329,
+    1196
+   ],
+   "wind_label": [
+    185.8998953518519,
+    73.63831104245469
+   ],
+   "n_wing_lines": 16069,
+   "n_ring_lines": 25593,
+   "gamma_abs_max": 48.63157364408868
+  },
+  {
+   "k": 39261,
+   "mode": "TransIn",
+   "view": "close",
+   "file": "render_wake_0039261.png",
+   "box": [
+    0,
+    233,
+    1500,
+    1138
+   ],
+   "wind_label": [
+    245.89989535185225,
+    81.63831104245389
+   ],
+   "n_wing_lines": 46286,
+   "n_ring_lines": 22757,
+   "gamma_abs_max": 44.01578782949564
+  },
+  {
+   "k": 91389,
+   "mode": "HoverTransOut",
+   "view": "close",
+   "file": "render_wake_0091389.png",
+   "box": [
+    60,
+    123,
+    1500,
+    1200
+   ],
+   "wind_label": [
+    185.899895351852,
+    191.63831104245287
+   ],
+   "n_wing_lines": 26631,
+   "n_ring_lines": 20319,
+   "gamma_abs_max": 43.2757569892575
+  },
+  {
+   "k": 44979,
+   "mode": "CrosswindNormal",
+   "view": "wide",
+   "file": "render_wake_0044979.png",
+   "box": [
+    307,
+    72,
+    1216,
+    1091
+   ],
+   "wind_label": [
+    672.2625345172222,
+    74.11031265024599
+   ],
+   "n_wing_lines": 316368,
+   "n_ring_lines": 25600,
+   "gamma_abs_max": 116.48676208063127
+  },
+  {
+   "k": 44979,
+   "mode": "CrosswindNormal",
+   "view": "side",
+   "file": "render_wake_0044979_side.png",
+   "box": [
+    252,
+    34,
+    1350,
+    1060
+   ],
+   "wind_label": [
+    271.6356831073705,
+    26.709002051968127
+   ],
+   "n_wing_lines": 316368,
+   "n_ring_lines": 25600,
+   "gamma_abs_max": 116.48676208063127
+  }
+ ],
+ "gamma_max": 20.0,
+ "half_close_m": 32.0,
+ "wind_psi_deg": 40.0,
+ "source": "data/fig17 (OF-0010 revision 19 addenda 21, 30)"
+}

@@ -1,0 +1,80 @@
+{
+ "box": [
+  201,
+  174,
+  1323,
+  1138
+ ],
+ "panels": [
+  {
+   "modes": [
+    "PilotHover",
+    "Perched",
+    "HoverAscend",
+    "HoverPayOut",
+    "HoverPrepTransformGsUp",
+    "HoverTransformGsUp",
+    "HoverFullLength"
+   ],
+   "t_kite": 300.0,
+   "wind_label": [
+    895.1568309736776,
+    110.84229497412184
+   ]
+  },
+  {
+   "modes": [
+    "HoverAccel",
+    "TransIn"
+   ],
+   "t_kite": 393.0,
+   "wind_label": [
+    895.1568309736776,
+    110.84229497412184
+   ]
+  },
+  {
+   "modes": [
+    "CrosswindNormal"
+   ],
+   "t_kite": 609.0,
+   "wind_label": [
+    895.1568309736776,
+    110.84229497412184
+   ]
+  },
+  {
+   "modes": [
+    "CrosswindPrepTransOut",
+    "HoverTransOut"
+   ],
+   "t_kite": 890.0,
+   "wind_label": [
+    895.1568309736776,
+    110.84229497412184
+   ]
+  },
+  {
+   "modes": [
+    "HoverPrepTransformGsDown",
+    "HoverTransformGsDown",
+    "HoverReelIn"
+   ],
+   "t_kite": 1150.0,
+   "wind_label": [
+    895.1568309736776,
+    110.84229497412184
+   ]
+  },
+  {
+   "modes": [
+    "HoverDescend"
+   ],
+   "t_kite": 1425.0,
+   "wind_label": [
+    895.1568309736776,
+    110.84229497412184
+   ]
+  }
+ ]
+}

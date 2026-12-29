@@ -14,6 +14,7 @@ links below.
 | OpenFAST / OLAF, National Renewable Energy Laboratory and contributors ([repository](https://github.com/OpenFAST/openfast)) | Free-vortex-wake algorithm, ported to OpenFAWE with attribution; modified | Apache-2.0 |
 | TU Delft V3 kite data, © 2024 Airborne Wind Energy Research Group ([repository](https://github.com/awegroup/TUDELFT_V3_KITE)) | V3 geometry and reference data | MIT |
 | Makani, Makani Technologies LLC ([repository](https://github.com/google/makani)) | Public M600 data used to reconstruct the M600 wing and tail, rotor positions and Rev4 tables, crosswind playbook, rigid body and GS02 ground station; lumped-mass tether, rotor-table conventions and nominal crosswind loop transcribed from the simulator and flight controller; modified | Apache-2.0 |
+| ERA5 hourly reanalysis, Copernicus Climate Change Service, ECMWF ([paper](https://doi.org/10.1002/qj.3803)) | Hourly wind speed and air density at four sites, 2018–2025, in `paper/paper2/data/annual`. Contains modified Copernicus Climate Change Service information 2018–2025; neither the European Commission nor ECMWF is responsible for any use that may be made of it | Licence of the Copernicus Climate Change Service |
 
 ## Software bundled in the Windows program
 

@@ -15,6 +15,8 @@ is published that says so and the archived record is annotated; the original is 
 
 - `paper/paper3`: the figure data, figure scripts and supplementary videos of OpenFAWE-II, the second part of the
   paper pair (floating kites and arrays), under the same data-use terms as `paper/paper2`.
+- `paper/paper2`: the annual operation of the M600 (hourly wind of four sites, scripts and results), the flights with a 300 m
+  tether, vortex-method flights at 1.225 kg/m³ and one script for Figs. 2–10 and S1–S4. `data/ecm` is now `data/flights`.
 - `paper/arxiv1-slow-surge` and `paper/arxiv2-recovery`: the flight records, figure scripts and table scripts of two
   arXiv preprints, on the slow surge of the platform and the power of the kite, and on the recovery in extreme wind and
   sea states. The same data-use terms apply.
