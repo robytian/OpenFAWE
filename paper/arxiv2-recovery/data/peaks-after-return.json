@@ -1,0 +1,1263 @@
+{
+ "what": "Largest values after the return command and the flight mode they occur in, read from the record of every control period (k: period of 0.01 s)",
+ "runs": {
+  "a-eog": {
+   "tension_anchor_N": {
+    "value": 172984.06977661638,
+    "k": 65523,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 171272.00910347418,
+    "k": 65519,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 63.626878321745885,
+    "k": 65507,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.044210332049785,
+    "k": 68721,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.060671283516057946,
+    "k": 115510,
+    "mode": "HoverDescend"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 242436.25279379002,
+    "k": 68508,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -132978.02160279892,
+    "k": 111017,
+    "mode": "HoverReelIn"
+   }
+  },
+  "a-edc": {
+   "tension_anchor_N": {
+    "value": 250089.57291128943,
+    "k": 64845,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 248402.82748275797,
+    "k": 64846,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 72.50145577458781,
+    "k": 64862,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.6624177084174505,
+    "k": 68714,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06550341357933293,
+    "k": 68717,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 235574.1294885758,
+    "k": 68493,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -133081.0901556742,
+    "k": 115628,
+    "mode": "HoverReelIn"
+   }
+  },
+  "a-ewsv": {
+   "tension_anchor_N": {
+    "value": 173140.053421534,
+    "k": 65532,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 171435.05752302572,
+    "k": 65528,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 63.65388299344223,
+    "k": 65516,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.996149509115589,
+    "k": 68721,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.05692802259939534,
+    "k": 68723,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 241582.0158593422,
+    "k": 68508,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -133075.70083918673,
+    "k": 106146,
+    "mode": "HoverReelIn"
+   }
+  },
+  "a-ewsh": {
+   "tension_anchor_N": {
+    "value": 168071.17317473027,
+    "k": 65752,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 166393.9894946128,
+    "k": 65751,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 62.2743610499225,
+    "k": 65726,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.2159421782557525,
+    "k": 68720,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": -0.056394166294866835,
+    "k": 111811,
+    "mode": "HoverDescend"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 255623.63902843636,
+    "k": 68511,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -144399.8716491293,
+    "k": 60758,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "b-10-0": {
+   "tension_anchor_N": {
+    "value": 171577.47240465574,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "tension_bridle_N": {
+    "value": 171373.0960334577,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "airspeed_m_s": {
+    "value": 62.56235451185918,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "platform_offset_m": {
+    "value": 6.39640093549807,
+    "k": 68716,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.059514404994061916,
+    "k": 68716,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 223679.95996979772,
+    "k": 68960,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -133251.79394257773,
+    "k": 106145,
+    "mode": "HoverReelIn"
+   }
+  },
+  "b-10-1": {
+   "tension_anchor_N": {
+    "value": 304293.29593877814,
+    "k": 65500,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 302398.0381478215,
+    "k": 65500,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 78.49418341815738,
+    "k": 65510,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.61575074859457,
+    "k": 68726,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06073923234160833,
+    "k": 115510,
+    "mode": "HoverReelIn"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 274845.6022019997,
+    "k": 68499,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": 132054.7701349869,
+    "k": 63679,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "b-10-2": {
+   "tension_anchor_N": {
+    "value": 323797.25083446153,
+    "k": 65427,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 321623.1569207489,
+    "k": 65426,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 80.71967166052113,
+    "k": 65444,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.831666114311534,
+    "k": 68728,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06071827341417114,
+    "k": 115510,
+    "mode": "HoverReelIn"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 279152.8829803892,
+    "k": 68501,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": 132222.5782838414,
+    "k": 65400,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "b-10-3": {
+   "tension_anchor_N": {
+    "value": 338564.19976066437,
+    "k": 65336,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 336139.2671798568,
+    "k": 65336,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 82.5556257832582,
+    "k": 65364,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 8.104636402243393,
+    "k": 68729,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": -0.061985288218016237,
+    "k": 68248,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 282154.89581786253,
+    "k": 68503,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": 132219.7619430071,
+    "k": 63535,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "b-10-4": {
+   "tension_anchor_N": {
+    "value": 345658.202914142,
+    "k": 65222,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 342965.6798570977,
+    "k": 65223,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 83.37854234185339,
+    "k": 65257,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 8.402231693955223,
+    "k": 68729,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": -0.06397739139411823,
+    "k": 68241,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 281611.57113248657,
+    "k": 68501,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -132791.41807959304,
+    "k": 143701,
+    "mode": "HoverReelIn"
+   }
+  },
+  "b-10-5": {
+   "tension_anchor_N": {
+    "value": 356918.2574267672,
+    "k": 63397,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 354510.3712021708,
+    "k": 63396,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 84.87882030365765,
+    "k": 63414,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 8.669861580282204,
+    "k": 68726,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06519489434064638,
+    "k": 68735,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 275341.08199007885,
+    "k": 68494,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": 132217.21245905542,
+    "k": 61881,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "b-8-0": {
+   "tension_anchor_N": {
+    "value": 164239.14495777054,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "tension_bridle_N": {
+    "value": 163358.01262641995,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "airspeed_m_s": {
+    "value": 59.81974657024802,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "platform_offset_m": {
+    "value": 5.890810777771559,
+    "k": 68244,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.058612381523222686,
+    "k": 68720,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 237945.52153158927,
+    "k": 68948,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -132874.0323248893,
+    "k": 105057,
+    "mode": "HoverReelIn"
+   }
+  },
+  "b-8-2": {
+   "tension_anchor_N": {
+    "value": 258693.58551663804,
+    "k": 63865,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 257462.26967833203,
+    "k": 63866,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 73.52080379384003,
+    "k": 63892,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.634780127231699,
+    "k": 115510,
+    "mode": "HoverReelIn"
+   },
+   "platform_pitch_rad": {
+    "value": 0.0606618993277901,
+    "k": 115510,
+    "mode": "HoverReelIn"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 230425.91276525168,
+    "k": 68958,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146611.03516476104,
+    "k": 62467,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "b-8-4": {
+   "tension_anchor_N": {
+    "value": 294805.1202477886,
+    "k": 63774,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 293282.74944130954,
+    "k": 63774,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 77.69267663009074,
+    "k": 63792,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.694748691637104,
+    "k": 115510,
+    "mode": "HoverReelIn"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06071840332616717,
+    "k": 115510,
+    "mode": "HoverReelIn"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 232781.19199685106,
+    "k": 68961,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146289.3751994291,
+    "k": 62543,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "b-12-0": {
+   "tension_anchor_N": {
+    "value": 235223.49804788013,
+    "k": 60160,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 234230.80402364134,
+    "k": 60161,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 71.45174867540084,
+    "k": 60224,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.20407698401182,
+    "k": 111306,
+    "mode": "HoverReelIn"
+   },
+   "platform_pitch_rad": {
+    "value": -0.059816856817555074,
+    "k": 114970,
+    "mode": "HoverDescend"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 232320.87129079262,
+    "k": 68961,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -133070.56370764933,
+    "k": 112457,
+    "mode": "HoverReelIn"
+   }
+  },
+  "b-12-2": {
+   "tension_anchor_N": {
+    "value": 346458.8535402798,
+    "k": 65054,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 343699.2837654785,
+    "k": 63475,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 84.03441237149171,
+    "k": 65059,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 8.412165042863894,
+    "k": 68727,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": -0.06441800112560425,
+    "k": 68238,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 270734.3183339622,
+    "k": 68491,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -134611.12421591126,
+    "k": 122504,
+    "mode": "HoverReelIn"
+   }
+  },
+  "b-12-4": {
+   "tension_anchor_N": {
+    "value": 445138.48238506383,
+    "k": 64672,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 441742.79597827856,
+    "k": 64673,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 97.1078541501257,
+    "k": 64732,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 8.53418285320934,
+    "k": 68713,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.07188356165122006,
+    "k": 68722,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 272641.450294442,
+    "k": 64964,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": -134301.4451398557,
+    "k": 143730,
+    "mode": "HoverReelIn"
+   }
+  },
+  "se3-w1": {
+   "tension_anchor_N": {
+    "value": 173692.70046205938,
+    "k": 65555,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 172033.10653249532,
+    "k": 65552,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 63.732238729612725,
+    "k": 65537,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.071792099275963,
+    "k": 68721,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.05692506649928315,
+    "k": 68723,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 245085.25497789655,
+    "k": 68508,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -133248.4317596605,
+    "k": 106149,
+    "mode": "HoverReelIn"
+   }
+  },
+  "etm-makani-60000-w1": {
+   "tension_anchor_N": {
+    "value": 109557.08775088681,
+    "k": 60047,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 108091.82823944489,
+    "k": 61938,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 56.12299308998915,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "platform_offset_m": {
+    "value": 5.776916891682874,
+    "k": 69174,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.058876977920610474,
+    "k": 68719,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 234514.47022808672,
+    "k": 68949,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146325.05824416978,
+    "k": 60441,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-makani-60700-w1": {
+   "tension_anchor_N": {
+    "value": 103172.099722398,
+    "k": 64354,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 102014.13519589076,
+    "k": 64345,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 49.8312987353277,
+    "k": 62104,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.268916747093695,
+    "k": 68717,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.05993132717234434,
+    "k": 68717,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 226519.91722032634,
+    "k": 68955,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146648.67329032856,
+    "k": 62794,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-makani-61400-w1": {
+   "tension_anchor_N": {
+    "value": 121195.31210877524,
+    "k": 61526,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 120127.14178796827,
+    "k": 61534,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 56.237194178671196,
+    "k": 61564,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.585829821706021,
+    "k": 115510,
+    "mode": "HoverDescend"
+   },
+   "platform_pitch_rad": {
+    "value": 0.060532133879374894,
+    "k": 115510,
+    "mode": "HoverDescend"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 228337.9769975819,
+    "k": 68954,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146982.4901414184,
+    "k": 62753,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-makani-60000-w2": {
+   "tension_anchor_N": {
+    "value": 196497.3051604106,
+    "k": 62439,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 192214.86978281187,
+    "k": 62442,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 67.77712949382578,
+    "k": 62556,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 5.3270212917396,
+    "k": 85283,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": -0.051503096057600464,
+    "k": 85283,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 152987.4755037581,
+    "k": 65060,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146446.50999383046,
+    "k": 60680,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-makani-60700-w2": {
+   "tension_anchor_N": {
+    "value": 180827.81448163433,
+    "k": 62466,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 179208.74424878834,
+    "k": 62474,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 64.04535942737198,
+    "k": 62525,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 5.32186978784138,
+    "k": 85283,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": -0.05153455784712563,
+    "k": 85283,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 152314.95029067658,
+    "k": 85490,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146693.79025281072,
+    "k": 60731,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-makani-61400-w2": {
+   "tension_anchor_N": {
+    "value": 170103.12141614096,
+    "k": 64788,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 168414.48025323296,
+    "k": 64781,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 62.7141505210796,
+    "k": 64738,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 5.6134145104047315,
+    "k": 65280,
+    "mode": "HoverTransOut"
+   },
+   "platform_pitch_rad": {
+    "value": -0.05164841033195381,
+    "k": 85283,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 180902.28880687247,
+    "k": 65989,
+    "mode": "HoverTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": -146848.08003828741,
+    "k": 62911,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-hw-60000-w1": {
+   "tension_anchor_N": {
+    "value": 109557.08775088681,
+    "k": 60047,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 108091.82823944489,
+    "k": 61938,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 56.12299308998915,
+    "k": 60000,
+    "mode": "CrosswindNormal"
+   },
+   "platform_offset_m": {
+    "value": 6.22214381870862,
+    "k": 111306,
+    "mode": "HoverDescend"
+   },
+   "platform_pitch_rad": {
+    "value": 0.058876977920610474,
+    "k": 68719,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 234514.47022808672,
+    "k": 68949,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146325.05824416978,
+    "k": 60441,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-hw-60700-w1": {
+   "tension_anchor_N": {
+    "value": 103172.099722398,
+    "k": 64354,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 102014.13519589076,
+    "k": 64345,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 49.8312987353277,
+    "k": 62104,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.665121798347152,
+    "k": 115510,
+    "mode": "HoverDescend"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06043097871433784,
+    "k": 115509,
+    "mode": "HoverDescend"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 226519.91722032634,
+    "k": 68955,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146648.67329032856,
+    "k": 62794,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-hw-61400-w1": {
+   "tension_anchor_N": {
+    "value": 121195.31210877524,
+    "k": 61526,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 120127.14178796827,
+    "k": 61534,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 56.237194178671196,
+    "k": 61564,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.21787807158393,
+    "k": 111306,
+    "mode": "HoverDescend"
+   },
+   "platform_pitch_rad": {
+    "value": 0.0591791986720356,
+    "k": 68718,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 228337.9769975819,
+    "k": 68954,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146982.4901414184,
+    "k": 62753,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-hw-60000-w2": {
+   "tension_anchor_N": {
+    "value": 158346.70567924227,
+    "k": 61913,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 156058.44320577857,
+    "k": 61919,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 59.6446830619096,
+    "k": 61876,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 5.284594333900576,
+    "k": 85283,
+    "mode": "HoverReelIn"
+   },
+   "platform_pitch_rad": {
+    "value": -0.051577181043585135,
+    "k": 85283,
+    "mode": "HoverReelIn"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 154578.1724641642,
+    "k": 85491,
+    "mode": "HoverReelIn"
+   },
+   "motor_electrical_power_W": {
+    "value": -146876.68337382,
+    "k": 60221,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "etm-hw-61400-w2": {
+   "tension_anchor_N": {
+    "value": 184424.80039339975,
+    "k": 61676,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 182440.93883281908,
+    "k": 61670,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 66.89702091116494,
+    "k": 61604,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 5.447974324337084,
+    "k": 85283,
+    "mode": "HoverReelIn"
+   },
+   "platform_pitch_rad": {
+    "value": -0.05152638651314249,
+    "k": 85283,
+    "mode": "HoverReelIn"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 179448.45128909455,
+    "k": 65054,
+    "mode": "HoverTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": -146880.51541138257,
+    "k": 62241,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "c2r2-v-10-2": {
+   "tension_anchor_N": {
+    "value": 323521.7715443665,
+    "k": 47690,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 321413.6986209945,
+    "k": 47690,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 82.48907732004832,
+    "k": 47714,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.208106562360786,
+    "k": 51265,
+    "mode": "HoverTransOut"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06357126618397059,
+    "k": 53555,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 245951.0229409019,
+    "k": 49914,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": -133643.87222632972,
+    "k": 50514,
+    "mode": "HoverTransOut"
+   }
+  },
+  "c2r2-t-10-2": {
+   "tension_anchor_N": {
+    "value": 331733.52163440996,
+    "k": 47773,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 329883.5103569249,
+    "k": 47773,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 82.22980521985427,
+    "k": 47800,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.420625934082477,
+    "k": 50165,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06549143255084405,
+    "k": 53560,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 240027.00456057145,
+    "k": 49913,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": 132218.08466346795,
+    "k": 47728,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "c2r2-v-10-1": {
+   "tension_anchor_N": {
+    "value": 307245.99559385295,
+    "k": 47723,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 305351.1485177617,
+    "k": 47723,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 80.4904099297616,
+    "k": 47749,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.061101782935435,
+    "k": 53553,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06388580495110342,
+    "k": 53558,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 236793.8845346002,
+    "k": 49913,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": -134021.87643544207,
+    "k": 50557,
+    "mode": "HoverTransOut"
+   }
+  },
+  "c2r2-t-10-1": {
+   "tension_anchor_N": {
+    "value": 312349.93095966335,
+    "k": 47808,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 310754.9000367301,
+    "k": 47808,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 79.8404442742444,
+    "k": 47825,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 7.218437856602167,
+    "k": 50180,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_pitch_rad": {
+    "value": 0.06479826172153853,
+    "k": 53563,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 231879.40330148497,
+    "k": 49914,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": 132217.6181055298,
+    "k": 47806,
+    "mode": "CrosswindPrepTransOut"
+   }
+  },
+  "c2r2-v-8-4": {
+   "tension_anchor_N": {
+    "value": 286782.1627420499,
+    "k": 47652,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 284984.52943113854,
+    "k": 47653,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 77.61960087327348,
+    "k": 47682,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.315445692602831,
+    "k": 68719,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.05929557131421773,
+    "k": 68719,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 217901.54055294115,
+    "k": 49038,
+    "mode": "HoverTransOut"
+   },
+   "motor_electrical_power_W": {
+    "value": -134069.42031126982,
+    "k": 48577,
+    "mode": "HoverTransOut"
+   }
+  },
+  "c2r2-t-8-4": {
+   "tension_anchor_N": {
+    "value": 289207.2521298457,
+    "k": 47719,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "tension_bridle_N": {
+    "value": 287725.25396153453,
+    "k": 47720,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "airspeed_m_s": {
+    "value": 77.27802884852068,
+    "k": 47736,
+    "mode": "CrosswindPrepTransOut"
+   },
+   "platform_offset_m": {
+    "value": 6.321623447625476,
+    "k": 68719,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "platform_pitch_rad": {
+    "value": 0.0592971102198169,
+    "k": 68719,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "mooring_horizontal_force_N": {
+    "value": 213560.92761782822,
+    "k": 68951,
+    "mode": "HoverPrepTransformGsDown"
+   },
+   "motor_electrical_power_W": {
+    "value": -146949.4239701782,
+    "k": 46317,
+    "mode": "CrosswindPrepTransOut"
+   }
+  }
+ }
+}

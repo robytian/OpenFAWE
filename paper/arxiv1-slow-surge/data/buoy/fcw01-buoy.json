@@ -1,0 +1,81 @@
+{
+ "what": "OF-0011 rev 7 add 48 (C1-E1, report only): the buoy's motion by mode group, log logs_FCW-01_20190808-FCW01_CommandCenter.h5",
+ "samples": 50443,
+ "groups": {
+  "perched": {
+   "samples": 293,
+   "invalid": 0,
+   "seconds": 29.299999999973444,
+   "stretches": 1,
+   "largest_step_s": 0.09999999999990905,
+   "heave_std_m": 0.0550907292134156,
+   "heave_largest_m": 0.12111275809369651,
+   "pitch_mean_rad": 0.000702683912964534,
+   "pitch_std_rad": 0.0029521862223455746,
+   "pitch_largest_rad": 0.006083923773940839,
+   "roll_mean_rad": -0.009292791947100325,
+   "roll_std_rad": 0.003782358522507559,
+   "roll_largest_rad": 0.015228270273679657,
+   "tilt_mean_rad": 0.009959287427444756,
+   "tilt_std_rad": 0.003268602886713177,
+   "heave_spectrum": {
+    "segments": 0,
+    "peak_hz": null
+   },
+   "pitch_spectrum": {
+    "segments": 0,
+    "peak_hz": null
+   }
+  },
+  "hover": {
+   "samples": 4595,
+   "invalid": 0,
+   "seconds": 459.5000000005266,
+   "stretches": 8,
+   "largest_step_s": 0.10000000000218279,
+   "heave_std_m": 4.695055964960096,
+   "heave_largest_m": 15.165407706843773,
+   "pitch_mean_rad": 0.004697252581751778,
+   "pitch_std_rad": 0.013292395026225296,
+   "pitch_largest_rad": 0.07080776919014191,
+   "roll_mean_rad": 0.0011898052974080992,
+   "roll_std_rad": 0.020192364827485366,
+   "roll_largest_rad": 0.1925549748904774,
+   "tilt_mean_rad": 0.01397550664001876,
+   "tilt_std_rad": 0.02030802332208038,
+   "heave_spectrum": {
+    "segments": 1,
+    "peak_hz": 0.0048828125
+   },
+   "pitch_spectrum": {
+    "segments": 1,
+    "peak_hz": 0.1513671875
+   }
+  },
+  "crosswind": {
+   "samples": 44897,
+   "invalid": 0,
+   "seconds": 4489.700000075732,
+   "stretches": 1,
+   "largest_step_s": 0.10000000000218279,
+   "heave_std_m": 3.7655175263919745,
+   "heave_largest_m": 11.470652857728453,
+   "pitch_mean_rad": 0.031249682831571476,
+   "pitch_std_rad": 0.05117597895334858,
+   "pitch_largest_rad": 0.12902767772794788,
+   "roll_mean_rad": 0.09013560756555533,
+   "roll_std_rad": 0.0789740941488956,
+   "roll_largest_rad": 0.239346319062265,
+   "tilt_mean_rad": 0.11828932180926727,
+   "tilt_std_rad": 0.06284321832062247,
+   "heave_spectrum": {
+    "segments": 42,
+    "peak_hz": 0.0048828125
+   },
+   "pitch_spectrum": {
+    "segments": 42,
+    "peak_hz": 0.0439453125
+   }
+  }
+ }
+}

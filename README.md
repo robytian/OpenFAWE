@@ -118,6 +118,8 @@ bound fixed before the run. The [validation chapter](docs/user-guide.md#validati
 |---|---|
 | [`paper/paper3`](paper/paper3) | *OpenFAWE: An open framework for coupled floating airborne wind energy kite dynamics—Part II: Floating kites and arrays*, submitted to Energy: figure data, figure scripts and the three videos |
 | [`paper/paper2`](paper/paper2) | *Closed-loop whole-flight energy conversion of an airborne wind energy kite with onboard generation*, submitted to Energy Conversion and Management: figure data, table data, scripts and two videos |
+| [`paper/arxiv1-slow-surge`](paper/arxiv1-slow-surge) | Y. Tian, *Slow platform surge modulates the crosswind power of a floating airborne wind energy kite*, arXiv preprint (2026): flight records and figure scripts |
+| [`paper/arxiv2-recovery`](paper/arxiv2-recovery) | Y. Tian, *Recovery dynamics and loads of a floating airborne wind energy kite in extreme wind and sea states*, arXiv preprint (2026): flight records, figure and table scripts |
 | [`paper/paper1`](paper/paper1) | Y. Tian, S. Wang, *Free-vortex-wake dynamics of airborne wind energy kites in crosswind flight*, submitted to Physics of Fluids, [arXiv:2610.37313](https://doi.org/10.48550/arXiv.2610.37313): code and data |
 
 ## The land system (OpenFAWE Studio 1.0)
@@ -178,7 +180,7 @@ One M600 on its crosswind loop at 9 m/s with its tether, a few steps on the CPU 
 | [`apps/studio`](apps/studio) | OpenFAWE Studio: the program, its packaging scripts and its tests |
 | [`cases`](cases) | Kite, rotor, tether, ground-station and offshore site models |
 | [`tests`](tests) | Unit and regression tests |
-| [`paper`](paper) | Code and data of the three papers: `paper1` (Physics of Fluids), `paper2` (Energy Conversion and Management) and `paper3` (Energy) |
+| [`paper`](paper) | Code and data of the papers: `paper1` (Physics of Fluids), `paper2` (Energy Conversion and Management), `paper3` (Energy), and the two arXiv preprints `arxiv1-slow-surge` and `arxiv2-recovery` |
 | [`docs`](docs) | The user guide, the documentation site, design documents and the media of this page. Its `tasks` subfolder holds scripts the program loads at run time (the whole flight on the vortex method, the floating and array drivers, the energy account); the folder names there carry the numbers of development records that are not published |
 | [`third_party`](third_party) | Licences and attributions of ported and transcribed sources; Makani's flight controller (land and offshore parameters); the OpenFAST licence, Python interface and OC3 inputs |
 
@@ -210,7 +212,8 @@ The example flights distributed with OpenFAWE Studio and their results, the vide
 the data and videos in `paper/paper2/` and `paper/paper3/` belong to the papers above. Until they are published they may be
 used to check an installation, to learn the program and to compare with your own simulations, citing this repository;
 they may not be republished or used as the data of a publication or a thesis without the author's written
-permission. Contact: yinong.tian@tecnico.ulisboa.pt. The terms in full are in [DATA-USE.md](DATA-USE.md).
+permission. The same holds for the data of the two arXiv preprints (`paper/arxiv1-slow-surge/data/`,
+`paper/arxiv2-recovery/data/`). Contact: yinong.tian@tecnico.ulisboa.pt. The terms in full are in [DATA-USE.md](DATA-USE.md).
 
 ## Licence
 
@@ -234,9 +237,10 @@ OpenFAWE 是漂浮式空中风能系统仿真模拟软件。2.0 预发布版的 
 
 下载 Releases 里的 `OpenFAWE-Studio-2.0.0-rc3-win64.zip`，解压到只含英文字母、数字与空格的短路径（如 `C:\OpenFAWE`），
 运行 `OpenFAWE Studio.exe`。帮助文档按模块编写，见[中文帮助文档](docs/user-guide.zh.md)。`paper/` 文件夹里是三篇论文的代码与数据：
-`paper1`（投 Physics of Fluids）、`paper2`（投 Energy Conversion and Management）与 `paper3`（投 Energy）。计算结果为研究结果，不能用于设计。
+`paper1`（投 Physics of Fluids）、`paper2`（投 Energy Conversion and Management）与 `paper3`（投 Energy），以及两篇 arXiv 预印本的数据与
+作图脚本：`arxiv1-slow-surge`（平台慢纵荡对交叉风功率的影响）与 `arxiv2-recovery`（极端风浪下的回收）。计算结果为研究结果，不能用于设计。
 
 **数据使用**：随 OpenFAWE Studio 发布的示例飞行及其结果、用它们做的视频与图，以及 `paper/paper2/`、`paper/paper3/` 中的数据与视频，
 属于上面两篇论文。在论文发表之前，可用于检查安装、学习本程序以及与您自己的仿真结果对比，并请引用本仓库；未经作者
 书面许可，不得重新发布，也不得作为论文或学位论文的数据使用。联系：yinong.tian@tecnico.ulisboa.pt。条款全文见
-[DATA-USE.md](DATA-USE.md)。
+[DATA-USE.md](DATA-USE.md)。两篇 arXiv 预印本的数据（`paper/arxiv1-slow-surge/data/`、`paper/arxiv2-recovery/data/`）适用同样的条款。

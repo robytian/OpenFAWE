@@ -1,0 +1,285 @@
+{
+ "what": "Outcome of every flight of cases A, B and T: how it ended, the time from the return command to HoverTransOut and to the last record, and the ground energy after the command",
+ "runs": {
+  "a-eog": {
+   "case": "A",
+   "controller": "Makani",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 60.88,
+   "recovery_s": 562.61,
+   "recovery_ground_energy_J": -234555032.29184097
+  },
+  "a-edc": {
+   "case": "A",
+   "controller": "Makani",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 56.38,
+   "recovery_s": 606.94,
+   "recovery_ground_energy_J": -267136208.53857768
+  },
+  "a-ewsv": {
+   "case": "A",
+   "controller": "Makani",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 60.97,
+   "recovery_s": 520.22,
+   "recovery_ground_energy_J": -210704110.23775652
+  },
+  "a-ewsh": {
+   "case": "A",
+   "controller": "Makani",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 63.34,
+   "recovery_s": 520.22,
+   "recovery_ground_energy_J": -213744038.0162116
+  },
+  "b-10-0": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 49.82,
+   "recovery_s": 520.22,
+   "recovery_ground_energy_J": -219893396.31889337
+  },
+  "b-10-1": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 62.34,
+   "recovery_s": 669.23,
+   "recovery_ground_energy_J": -292409761.2359783
+  },
+  "b-10-2": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 61.9,
+   "recovery_s": 680.72,
+   "recovery_ground_energy_J": -294933516.24077827
+  },
+  "b-10-3": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seat_timeout",
+   "recovered": false,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 61.300000000000004,
+   "recovery_s": null,
+   "recovery_ground_energy_J": null
+  },
+  "b-10-4": {
+   "case": "B",
+   "controller": "hw",
+   "end": "time_limit",
+   "recovered": false,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 60.53,
+   "recovery_s": null,
+   "recovery_ground_energy_J": null
+  },
+  "b-10-5": {
+   "case": "B",
+   "controller": "hw",
+   "end": "stall",
+   "recovered": false,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 59.46,
+   "recovery_s": null,
+   "recovery_ground_energy_J": null
+  },
+  "b-8-0": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 28.1,
+   "recovery_s": 501.45,
+   "recovery_ground_energy_J": -234079872.7640969
+  },
+  "b-8-2": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 45.34,
+   "recovery_s": 679.27,
+   "recovery_ground_energy_J": -326129954.66310614
+  },
+  "b-8-4": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 44.57,
+   "recovery_s": 713.76,
+   "recovery_ground_energy_J": -330044217.5157125
+  },
+  "b-12-0": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 50.78,
+   "recovery_s": 553.67,
+   "recovery_ground_energy_J": -232197953.08394802
+  },
+  "b-12-2": {
+   "case": "B",
+   "controller": "hw",
+   "end": "seat_timeout",
+   "recovered": false,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 60.2,
+   "recovery_s": null,
+   "recovery_ground_energy_J": null
+  },
+  "b-12-4": {
+   "case": "B",
+   "controller": "hw",
+   "end": "stall",
+   "recovered": false,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 56.71,
+   "recovery_s": null,
+   "recovery_ground_energy_J": null
+  },
+  "se3-w1": {
+   "case": "A",
+   "controller": "Makani",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 61.22,
+   "recovery_s": 520.22,
+   "recovery_ground_energy_J": -210806549.81495014
+  },
+  "etm-makani-60000-w1": {
+   "case": "T",
+   "controller": "Makani",
+   "end": "stall",
+   "recovered": false,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 27.76,
+   "recovery_s": 489.78000000000003,
+   "recovery_ground_energy_J": null
+  },
+  "etm-makani-60700-w1": {
+   "case": "T",
+   "controller": "Makani",
+   "end": "stall",
+   "recovered": false,
+   "return_s": 607.0,
+   "to_hover_trans_out_s": 43.47,
+   "recovery_s": 505.49,
+   "recovery_ground_energy_J": null
+  },
+  "etm-makani-61400-w1": {
+   "case": "T",
+   "controller": "Makani",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 614.0,
+   "to_hover_trans_out_s": 34.69,
+   "recovery_s": 548.16,
+   "recovery_ground_energy_J": -267168002.31967446
+  },
+  "etm-makani-60000-w2": {
+   "case": "T",
+   "controller": "Makani",
+   "end": "stall",
+   "recovered": false,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 30.7,
+   "recovery_s": 492.72,
+   "recovery_ground_energy_J": null
+  },
+  "etm-makani-60700-w2": {
+   "case": "T",
+   "controller": "Makani",
+   "end": "stall",
+   "recovered": false,
+   "return_s": 607.0,
+   "to_hover_trans_out_s": 23.54,
+   "recovery_s": 485.56,
+   "recovery_ground_energy_J": null
+  },
+  "etm-makani-61400-w2": {
+   "case": "T",
+   "controller": "Makani",
+   "end": "stall",
+   "recovered": false,
+   "return_s": 614.0,
+   "to_hover_trans_out_s": 37.660000000000004,
+   "recovery_s": 499.68,
+   "recovery_ground_energy_J": null
+  },
+  "etm-hw-60000-w1": {
+   "case": "T",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 27.76,
+   "recovery_s": 524.22,
+   "recovery_ground_energy_J": -262538460.93103465
+  },
+  "etm-hw-60700-w1": {
+   "case": "T",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 607.0,
+   "to_hover_trans_out_s": 43.47,
+   "recovery_s": 558.89,
+   "recovery_ground_energy_J": -275672883.02372843
+  },
+  "etm-hw-61400-w1": {
+   "case": "T",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 614.0,
+   "to_hover_trans_out_s": 34.69,
+   "recovery_s": 510.29,
+   "recovery_ground_energy_J": -250320299.50441387
+  },
+  "etm-hw-60000-w2": {
+   "case": "T",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 600.0,
+   "to_hover_trans_out_s": 24.650000000000002,
+   "recovery_s": 513.23,
+   "recovery_ground_energy_J": -264637336.04308522
+  },
+  "etm-hw-61400-w2": {
+   "case": "T",
+   "controller": "hw",
+   "end": "seated",
+   "recovered": true,
+   "return_s": 614.0,
+   "to_hover_trans_out_s": 30.16,
+   "recovery_s": 512.3,
+   "recovery_ground_energy_J": -256555063.76867327
+  }
+ }
+}

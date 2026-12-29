@@ -15,6 +15,9 @@ is published that says so and the archived record is annotated; the original is 
 
 - `paper/paper3`: the figure data, figure scripts and supplementary videos of OpenFAWE-II, the second part of the
   paper pair (floating kites and arrays), under the same data-use terms as `paper/paper2`.
+- `paper/arxiv1-slow-surge` and `paper/arxiv2-recovery`: the flight records, figure scripts and table scripts of two
+  arXiv preprints, on the slow surge of the platform and the power of the kite, and on the recovery in extreme wind and
+  sea states. The same data-use terms apply.
 
 ### Changed
 

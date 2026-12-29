@@ -1,0 +1,1209 @@
+{
+ "what": "Case F2: the same recovery with the rigid and the flexible kite, vortex method",
+ "runs": {
+  "10-1": {
+   "rigid": {
+    "peaks_after_return": {
+     "tension_anchor_N": {
+      "value": 307227.54800227954,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "airspeed_m_s": {
+      "value": 80.48610317393985,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "platform_offset_m": {
+      "value": 7.038820208802924,
+      "mode": "HoverPrepTransformGsDown"
+     },
+     "platform_pitch_rad": {
+      "value": 0.0638058977192751,
+      "mode": "HoverPrepTransformGsDown"
+     },
+     "mooring_horizontal_force_N": {
+      "value": 236861.7599635609,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "tension_bridle_N": {
+      "value": 305332.5798313608,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "motor_electrical_power_W": {
+      "value": -133727.39842738817,
+      "mode": "HoverTransOut"
+     }
+    },
+    "to_hover_trans_out_s": 58.45,
+    "recovery_s": 685.48,
+    "recovery_ground_energy_J": -304947442.47180426
+   },
+   "flexible": {
+    "peaks_after_return": {
+     "tension_anchor_N": {
+      "value": 350027.19616491994,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "airspeed_m_s": {
+      "value": 81.77399691035669,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "platform_offset_m": {
+      "value": 7.332380742295258,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "platform_pitch_rad": {
+      "value": 0.06460726746493868,
+      "mode": "HoverPrepTransformGsDown"
+     },
+     "mooring_horizontal_force_N": {
+      "value": 249066.71687783638,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "tension_bridle_N": {
+      "value": 347981.6017919751,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "motor_electrical_power_W": {
+      "value": -134076.29924707144,
+      "mode": "HoverTransOut"
+     }
+    },
+    "to_hover_trans_out_s": 57.92,
+    "recovery_s": 685.53,
+    "recovery_ground_energy_J": -306011907.8880155
+   },
+   "flexible_by_mode": {
+    "PilotHover": {
+     "periods": 1021,
+     "tip_up_m": {
+      "least": -0.07510929985051254,
+      "mean": -0.028841675680916945,
+      "greatest": 0.07459189268522373
+     },
+     "tip_twist_rad": {
+      "least": -0.0021110142003326637,
+      "mean": 0.005029085477467672,
+      "greatest": 0.012880118419333472
+     },
+     "rotation_max_rad": {
+      "least": 0.0,
+      "mean": 0.009906802932564051,
+      "greatest": 0.032737445889480965
+     },
+     "displacement_max_m": {
+      "least": 0.0,
+      "mean": 0.04890202632179099,
+      "greatest": 0.13416620266544718
+     },
+     "tension_anchor_N": {
+      "least": 6.460285292309286,
+      "mean": 4913.416042638144,
+      "greatest": 9212.460754160971
+     },
+     "airspeed_m_s": {
+      "least": 8.234541138080294,
+      "mean": 9.620222178884925,
+      "greatest": 10.669821600183278
+     }
+    },
+    "Perched": {
+     "periods": 184,
+     "tip_up_m": {
+      "least": -0.06443983261227175,
+      "mean": -0.03668057094596626,
+      "greatest": -0.00703923073442128
+     },
+     "tip_twist_rad": {
+      "least": 0.005242996597056883,
+      "mean": 0.0061445763845158095,
+      "greatest": 0.007435644423777372
+     },
+     "rotation_max_rad": {
+      "least": 0.009708683413621907,
+      "mean": 0.011210637911722584,
+      "greatest": 0.012666451379780869
+     },
+     "displacement_max_m": {
+      "least": 0.03427486187272598,
+      "mean": 0.053288258859740686,
+      "greatest": 0.07224342999678336
+     },
+     "tension_anchor_N": {
+      "least": 5550.255460830669,
+      "mean": 6939.379388492867,
+      "greatest": 8181.070678480901
+     },
+     "airspeed_m_s": {
+      "least": 10.412950046285289,
+      "mean": 11.383113552239749,
+      "greatest": 12.041107066687061
+     }
+    },
+    "HoverAscend": {
+     "periods": 505,
+     "tip_up_m": {
+      "least": -0.2612040341444509,
+      "mean": -0.10123481866701405,
+      "greatest": -0.02599525006577073
+     },
+     "tip_twist_rad": {
+      "least": 0.00452343192120966,
+      "mean": 0.007365663579258656,
+      "greatest": 0.015220501387591233
+     },
+     "rotation_max_rad": {
+      "least": 0.01009300929175426,
+      "mean": 0.01799266125816396,
+      "greatest": 0.038854272751330236
+     },
+     "displacement_max_m": {
+      "least": 0.048621833948554724,
+      "mean": 0.10850566722691068,
+      "greatest": 0.26285376391638443
+     },
+     "tension_anchor_N": {
+      "least": 4598.7082142934305,
+      "mean": 11724.930116812418,
+      "greatest": 30496.32612961
+     },
+     "airspeed_m_s": {
+      "least": 8.873607751354605,
+      "mean": 10.399155432560605,
+      "greatest": 12.057527963823873
+     }
+    },
+    "HoverPayOut": {
+     "periods": 25474,
+     "tip_up_m": {
+      "least": -0.12810308708305831,
+      "mean": -0.07571744353406837,
+      "greatest": -0.021028042859053818
+     },
+     "tip_twist_rad": {
+      "least": 0.000674145507602492,
+      "mean": 0.003926856036544181,
+      "greatest": 0.008208466061743002
+     },
+     "rotation_max_rad": {
+      "least": 0.008116112634460207,
+      "mean": 0.013734979794847675,
+      "greatest": 0.02092176449357927
+     },
+     "displacement_max_m": {
+      "least": 0.03405639990566172,
+      "mean": 0.08261893290947833,
+      "greatest": 0.13377417675943157
+     },
+     "tension_anchor_N": {
+      "least": 4391.060238599054,
+      "mean": 9180.645160716964,
+      "greatest": 16683.19318229895
+     },
+     "airspeed_m_s": {
+      "least": 6.794721072297336,
+      "mean": 11.21595606601087,
+      "greatest": 14.887170882271642
+     }
+    },
+    "HoverPrepTransformGsUp": {
+     "periods": 6002,
+     "tip_up_m": {
+      "least": -0.1114880969517731,
+      "mean": -0.08617319344924931,
+      "greatest": -0.06882842518017608
+     },
+     "tip_twist_rad": {
+      "least": 0.004007058257703354,
+      "mean": 0.005183741228010244,
+      "greatest": 0.00670787843409533
+     },
+     "rotation_max_rad": {
+      "least": 0.01341722095892092,
+      "mean": 0.015728970012075134,
+      "greatest": 0.01910455249307695
+     },
+     "displacement_max_m": {
+      "least": 0.07607536176586693,
+      "mean": 0.09262864891959807,
+      "greatest": 0.11699113246378236
+     },
+     "tension_anchor_N": {
+      "least": 7619.370339871124,
+      "mean": 9741.944981509921,
+      "greatest": 12668.413889493166
+     },
+     "airspeed_m_s": {
+      "least": 13.538862160574942,
+      "mean": 14.651552763479419,
+      "greatest": 15.958816020168822
+     }
+    },
+    "HoverTransformGsUp": {
+     "periods": 6734,
+     "tip_up_m": {
+      "least": -0.10258124497862157,
+      "mean": -0.08527631708969437,
+      "greatest": -0.06848944964411034
+     },
+     "tip_twist_rad": {
+      "least": 0.0039997763210501665,
+      "mean": 0.005128252432422343,
+      "greatest": 0.006200946874722316
+     },
+     "rotation_max_rad": {
+      "least": 0.013356106570500697,
+      "mean": 0.015607076011949937,
+      "greatest": 0.01797085546228039
+     },
+     "displacement_max_m": {
+      "least": 0.07582448824589483,
+      "mean": 0.09172474775494904,
+      "greatest": 0.10827762031858726
+     },
+     "tension_anchor_N": {
+      "least": 7773.952388910313,
+      "mean": 9613.02379817771,
+      "greatest": 11600.834362375163
+     },
+     "airspeed_m_s": {
+      "least": 13.547070389615964,
+      "mean": 14.596233883390308,
+      "greatest": 15.50242439023002
+     }
+    },
+    "HoverFullLength": {
+     "periods": 1419,
+     "tip_up_m": {
+      "least": -0.10618756037577266,
+      "mean": -0.08680570540335998,
+      "greatest": -0.06878725333481141
+     },
+     "tip_twist_rad": {
+      "least": 0.004130119254683494,
+      "mean": 0.0052568203787970525,
+      "greatest": 0.006485971342243012
+     },
+     "rotation_max_rad": {
+      "least": 0.013311813017246469,
+      "mean": 0.01573921734144964,
+      "greatest": 0.01833854841088414
+     },
+     "displacement_max_m": {
+      "least": 0.07565586831109453,
+      "mean": 0.0930653675070603,
+      "greatest": 0.11146712349583296
+     },
+     "tension_anchor_N": {
+      "least": 7606.898931495865,
+      "mean": 9818.239132183882,
+      "greatest": 11918.746201857248
+     },
+     "airspeed_m_s": {
+      "least": 13.630834445485643,
+      "mean": 14.652007830675183,
+      "greatest": 15.700309891704084
+     }
+    },
+    "HoverAccel": {
+     "periods": 286,
+     "tip_up_m": {
+      "least": -0.17139372910419232,
+      "mean": -0.09213145266634326,
+      "greatest": 0.00940652057076858
+     },
+     "tip_twist_rad": {
+      "least": -0.006267683381434581,
+      "mean": -0.0006608342202640274,
+      "greatest": 0.006487521656059684
+     },
+     "rotation_max_rad": {
+      "least": 0.008292311513509188,
+      "mean": 0.013620792773486386,
+      "greatest": 0.02337374235767044
+     },
+     "displacement_max_m": {
+      "least": 0.03627352989974976,
+      "mean": 0.09917798336199422,
+      "greatest": 0.17519914610448484
+     },
+     "tension_anchor_N": {
+      "least": 11699.035920644978,
+      "mean": 16503.527109057857,
+      "greatest": 25116.516643786326
+     },
+     "airspeed_m_s": {
+      "least": 14.428382320956155,
+      "mean": 14.937119222699245,
+      "greatest": 15.740255985384573
+     }
+    },
+    "TransIn": {
+     "periods": 920,
+     "tip_up_m": {
+      "least": -0.0988416268201991,
+      "mean": 0.08699495376449,
+      "greatest": 0.31486894394262777
+     },
+     "tip_twist_rad": {
+      "least": -0.019707489708778222,
+      "mean": -0.009646655345023273,
+      "greatest": -0.00036100922118462934
+     },
+     "rotation_max_rad": {
+      "least": 0.007227489311308279,
+      "mean": 0.017649783110133994,
+      "greatest": 0.04200191333958247
+     },
+     "displacement_max_m": {
+      "least": 0.020769290777320162,
+      "mean": 0.1132945300684997,
+      "greatest": 0.3159235112857289
+     },
+     "tension_anchor_N": {
+      "least": 2055.206321764956,
+      "mean": 13262.388843599958,
+      "greatest": 47961.677681210815
+     },
+     "airspeed_m_s": {
+      "least": 14.44032346836397,
+      "mean": 33.54006061700028,
+      "greatest": 42.68087001551679
+     }
+    },
+    "CrosswindNormal": {
+     "periods": 1956,
+     "tip_up_m": {
+      "least": -0.15608616983207158,
+      "mean": -0.011112439801435841,
+      "greatest": 0.1235506783706113
+     },
+     "tip_twist_rad": {
+      "least": -0.012838353473029036,
+      "mean": -0.0033721580264279185,
+      "greatest": 0.0017590200323004345
+     },
+     "rotation_max_rad": {
+      "least": 0.014716491392493262,
+      "mean": 0.04884585334972066,
+      "greatest": 0.0923053708799459
+     },
+     "displacement_max_m": {
+      "least": 0.035144365025825276,
+      "mean": 0.08734894808549198,
+      "greatest": 0.15947428348568868
+     },
+     "tension_anchor_N": {
+      "least": 48105.49777882625,
+      "mean": 132954.43752226545,
+      "greatest": 204153.42428302785
+     },
+     "airspeed_m_s": {
+      "least": 42.754342769156146,
+      "mean": 56.60296970975966,
+      "greatest": 65.2206402123356
+     }
+    },
+    "CrosswindPrepTransOut": {
+     "periods": 5791,
+     "tip_up_m": {
+      "least": -0.5866691711382365,
+      "mean": -0.07666075950506585,
+      "greatest": 0.23753346475697623
+     },
+     "tip_twist_rad": {
+      "least": -0.01139038146031505,
+      "mean": 1.4836016220319333e-05,
+      "greatest": 0.0200480511215774
+     },
+     "rotation_max_rad": {
+      "least": 0.013325494215355048,
+      "mean": 0.058135182236497315,
+      "greatest": 0.16264353721998434
+     },
+     "displacement_max_m": {
+      "least": 0.027089689218949293,
+      "mean": 0.15478809736015006,
+      "greatest": 0.5910659799481358
+     },
+     "tension_anchor_N": {
+      "least": 42299.31035764253,
+      "mean": 148360.6812921217,
+      "greatest": 350027.19616491994
+     },
+     "airspeed_m_s": {
+      "least": 31.860263394828706,
+      "mean": 57.3716146366133,
+      "greatest": 81.77399691035669
+     }
+    },
+    "HoverTransOut": {
+     "periods": 1202,
+     "tip_up_m": {
+      "least": -0.11659864011366733,
+      "mean": -0.035338534381914366,
+      "greatest": 0.22718848691165747
+     },
+     "tip_twist_rad": {
+      "least": -0.009176240539540425,
+      "mean": -0.00230999821631747,
+      "greatest": 0.0035426320100300167
+     },
+     "rotation_max_rad": {
+      "least": 0.0063958985090977255,
+      "mean": 0.013103947052348198,
+      "greatest": 0.030503432890354114
+     },
+     "displacement_max_m": {
+      "least": 0.017565069734999248,
+      "mean": 0.08579334880725813,
+      "greatest": 0.2276235345873288
+     },
+     "tension_anchor_N": {
+      "least": 75.92675432948192,
+      "mean": 13241.914745249642,
+      "greatest": 51404.852012291805
+     },
+     "airspeed_m_s": {
+      "least": 10.994196719641563,
+      "mean": 15.691971339578707,
+      "greatest": 31.789954668843894
+     }
+    },
+    "HoverPrepTransformGsDown": {
+     "periods": 21787,
+     "tip_up_m": {
+      "least": -0.16748895684303136,
+      "mean": -0.09131103032360681,
+      "greatest": -0.04059435592807385
+     },
+     "tip_twist_rad": {
+      "least": -0.0004565084985528904,
+      "mean": 0.005330304261452773,
+      "greatest": 0.01054766310082085
+     },
+     "rotation_max_rad": {
+      "least": 0.013179639169898285,
+      "mean": 0.01658151888740424,
+      "greatest": 0.02709635768580229
+     },
+     "displacement_max_m": {
+      "least": 0.0580442440535778,
+      "mean": 0.09873557007303663,
+      "greatest": 0.17776443112722246
+     },
+     "tension_anchor_N": {
+      "least": 4454.366824341359,
+      "mean": 10548.142601458227,
+      "greatest": 21285.764737177804
+     },
+     "airspeed_m_s": {
+      "least": 13.706512265726516,
+      "mean": 15.30524133889787,
+      "greatest": 18.129294362740342
+     }
+    },
+    "HoverTransformGsDown": {
+     "periods": 6686,
+     "tip_up_m": {
+      "least": -0.1061446239314196,
+      "mean": -0.09150736378357292,
+      "greatest": -0.07925462695727982
+     },
+     "tip_twist_rad": {
+      "least": 0.00497997724170186,
+      "mean": 0.0057733114932717,
+      "greatest": 0.006711052760675622
+     },
+     "rotation_max_rad": {
+      "least": 0.015034575851651235,
+      "mean": 0.016458901313643547,
+      "greatest": 0.018374030628532528
+     },
+     "displacement_max_m": {
+      "least": 0.085825317775063,
+      "mean": 0.0971337472771459,
+      "greatest": 0.1110986353934557
+     },
+     "tension_anchor_N": {
+      "least": 8899.698929011527,
+      "mean": 10187.95788333263,
+      "greatest": 11866.641713477871
+     },
+     "airspeed_m_s": {
+      "least": 15.091485410219926,
+      "mean": 15.685922436159474,
+      "greatest": 16.448725299543263
+     }
+    },
+    "HoverReelIn": {
+     "periods": 29955,
+     "tip_up_m": {
+      "least": -0.1721041405933715,
+      "mean": -0.09088780530894323,
+      "greatest": -0.030599492353907767
+     },
+     "tip_twist_rad": {
+      "least": 0.002266425236716408,
+      "mean": 0.00556150032530729,
+      "greatest": 0.010850804362661129
+     },
+     "rotation_max_rad": {
+      "least": 0.008201885484291727,
+      "mean": 0.015794373808317965,
+      "greatest": 0.026268669576944563
+     },
+     "displacement_max_m": {
+      "least": 0.03636935206345498,
+      "mean": 0.09563793057039387,
+      "greatest": 0.17689090282704723
+     },
+     "tension_anchor_N": {
+      "least": 4002.7364736146874,
+      "mean": 10678.147388173444,
+      "greatest": 21229.004586942927
+     },
+     "airspeed_m_s": {
+      "least": 8.317064113986273,
+      "mean": 14.563872735168086,
+      "greatest": 19.55385791475865
+     }
+    },
+    "HoverDescend": {
+     "periods": 3131,
+     "tip_up_m": {
+      "least": -0.20192429345581223,
+      "mean": -0.015340519200160212,
+      "greatest": 0.037678916091673065
+     },
+     "tip_twist_rad": {
+      "least": -0.0015732414898379393,
+      "mean": 0.0020623413290946965,
+      "greatest": 0.009853414150275162
+     },
+     "rotation_max_rad": {
+      "least": 0.0039218788663543495,
+      "mean": 0.008508708205432926,
+      "greatest": 0.027489675724740925
+     },
+     "displacement_max_m": {
+      "least": 0.02368846083621891,
+      "mean": 0.04410210516986657,
+      "greatest": 0.20631463547510254
+     },
+     "tension_anchor_N": {
+      "least": 0.002391028382327238,
+      "mean": 2567.4131277076954,
+      "greatest": 20635.608564976723
+     },
+     "airspeed_m_s": {
+      "least": 7.23686374289925,
+      "mean": 10.845688717226635,
+      "greatest": 14.695336204207933
+     }
+    }
+   }
+  },
+  "8-4": {
+   "rigid": {
+    "peaks_after_return": {
+     "tension_anchor_N": {
+      "value": 286094.62957572023,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "airspeed_m_s": {
+      "value": 77.51699753489049,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "platform_offset_m": {
+      "value": 6.321373782977041,
+      "mode": "HoverDescend"
+     },
+     "platform_pitch_rad": {
+      "value": 0.0592976916257759,
+      "mode": "HoverPrepTransformGsDown"
+     },
+     "mooring_horizontal_force_N": {
+      "value": 217550.09277655798,
+      "mode": "HoverTransOut"
+     },
+     "tension_bridle_N": {
+      "value": 284293.34199636435,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "motor_electrical_power_W": {
+      "value": -133489.4925771085,
+      "mode": "HoverTransOut"
+     }
+    },
+    "to_hover_trans_out_s": 38.33,
+    "recovery_s": 696.7,
+    "recovery_ground_energy_J": -330774911.1286609
+   },
+   "flexible": {
+    "peaks_after_return": {
+     "tension_anchor_N": {
+      "value": 322000.9134861667,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "airspeed_m_s": {
+      "value": 78.8213782240414,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "platform_offset_m": {
+      "value": 6.371198846484042,
+      "mode": "HoverDescend"
+     },
+     "platform_pitch_rad": {
+      "value": -0.059911826265657886,
+      "mode": "HoverDescend"
+     },
+     "mooring_horizontal_force_N": {
+      "value": 224483.17293671108,
+      "mode": "HoverTransOut"
+     },
+     "tension_bridle_N": {
+      "value": 320147.4771782175,
+      "mode": "CrosswindPrepTransOut"
+     },
+     "motor_electrical_power_W": {
+      "value": -134995.8246352652,
+      "mode": "CrosswindPrepTransOut"
+     }
+    },
+    "to_hover_trans_out_s": 38.32,
+    "recovery_s": 707.25,
+    "recovery_ground_energy_J": -335032053.7340057
+   },
+   "flexible_by_mode": {
+    "PilotHover": {
+     "periods": 1021,
+     "tip_up_m": {
+      "least": -0.06934491836221719,
+      "mean": -0.026096638042792046,
+      "greatest": 0.052499192099055556
+     },
+     "tip_twist_rad": {
+      "least": -0.0030374084610179284,
+      "mean": 0.004701328049038312,
+      "greatest": 0.015137452129517667
+     },
+     "rotation_max_rad": {
+      "least": 0.0,
+      "mean": 0.009383995856850756,
+      "greatest": 0.04197161890762684
+     },
+     "displacement_max_m": {
+      "least": 0.0,
+      "mean": 0.04561840402444108,
+      "greatest": 0.18563830714085144
+     },
+     "tension_anchor_N": {
+      "least": 4.622056296121672,
+      "mean": 4230.9266575832135,
+      "greatest": 6926.86694174826
+     },
+     "airspeed_m_s": {
+      "least": 6.33293427828204,
+      "mean": 7.666282664312019,
+      "greatest": 8.702941492814361
+     }
+    },
+    "Perched": {
+     "periods": 184,
+     "tip_up_m": {
+      "least": -0.06758116576402136,
+      "mean": -0.03263096212159465,
+      "greatest": -0.0006293864971121675
+     },
+     "tip_twist_rad": {
+      "least": 0.004513701252160996,
+      "mean": 0.005724729515920924,
+      "greatest": 0.007036593724327513
+     },
+     "rotation_max_rad": {
+      "least": 0.00915677067159707,
+      "mean": 0.010519648565641125,
+      "greatest": 0.011897050236635055
+     },
+     "displacement_max_m": {
+      "least": 0.030270405407733125,
+      "mean": 0.04937829586700183,
+      "greatest": 0.07444520710358792
+     },
+     "tension_anchor_N": {
+      "least": 4461.915487282385,
+      "mean": 6064.409248429293,
+      "greatest": 7610.329670852682
+     },
+     "airspeed_m_s": {
+      "least": 8.445376690086977,
+      "mean": 9.446089466047226,
+      "greatest": 10.118403096545975
+     }
+    },
+    "HoverAscend": {
+     "periods": 504,
+     "tip_up_m": {
+      "least": -0.2565463590565959,
+      "mean": -0.09566312318546091,
+      "greatest": -0.027777668711017566
+     },
+     "tip_twist_rad": {
+      "least": 0.004286888902122256,
+      "mean": 0.0070357175596847486,
+      "greatest": 0.014919991270613988
+     },
+     "rotation_max_rad": {
+      "least": 0.00888674775292158,
+      "mean": 0.01713413122624228,
+      "greatest": 0.03833352754531771
+     },
+     "displacement_max_m": {
+      "least": 0.04617648466285954,
+      "mean": 0.10290128753557487,
+      "greatest": 0.25806782441757714
+     },
+     "tension_anchor_N": {
+      "least": 2639.9752581377747,
+      "mean": 10739.253943690015,
+      "greatest": 30717.251962580056
+     },
+     "airspeed_m_s": {
+      "least": 6.931671134344457,
+      "mean": 8.455451056998688,
+      "greatest": 10.134687659007303
+     }
+    },
+    "HoverPayOut": {
+     "periods": 25474,
+     "tip_up_m": {
+      "least": -0.1237124611439034,
+      "mean": -0.06893639752886278,
+      "greatest": -0.01667439529606324
+     },
+     "tip_twist_rad": {
+      "least": 0.00028629439824606414,
+      "mean": 0.003078034227684502,
+      "greatest": 0.007928935705338504
+     },
+     "rotation_max_rad": {
+      "least": 0.007717914058575403,
+      "mean": 0.012731999495492922,
+      "greatest": 0.020312348290205305
+     },
+     "displacement_max_m": {
+      "least": 0.032111049934555186,
+      "mean": 0.07719827380603278,
+      "greatest": 0.12686886660482394
+     },
+     "tension_anchor_N": {
+      "least": 4084.2203210294947,
+      "mean": 8693.626982809852,
+      "greatest": 15510.676328805663
+     },
+     "airspeed_m_s": {
+      "least": 4.837191727732033,
+      "mean": 8.7215196548368,
+      "greatest": 12.082133145599098
+     }
+    },
+    "HoverPrepTransformGsUp": {
+     "periods": 4510,
+     "tip_up_m": {
+      "least": -0.08871426582642215,
+      "mean": -0.07174426255874097,
+      "greatest": -0.06069893671463761
+     },
+     "tip_twist_rad": {
+      "least": 0.0028892284571169656,
+      "mean": 0.003748957489851232,
+      "greatest": 0.004707771010421108
+     },
+     "rotation_max_rad": {
+      "least": 0.012411485546657627,
+      "mean": 0.01372247120495352,
+      "greatest": 0.01603753487258057
+     },
+     "displacement_max_m": {
+      "least": 0.07111540843699239,
+      "mean": 0.08013923076679694,
+      "greatest": 0.09633776402975926
+     },
+     "tension_anchor_N": {
+      "least": 6985.346118718048,
+      "mean": 8390.137566616857,
+      "greatest": 10469.136652517876
+     },
+     "airspeed_m_s": {
+      "least": 11.195349972282953,
+      "mean": 11.918532535246744,
+      "greatest": 12.831444701807888
+     }
+    },
+    "HoverTransformGsUp": {
+     "periods": 6754,
+     "tip_up_m": {
+      "least": -0.084331439845647,
+      "mean": -0.07048029882925883,
+      "greatest": -0.058513772051333984
+     },
+     "tip_twist_rad": {
+      "least": 0.0029264168687146764,
+      "mean": 0.0036668465111180113,
+      "greatest": 0.004494803101444251
+     },
+     "rotation_max_rad": {
+      "least": 0.011939108991602764,
+      "mean": 0.013566255505517707,
+      "greatest": 0.015410826419185161
+     },
+     "displacement_max_m": {
+      "least": 0.06779673872555064,
+      "mean": 0.07899237302030815,
+      "greatest": 0.09182725034599876
+     },
+     "tension_anchor_N": {
+      "least": 6634.0835494320745,
+      "mean": 8236.706644023474,
+      "greatest": 9868.333054159108
+     },
+     "airspeed_m_s": {
+      "least": 11.028879399347018,
+      "mean": 11.844788774314123,
+      "greatest": 12.6583361477884
+     }
+    },
+    "HoverFullLength": {
+     "periods": 2681,
+     "tip_up_m": {
+      "least": -0.08463904515169832,
+      "mean": -0.06872262238423386,
+      "greatest": -0.056765621346732825
+     },
+     "tip_twist_rad": {
+      "least": 0.002715963752028061,
+      "mean": 0.0036084580374732525,
+      "greatest": 0.004567273895288821
+     },
+     "rotation_max_rad": {
+      "least": 0.011193034808231986,
+      "mean": 0.013187080271193332,
+      "greatest": 0.015251228793468023
+     },
+     "displacement_max_m": {
+      "least": 0.06465698431836674,
+      "mean": 0.07684502213390222,
+      "greatest": 0.09167369000521455
+     },
+     "tension_anchor_N": {
+      "least": 6582.828701922706,
+      "mean": 8039.132419207797,
+      "greatest": 9851.569098653626
+     },
+     "airspeed_m_s": {
+      "least": 11.240767578827166,
+      "mean": 11.76532975896852,
+      "greatest": 12.71507452545657
+     }
+    },
+    "HoverAccel": {
+     "periods": 453,
+     "tip_up_m": {
+      "least": -0.12073370876816956,
+      "mean": -0.0776607450143536,
+      "greatest": -0.01828617155543934
+     },
+     "tip_twist_rad": {
+      "least": -0.005618939938363752,
+      "mean": -0.0010134825010564349,
+      "greatest": 0.0038897004411393597
+     },
+     "rotation_max_rad": {
+      "least": 0.0075957673914083795,
+      "mean": 0.011578232970742197,
+      "greatest": 0.015882501386146497
+     },
+     "displacement_max_m": {
+      "least": 0.04122439829664774,
+      "mean": 0.08521752315025134,
+      "greatest": 0.1258489222634076
+     },
+     "tension_anchor_N": {
+      "least": 8700.242478089069,
+      "mean": 13528.361634272336,
+      "greatest": 18010.57132147031
+     },
+     "airspeed_m_s": {
+      "least": 11.026631113289316,
+      "mean": 13.296900208518664,
+      "greatest": 15.831089300197009
+     }
+    },
+    "TransIn": {
+     "periods": 809,
+     "tip_up_m": {
+      "least": -0.06248880937012198,
+      "mean": 0.08697972295618714,
+      "greatest": 0.24126413929611026
+     },
+     "tip_twist_rad": {
+      "least": -0.015254601129203356,
+      "mean": -0.008247340250489427,
+      "greatest": -0.001016276176442552
+     },
+     "rotation_max_rad": {
+      "least": 0.008008978592963997,
+      "mean": 0.016455718707125363,
+      "greatest": 0.03220993983201739
+     },
+     "displacement_max_m": {
+      "least": 0.023705400203379037,
+      "mean": 0.10877411227786084,
+      "greatest": 0.24241851686710902
+     },
+     "tension_anchor_N": {
+      "least": 1753.9635025125935,
+      "mean": 13870.476870557106,
+      "greatest": 42625.82485648366
+     },
+     "airspeed_m_s": {
+      "least": 15.833964913122406,
+      "mean": 31.95621247440775,
+      "greatest": 40.81481648633954
+     }
+    },
+    "CrosswindNormal": {
+     "periods": 2111,
+     "tip_up_m": {
+      "least": -0.12052987831198599,
+      "mean": 0.0055844960463762505,
+      "greatest": 0.1339580406994029
+     },
+     "tip_twist_rad": {
+      "least": -0.012421028240439622,
+      "mean": -0.003950889685030929,
+      "greatest": -0.00020292771324065565
+     },
+     "rotation_max_rad": {
+      "least": 0.013994312088989302,
+      "mean": 0.04122681194168549,
+      "greatest": 0.0764624193375376
+     },
+     "displacement_max_m": {
+      "least": 0.03087359743882539,
+      "mean": 0.0736138944945814,
+      "greatest": 0.1387008823949048
+     },
+     "tension_anchor_N": {
+      "least": 42748.11599248056,
+      "mean": 115251.01066339841,
+      "greatest": 170492.18040104062
+     },
+     "airspeed_m_s": {
+      "least": 40.87415312695285,
+      "mean": 53.564269321759284,
+      "greatest": 60.93466789729971
+     }
+    },
+    "CrosswindPrepTransOut": {
+     "periods": 3831,
+     "tip_up_m": {
+      "least": -0.5030475751382965,
+      "mean": -0.04887338532717628,
+      "greatest": 0.1811398992148222
+     },
+     "tip_twist_rad": {
+      "least": -0.01479376721438301,
+      "mean": -0.0011516607267141588,
+      "greatest": 0.017376519221017267
+     },
+     "rotation_max_rad": {
+      "least": 0.01272014375875964,
+      "mean": 0.05152289780711748,
+      "greatest": 0.14388899054627147
+     },
+     "displacement_max_m": {
+      "least": 0.03335833081161126,
+      "mean": 0.14117491180659827,
+      "greatest": 0.5064427835404564
+     },
+     "tension_anchor_N": {
+      "least": 37500.985189954874,
+      "mean": 135171.52609775483,
+      "greatest": 322000.9134861667
+     },
+     "airspeed_m_s": {
+      "least": 29.28146055206005,
+      "mean": 55.53074342751909,
+      "greatest": 78.8213782240414
+     }
+    },
+    "HoverTransOut": {
+     "periods": 1202,
+     "tip_up_m": {
+      "least": -0.07470097437419379,
+      "mean": -0.00662621135527828,
+      "greatest": 0.12218032387087326
+     },
+     "tip_twist_rad": {
+      "least": -0.008188888686933552,
+      "mean": -0.0017604935907936383,
+      "greatest": 0.004224501114069552
+     },
+     "rotation_max_rad": {
+      "least": 0.005416743844077752,
+      "mean": 0.010607977969626167,
+      "greatest": 0.017661825495847997
+     },
+     "displacement_max_m": {
+      "least": 0.013731523382405115,
+      "mean": 0.04730738310487793,
+      "greatest": 0.12219375531001213
+     },
+     "tension_anchor_N": {
+      "least": 800.927270263428,
+      "mean": 7174.031411567879,
+      "greatest": 47185.76125613117
+     },
+     "airspeed_m_s": {
+      "least": 14.022850278384825,
+      "mean": 16.39567567441151,
+      "greatest": 29.200635489117797
+     }
+    },
+    "HoverPrepTransformGsDown": {
+     "periods": 24681,
+     "tip_up_m": {
+      "least": -0.1491837100660292,
+      "mean": -0.08352559992382931,
+      "greatest": -0.0012442774054598367
+     },
+     "tip_twist_rad": {
+      "least": -0.0018750605695047491,
+      "mean": 0.004861803873279956,
+      "greatest": 0.009386752419744777
+     },
+     "rotation_max_rad": {
+      "least": 0.0074839442892874345,
+      "mean": 0.015443779693986784,
+      "greatest": 0.024053151599159172
+     },
+     "displacement_max_m": {
+      "least": 0.030406776177050062,
+      "mean": 0.09097413228847462,
+      "greatest": 0.15339133494709242
+     },
+     "tension_anchor_N": {
+      "least": 1970.1935317915134,
+      "mean": 9608.712429016532,
+      "greatest": 16878.53275670147
+     },
+     "airspeed_m_s": {
+      "least": 11.659125624832187,
+      "mean": 15.031508804171562,
+      "greatest": 18.192577164173034
+     }
+    },
+    "HoverTransformGsDown": {
+     "periods": 6685,
+     "tip_up_m": {
+      "least": -0.10785067682467425,
+      "mean": -0.0886954477657914,
+      "greatest": -0.07481319020300242
+     },
+     "tip_twist_rad": {
+      "least": 0.004906739088675694,
+      "mean": 0.005708218349351696,
+      "greatest": 0.006960620731583772
+     },
+     "rotation_max_rad": {
+      "least": 0.01437182792636469,
+      "mean": 0.016078812668786926,
+      "greatest": 0.01859429564849541
+     },
+     "displacement_max_m": {
+      "least": 0.08067188898831129,
+      "mean": 0.09407190242670016,
+      "greatest": 0.11248569499066383
+     },
+     "tension_anchor_N": {
+      "least": 7897.078910298093,
+      "mean": 9758.938587836783,
+      "greatest": 11971.674664166767
+     },
+     "airspeed_m_s": {
+      "least": 15.261878398138544,
+      "mean": 15.855075443941386,
+      "greatest": 16.857796912793244
+     }
+    },
+    "HoverReelIn": {
+     "periods": 30363,
+     "tip_up_m": {
+      "least": -0.1871088825544522,
+      "mean": -0.0960986599737332,
+      "greatest": -0.0374285434620266
+     },
+     "tip_twist_rad": {
+      "least": 0.002828679788682962,
+      "mean": 0.005939823258005323,
+      "greatest": 0.011030148007592697
+     },
+     "rotation_max_rad": {
+      "least": 0.008952785807472947,
+      "mean": 0.01651908463564416,
+      "greatest": 0.02868697420867492
+     },
+     "displacement_max_m": {
+      "least": 0.042325067273282654,
+      "mean": 0.10070138328571769,
+      "greatest": 0.19245427505046162
+     },
+     "tension_anchor_N": {
+      "least": 4908.088953968175,
+      "mean": 11280.875513881536,
+      "greatest": 21677.043133943498
+     },
+     "airspeed_m_s": {
+      "least": 8.921517385320005,
+      "mean": 15.030851164415456,
+      "greatest": 19.794366317728397
+     }
+    },
+    "HoverDescend": {
+     "periods": 3962,
+     "tip_up_m": {
+      "least": -0.25642986513631966,
+      "mean": -0.0074258605766511585,
+      "greatest": 0.03745631725148232
+     },
+     "tip_twist_rad": {
+      "least": -0.001243808569147478,
+      "mean": 0.0018144074543377448,
+      "greatest": 0.012986104533892671
+     },
+     "rotation_max_rad": {
+      "least": 0.003754155744266293,
+      "mean": 0.007831761140192003,
+      "greatest": 0.03376929066350754
+     },
+     "displacement_max_m": {
+      "least": 0.023314855641675878,
+      "mean": 0.04271497747702477,
+      "greatest": 0.2604898881808003
+     },
+     "tension_anchor_N": {
+      "least": 5.3086848653144665e-05,
+      "mean": 2009.444206757774,
+      "greatest": 26637.70877999965
+     },
+     "airspeed_m_s": {
+      "least": 8.13721501161807,
+      "mean": 12.06650243331509,
+      "greatest": 15.738103394009762
+     }
+    }
+   }
+  }
+ }
+}

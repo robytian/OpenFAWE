@@ -1,0 +1,122 @@
+{
+ "what": "Flight records and figure scripts of the preprint \"Slow platform surge modulates the crosswind power of a floating airborne wind energy kite\"",
+ "assembled": "2026-12-29",
+ "notes": [
+  "data/flights/*-every10.csv.gz, data/platform/b-c1-r1, b-c1-r3, c-mooring-series.csv.gz and o2.json are the same files as in paper/paper3",
+  "data/flights/*-loops.json keep the parts of the full receipts that the scripts read",
+  "Fig. 1 is rendered and assembled by hand; its sources are not included"
+ ],
+ "terms": "data/: DATA-USE.md; scripts/: Apache-2.0",
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 4936,
+   "sha256": "3cfc12ad91d378a5505922f6afde29bceea74b86e55322978ae202ba0894dbf9"
+  },
+  {
+   "path": "data/buoy/f3c-still-r3-buoy.json",
+   "bytes": 2293,
+   "sha256": "de87a51243e6834fad9f995ab1f1f9eabe950fd4a0825801c2de3940563a9c65"
+  },
+  {
+   "path": "data/buoy/f3c-waves-r3-buoy.json",
+   "bytes": 2292,
+   "sha256": "717d9bccd881fc7f3386ac208156d7036b1519ff93afaf8c35ee2463b34824aa"
+  },
+  {
+   "path": "data/buoy/fcw01-buoy.json",
+   "bytes": 2321,
+   "sha256": "c7fd478b051b6a92ef5137ec11945a47981b14e0bed3e1d31919cd56dcbff054"
+  },
+  {
+   "path": "data/flights/c1-r1-every10.csv.gz",
+   "bytes": 491454,
+   "sha256": "6e60aa771c33288e65a698ee670997d713996f897cc9f0f44b7cf096635f82e1"
+  },
+  {
+   "path": "data/flights/c1-r1-loops.json",
+   "bytes": 24668,
+   "sha256": "b2d5af0fd8fb5d591e8b5a391c4f261df8af950edbae6ae3204e8540e97b4dd8"
+  },
+  {
+   "path": "data/flights/c1-r1l-every10.csv.gz",
+   "bytes": 530870,
+   "sha256": "194d9ccc19a07bad19563b573e89d4dd869838412b60433900aebf71e47226a4"
+  },
+  {
+   "path": "data/flights/c1-r1l-loops.json",
+   "bytes": 26891,
+   "sha256": "7f2b9050fba2c35a3a1c1cd287e0f871a8f7851ae5a69b5368200fc786528a40"
+  },
+  {
+   "path": "data/flights/c1-r2-every10.csv.gz",
+   "bytes": 508299,
+   "sha256": "1aa0f1fab2597f6b6249705eb8ccb0a4797885f94b010305452e9bf97516ae1b"
+  },
+  {
+   "path": "data/flights/c1-r2-loops.json",
+   "bytes": 24597,
+   "sha256": "f7aee64c913927737952d5a7adc502a93dfd64fcec4bc7fa6e5a663980c1b63b"
+  },
+  {
+   "path": "data/flights/c1-r3-every10.csv.gz",
+   "bytes": 509655,
+   "sha256": "148b74bd1e73cf7aa8d551dab00a027a7747ffdc9bd19896838dce0737f08831"
+  },
+  {
+   "path": "data/flights/c1-r3-loops.json",
+   "bytes": 24681,
+   "sha256": "3a3defde17d25cb7537f6de3f83d6c95035ce384a97fa007cafcb279df3850d0"
+  },
+  {
+   "path": "data/flights/c1-r4-every10.csv.gz",
+   "bytes": 165068,
+   "sha256": "d489db70b78fdb9fc30641ad0554afacfc1b97b4d607349d52b7be62c635ceb0"
+  },
+  {
+   "path": "data/flights/c1-r4-loops.json",
+   "bytes": 24592,
+   "sha256": "d45934329a9a2e3270fe6b935bf355309892ba39893464761fa4be605754f795"
+  },
+  {
+   "path": "data/platform/b-c1-r1.csv.gz",
+   "bytes": 721471,
+   "sha256": "92c1495a5a4c28c1387ea1840aaf9cfa146c45c5520c90a21432556bed1b7da3"
+  },
+  {
+   "path": "data/platform/b-c1-r2.csv.gz",
+   "bytes": 725352,
+   "sha256": "ccd78ec57af742c4dfc04d6a5b9b78e816c02a4f45fd933640ca965da18ac108"
+  },
+  {
+   "path": "data/platform/b-c1-r3.csv.gz",
+   "bytes": 726630,
+   "sha256": "42b2ebbb65941ab3d3f5ff1731bffd508be7d24ca690f55476fa9000a71e807e"
+  },
+  {
+   "path": "data/platform/c-mooring-series.csv.gz",
+   "bytes": 2979680,
+   "sha256": "9b89a624a65acb9f5e2b63e74d546702d5b854d3a1066018540b91e29fb33ebd"
+  },
+  {
+   "path": "data/platform/o2.json",
+   "bytes": 6832,
+   "sha256": "f1786bf587aa104e0110821c7caea89f9381440ccc78ef440f1c6d005dc4c406"
+  },
+  {
+   "path": "scripts/flight_figures.py",
+   "bytes": 6918,
+   "sha256": "ef240aab9c8dbd3f1b35a1b250c4539fb2c5e8b1d449b60f1e3d81367715e883"
+  },
+  {
+   "path": "scripts/style.py",
+   "bytes": 5133,
+   "sha256": "9aaad9cf5b997ca8bba875725df9a85c1c41aa7b1bb81a0b45282789d7a5cb24"
+  },
+  {
+   "path": "scripts/surge_power.py",
+   "bytes": 10586,
+   "sha256": "caf6bac3023fab984678e0483fe90b2e1c088c313eac48f6bcd3fa38d24e8460"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "what": "Flight records, figure scripts and table scripts of the preprint \"Recovery dynamics and loads of a floating airborne wind energy kite in extreme wind and sea states\"",
+ "assembled": "2026-12-29",
+ "notes": [
+  "The series of cases A, B and C, without the -deck files, are the same files as in paper/paper3/data/recovery",
+  "outcomes.json, peaks-after-return.json, flexible-kite.json and fig1-state.json are put together from the run receipts and keep the flights that the preprint reports"
+ ],
+ "terms": "data/: DATA-USE.md; scripts/: Apache-2.0",
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 5752,
+   "sha256": "c8751053beae047c969969e1499279d4d5aafbb138854ff741660fff50e5db30"
+  },
+  {
+   "path": "data/fig1-state.json",
+   "bytes": 1435177,
+   "sha256": "81d1115f00489a4f63c2966daa5641dbb18ffa04d7cfb6c23b28318e962a0896"
+  },
+  {
+   "path": "data/flexible-kite.json",
+   "bytes": 32722,
+   "sha256": "bc8d3d27c5d8acc1c1bd02968077b813c8994a879fbcb05ea7aeb53b5eb678a4"
+  },
+  {
+   "path": "data/outcomes.json",
+   "bytes": 6761,
+   "sha256": "35b43599da887e7614b63cda3e30fe432d26dc6ef9377178fa1939f58b060caa"
+  },
+  {
+   "path": "data/peaks-after-return.json",
+   "bytes": 28880,
+   "sha256": "2dc00d69cfca70f14a5cc0899d68635d5650d576cde3103d21745ed90ffe4e06"
+  },
+  {
+   "path": "data/recovery/a-edc-every10.csv.gz",
+   "bytes": 1451902,
+   "sha256": "79a571f657c2aee1f6560e679fdde1e759dbf25bd3cccad796d5b787a0a5bce3"
+  },
+  {
+   "path": "data/recovery/a-eog-every10.csv.gz",
+   "bytes": 1397433,
+   "sha256": "f5c33bb186379ec97a7a46d9f792f7565f50df6f89dfde2affceb728a78e4ef1"
+  },
+  {
+   "path": "data/recovery/a-ewsh-every10.csv.gz",
+   "bytes": 1346599,
+   "sha256": "c30be7b0a03b27b31c2798020818a0b111642633a60afa278584e547ea08b86b"
+  },
+  {
+   "path": "data/recovery/a-ewsv-every10.csv.gz",
+   "bytes": 1346592,
+   "sha256": "d7065a6d9e16e56d37c0f041ce57d6ba1b2af4a76802223a3ae99c7acbc4d60c"
+  },
+  {
+   "path": "data/recovery/b-10-0-every10.csv.gz",
+   "bytes": 1346225,
+   "sha256": "ff36739dbf63fbcc30271416cab67fa02a7749fc8e41d8d9604e112d4e26ab96"
+  },
+  {
+   "path": "data/recovery/b-10-1-every10.csv.gz",
+   "bytes": 1526053,
+   "sha256": "efd4843ae3ac7956ce2f80bd0e205bc2350f58b8b0ad94ff8a34c37fb06e1f36"
+  },
+  {
+   "path": "data/recovery/b-10-2-every10.csv.gz",
+   "bytes": 1539537,
+   "sha256": "39837e4791148bbd5a69ba3b938406f8c45d73af0f8e126913027115dc00324c"
+  },
+  {
+   "path": "data/recovery/b-10-3-every10.csv.gz",
+   "bytes": 1678201,
+   "sha256": "9d65f7af1539676e20bd4006206f4d27e58f970654ac72f000d5c2bc8fc75d7a"
+  },
+  {
+   "path": "data/recovery/b-10-4-every10.csv.gz",
+   "bytes": 1926875,
+   "sha256": "bc8f8867d148059c6a81656208a70abe68f63d0ed7a95ecde0c8268ecf67474b"
+  },
+  {
+   "path": "data/recovery/b-10-5-every10.csv.gz",
+   "bytes": 1348996,
+   "sha256": "2ab8d24f859f08c6dd175657112095a65f9b1887dfdaa85de15cab12dd8a12f7"
+  },
+  {
+   "path": "data/recovery/b-12-0-every10.csv.gz",
+   "bytes": 1386789,
+   "sha256": "1045c81efc0e5a2e51813208290ec764bcd500a64454ed5fafc5232adbbb705b"
+  },
+  {
+   "path": "data/recovery/b-8-0-every10.csv.gz",
+   "bytes": 1323458,
+   "sha256": "2e3aa7c446ff763e01663a22d074790a9717d41fa375a4ddfa93d6ccb82bb3d9"
+  },
+  {
+   "path": "data/recovery/b-8-2-every10.csv.gz",
+   "bytes": 1537929,
+   "sha256": "4d87d61811e23d455daaaacaf7b38575e1e2eb54ae0eb5d97456551a72852498"
+  },
+  {
+   "path": "data/recovery/b-8-4-every10.csv.gz",
+   "bytes": 1577830,
+   "sha256": "3d88521eedb34c129b54d69c9f2b83b701df63fa2c44c17855d1f8e081e80be3"
+  },
+  {
+   "path": "data/recovery/c-ewm-w1-deck-every10.csv.gz",
+   "bytes": 957344,
+   "sha256": "ca1fa1fbecb78cf047af909fc59da6eaa2b6919fe87946540ebc7d8edd763bff"
+  },
+  {
+   "path": "data/recovery/c-ewm-w1-every10.csv.gz",
+   "bytes": 776172,
+   "sha256": "cb1e364bf16ba7617de40ef8ab8d060546990881d625f9ca934030e93e6dd79e"
+  },
+  {
+   "path": "data/recovery/c-ewm-w2-deck-every10.csv.gz",
+   "bytes": 957738,
+   "sha256": "3330a3e5e1b83d1c9b28172f8d059b0c0496971a87d1203b5a71a8842bb46e2f"
+  },
+  {
+   "path": "data/recovery/c-ewm-w2-every10.csv.gz",
+   "bytes": 776619,
+   "sha256": "ae188e532ac52bea1b915119e8270f380c5d2f5914f11e3d97afaeb957870fd8"
+  },
+  {
+   "path": "data/recovery/c-nwp-w1-deck-every10.csv.gz",
+   "bytes": 959017,
+   "sha256": "31a814d1b2edfec4178d9fd21598d837349872c30c58e97cb2d73c777791d44a"
+  },
+  {
+   "path": "data/recovery/c-nwp-w1-every10.csv.gz",
+   "bytes": 777851,
+   "sha256": "edcf0a773edb4e38dc42a5795b4fa70b73e73dfe022d5feae9a3f3c7cf54fe6e"
+  },
+  {
+   "path": "data/recovery/c2r2-t-10-1-every10.csv.gz",
+   "bytes": 1348106,
+   "sha256": "53030b700a47c93734a7f26c43158305c54db276028ad265a00086fd46590ff0"
+  },
+  {
+   "path": "data/recovery/c2r2-t-10-2-every10.csv.gz",
+   "bytes": 1360103,
+   "sha256": "30ade32d60d4ca93735b5b83c1ebb084e9f9cb7c6cc8e3b2f4fdef55c2579798"
+  },
+  {
+   "path": "data/recovery/c2r2-t-8-4-every10.csv.gz",
+   "bytes": 1371714,
+   "sha256": "c1d1d65e58c90656377c5ba0fd9028d3c42b1ee3234d2d844393248fa6662f54"
+  },
+  {
+   "path": "data/recovery/c2r2-v-10-1-every10.csv.gz",
+   "bytes": 1355582,
+   "sha256": "cf052878f18c9993e67eb23fcf023229202faea259bbde975797ec6968dae049"
+  },
+  {
+   "path": "data/recovery/c2r2-v-10-2-every10.csv.gz",
+   "bytes": 1392665,
+   "sha256": "30246793f94700a4405a0fed9b873bebb252bbad8c40ebef85c93cf73abf7e30"
+  },
+  {
+   "path": "data/recovery/c2r2-v-8-4-every10.csv.gz",
+   "bytes": 1378618,
+   "sha256": "757ac77d405ec3246676da2917d21be0f968fdaf46ec6a18443c1b89187f18ff"
+  },
+  {
+   "path": "data/recovery/se3-w1-every10.csv.gz",
+   "bytes": 1346557,
+   "sha256": "cbd571d602fb149b01d131a4208a82557ec17f78bfd82f752d6e4629189aa31d"
+  },
+  {
+   "path": "scripts/figures.py",
+   "bytes": 11303,
+   "sha256": "6180d0bf5fee86076426e09a5661146686aecdb778acfae44517ef30ea8e5d5c"
+  },
+  {
+   "path": "scripts/style.py",
+   "bytes": 5133,
+   "sha256": "9aaad9cf5b997ca8bba875725df9a85c1c41aa7b1bb81a0b45282789d7a5cb24"
+  },
+  {
+   "path": "scripts/tables.py",
+   "bytes": 3013,
+   "sha256": "24c2701e68198426f4a7e2b69bf290822d86d1566f1f031ff609ea3d1100c17f"
+  }
+ ]
+}
