@@ -7,7 +7,8 @@
   "Stored wake states (VTK, 87 MB) used by Figs. 1 and 12 and the graphical abstract are not included",
   "2026-11-30: the folder moved into paper/; README.md, scripts/fig03_sections.py, scripts/m600mesh.py, scripts/render_vortex_system.py edited for the new paths and the journal",
   "2026-12-20: submitted to Energy Conversion and Management as a standalone paper; README.md title and journal changed; data/ecm/ added (table data and the data of the wind-condition and operating-setting figures, copied unchanged)",
-  "2026-12-29: new title; data/annual/, data/figures_main/, scripts/figures.py and the scripts of the annual analysis added; data/ecm/ renamed data/flights/, with rotor_slipstream_treatments.csv added"
+  "2026-12-29: new title; data/annual/, data/figures_main/, scripts/figures.py and the scripts of the annual analysis added; data/ecm/ renamed data/flights/, with rotor_slipstream_treatments.csv added",
+  "2026-12-29: scripts/annual_aerodynamic_model.py corrected to use the field medians at every half metre per second; the rows 'field' of data/annual/annual_aerodynamic_model.csv replaced, the other rows unchanged"
  ],
  "terms": "data/ and videos/: DATA-USE.md; scripts/: Apache-2.0",
  "files": [
@@ -18,8 +19,8 @@
   },
   {
    "path": "data/annual/annual_aerodynamic_model.csv",
-   "bytes": 1780,
-   "sha256": "c59d989202e66c64a8794b6f3b3ed0f27c75c05fedfe1c8c66f2782271565214"
+   "bytes": 1774,
+   "sha256": "ce9fddd7481e83af7b658639466a33f9d1d4a4eacf649f7be1fe175c1f95a825"
   },
   {
    "path": "data/annual/annual_by_year.csv",
@@ -428,8 +429,8 @@
   },
   {
    "path": "scripts/annual_aerodynamic_model.py",
-   "bytes": 2111,
-   "sha256": "70c163f1648512f5e46690f46f20d19e25192fb115a91005f33cdc6569341df9"
+   "bytes": 2945,
+   "sha256": "faab870032126a81985470910544e6c4f9f8dd66fdc069187da414c43718129d"
   },
   {
    "path": "scripts/annual_curves.py",
