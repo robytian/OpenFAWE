@@ -2,8 +2,7 @@
 
 This folder belongs to the preprint
 
-> Y. Tian, *Slow platform surge modulates the crosswind power of a floating airborne wind energy kite*, arXiv preprint
-> (2026).
+> Y. Tian, *Slow platform surge modulates the crosswind power of a floating airborne wind energy kite*, preprint (2026).
 
 It holds the records of five whole flights of the Makani M600, four from the moored OC3 Hywind spar or its fixed copy
 with the offshore crosswind parameters and one from the spar with the land parameters, and the scripts that turn them
@@ -22,10 +21,10 @@ scripts in [`scripts/`](scripts) are under the Apache License 2.0 ([`../../LICEN
 
 Run the scripts from the repository root; they need numpy, scipy and matplotlib.
 
-    python paper/arxiv1-slow-surge/scripts/flight_figures.py        # Figs. 2 to 5; give numbers to select, e.g. 3 5
-    python paper/arxiv1-slow-surge/scripts/surge_power.py           # Figs. 6 and 7, Tables 3 and 4
+    python paper/preprint1-slow-surge/scripts/flight_figures.py        # Figs. 2 to 5; give numbers to select, e.g. 3 5
+    python paper/preprint1-slow-surge/scripts/surge_power.py           # Figs. 6 and 7, Tables 3 and 4
 
-The output goes to `paper/arxiv1-slow-surge/out/`, which Git ignores.
+The output goes to `paper/preprint1-slow-surge/out/`, which Git ignores.
 
 | Figure or table | Content | Script | Files read from `data/` |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 """Figures 2 to 5: buoy tilt, loop means, one averaged loop, spectra.
 
-    python paper/arxiv1-slow-surge/scripts/flight_figures.py [2 3 4 5]
+    python paper/preprint1-slow-surge/scripts/flight_figures.py [2 3 4 5]
 """
 import json
 import sys

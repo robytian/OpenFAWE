@@ -2,7 +2,7 @@
 
 This folder belongs to the preprint
 
-> Y. Tian, *Recovery dynamics and loads of a floating airborne wind energy kite in extreme wind and sea states*, arXiv
+> Y. Tian, *Recovery dynamics and loads of a floating airborne wind energy kite in extreme wind and sea states*,
 > preprint (2026).
 
 It holds the records of the Makani M600 returning to its perch on the moored OC3 Hywind spar after gusts, direction
@@ -22,10 +22,10 @@ scripts in [`scripts/`](scripts) are under the Apache License 2.0 ([`../../LICEN
 
 Run the scripts from the repository root; they need numpy and matplotlib.
 
-    python paper/arxiv2-recovery/scripts/figures.py        # Figs. 2 to 8; give numbers to select, e.g. 4 6
-    python paper/arxiv2-recovery/scripts/tables.py         # Tables 3 to 5
+    python paper/preprint2-recovery/scripts/figures.py        # Figs. 2 to 8; give numbers to select, e.g. 4 6
+    python paper/preprint2-recovery/scripts/tables.py         # Tables 3 to 5
 
-The figures go to `paper/arxiv2-recovery/out/`, which Git ignores.
+The figures go to `paper/preprint2-recovery/out/`, which Git ignores.
 
 | Figure or table | Content | Files read from `data/` |
 |---|---|---|

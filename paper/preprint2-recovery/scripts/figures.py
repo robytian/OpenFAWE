@@ -1,6 +1,6 @@
 """Figures 2 to 8: recovery of the floating kite in extreme wind and sea states.
 
-    python paper/arxiv2-recovery/scripts/figures.py [2 3 4 5 6 7 8]
+    python paper/preprint2-recovery/scripts/figures.py [2 3 4 5 6 7 8]
 """
 import json
 import sys

@@ -22,11 +22,11 @@ remain under the Apache License 2.0. The animations and the picture of the front
 that part (`docs/media/openfawe-v2-floating-orbit.gif`, `docs/media/openfawe-v2-floating-orbit.mp4`,
 `docs/media/openfawe-v2-farm-flight.gif`, `docs/media/openfawe-v2-farm-flight.mp4` and `docs/media/openfawe-floating-system.png`) are covered as well.
 
-The data of two arXiv preprints by Y. Tian (2026), *Slow platform surge modulates the crosswind power of a floating
-airborne wind energy kite* (`paper/arxiv1-slow-surge/data/`) and *Recovery dynamics and loads of a floating airborne wind
-energy kite in extreme wind and sea states* (`paper/arxiv2-recovery/data/`), are covered by these terms and are not under
+The data of two preprints by Y. Tian (2026), *Slow platform surge modulates the crosswind power of a floating
+airborne wind energy kite* (`paper/preprint1-slow-surge/data/`) and *Recovery dynamics and loads of a floating airborne wind
+energy kite in extreme wind and sea states* (`paper/preprint2-recovery/data/`), are covered by these terms and are not under
 the Apache License 2.0. The posting of the preprints does not change that. The scripts in
-`paper/arxiv1-slow-surge/scripts/` and `paper/arxiv2-recovery/scripts/` are under the Apache License 2.0.
+`paper/preprint1-slow-surge/scripts/` and `paper/preprint2-recovery/scripts/` are under the Apache License 2.0.
 
 ## 数据使用
 
@@ -38,4 +38,4 @@ the Apache License 2.0. The posting of the preprints does not change that. The s
 
 2.0 预发布版（2.0.0-rc3）新加的示例飞行及其结果——程序 `examples` 文件夹中 OC3 单柱与固定甲板上的漂浮式整次飞行、三台共享系泊阵列——属于这项工作的第二部分，即 Y. Tian 等投 Energy 的论文，在其发表之前按上面相同的条款使用。该论文的作图数据与补充视频，即 `paper/paper3/data/` 与 `paper/paper3/videos/` 两个文件夹，同样按这些条款使用，不适用 Apache 2.0；`paper/paper3/scripts/` 中的脚本仍按 Apache 2.0。首页上用这一部分的飞行做的动图与图（`docs/media/openfawe-v2-floating-orbit.gif`、`docs/media/openfawe-v2-floating-orbit.mp4`、`docs/media/openfawe-v2-farm-flight.gif`、`docs/media/openfawe-v2-farm-flight.mp4` 与 `docs/media/openfawe-floating-system.png`）同样适用这些条款。
 
-Y. Tian 的两篇 arXiv 预印本（2026）——*Slow platform surge modulates the crosswind power of a floating airborne wind energy kite*（`paper/arxiv1-slow-surge/data/`）与 *Recovery dynamics and loads of a floating airborne wind energy kite in extreme wind and sea states*（`paper/arxiv2-recovery/data/`）——的数据同样按这些条款使用，不适用 Apache 2.0，预印本上线后也是如此；`paper/arxiv1-slow-surge/scripts/` 与 `paper/arxiv2-recovery/scripts/` 中的脚本按 Apache 2.0。
+Y. Tian 的两篇预印本（2026）——*Slow platform surge modulates the crosswind power of a floating airborne wind energy kite*（`paper/preprint1-slow-surge/data/`）与 *Recovery dynamics and loads of a floating airborne wind energy kite in extreme wind and sea states*（`paper/preprint2-recovery/data/`）——的数据同样按这些条款使用，不适用 Apache 2.0，预印本上线后也是如此；`paper/preprint1-slow-surge/scripts/` 与 `paper/preprint2-recovery/scripts/` 中的脚本按 Apache 2.0。

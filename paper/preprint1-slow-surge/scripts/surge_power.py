@@ -1,6 +1,6 @@
 """Figures 6 and 7 and the numbers of Tables 3 and 4: slow surge of the platform and mean power of the loops.
 
-    python paper/arxiv1-slow-surge/scripts/surge_power.py
+    python paper/preprint1-slow-surge/scripts/surge_power.py
 
 Writes fig06, fig07 and results.json into out/ and prints the two tables. Signs: surge x is positive against the wind,
 so a pull along the wind moves the platform to negative x and u = dx/dt is positive when it moves upwind.

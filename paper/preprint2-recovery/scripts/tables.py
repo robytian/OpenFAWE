@@ -1,6 +1,6 @@
 """Tables 3, 4 and 5, printed from the files of data/.
 
-    python paper/arxiv2-recovery/scripts/tables.py
+    python paper/preprint2-recovery/scripts/tables.py
 """
 import json
 

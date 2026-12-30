@@ -1,6 +1,6 @@
 {
  "what": "Flight records, figure scripts and table scripts of the preprint \"Recovery dynamics and loads of a floating airborne wind energy kite in extreme wind and sea states\"",
- "assembled": "2026-12-29",
+ "assembled": "2026-12-30",
  "notes": [
   "The series of cases A, B and C, without the -deck files, are the same files as in paper/paper3/data/recovery",
   "outcomes.json, peaks-after-return.json, flexible-kite.json and fig1-state.json are put together from the run receipts and keep the flights that the preprint reports"
@@ -9,8 +9,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 5752,
-   "sha256": "c8751053beae047c969969e1499279d4d5aafbb138854ff741660fff50e5db30"
+   "bytes": 5755,
+   "sha256": "ee11d598b36eb3169610ffe0b7ccc94fc94aa071c5efdc32dae2243656ec2816"
   },
   {
    "path": "data/fig1-state.json",
@@ -169,8 +169,8 @@
   },
   {
    "path": "scripts/figures.py",
-   "bytes": 11303,
-   "sha256": "6180d0bf5fee86076426e09a5661146686aecdb778acfae44517ef30ea8e5d5c"
+   "bytes": 11306,
+   "sha256": "314830e6bb26d0dcbd12204c96f2f448dae78eea03c4cc31ae43003cb4418b94"
   },
   {
    "path": "scripts/style.py",
@@ -179,8 +179,8 @@
   },
   {
    "path": "scripts/tables.py",
-   "bytes": 3013,
-   "sha256": "24c2701e68198426f4a7e2b69bf290822d86d1566f1f031ff609ea3d1100c17f"
+   "bytes": 3016,
+   "sha256": "fde27a030ae8b524f23622a5894ba13a76fa83840d0af7e9145bac445b2dc05a"
   }
  ]
 }

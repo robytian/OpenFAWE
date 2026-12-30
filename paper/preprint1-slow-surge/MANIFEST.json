@@ -1,6 +1,6 @@
 {
  "what": "Flight records and figure scripts of the preprint \"Slow platform surge modulates the crosswind power of a floating airborne wind energy kite\"",
- "assembled": "2026-12-29",
+ "assembled": "2026-12-30",
  "notes": [
   "data/flights/*-every10.csv.gz, data/platform/b-c1-r1, b-c1-r3, c-mooring-series.csv.gz and o2.json are the same files as in paper/paper3",
   "data/flights/*-loops.json keep the parts of the full receipts that the scripts read",
@@ -10,8 +10,8 @@
  "files": [
   {
    "path": "README.md",
-   "bytes": 4936,
-   "sha256": "3cfc12ad91d378a5505922f6afde29bceea74b86e55322978ae202ba0894dbf9"
+   "bytes": 4937,
+   "sha256": "ed77d89565baf65371dade93f3e245fa5eecdf337120faeb5c4edc5a5900a66c"
   },
   {
    "path": "data/buoy/f3c-still-r3-buoy.json",
@@ -105,8 +105,8 @@
   },
   {
    "path": "scripts/flight_figures.py",
-   "bytes": 6918,
-   "sha256": "ef240aab9c8dbd3f1b35a1b250c4539fb2c5e8b1d449b60f1e3d81367715e883"
+   "bytes": 6921,
+   "sha256": "b4b441a339935ee453de6a2306abcfc65ec060c3f010e091ecef62b4af3a7ba2"
   },
   {
    "path": "scripts/style.py",
@@ -115,8 +115,8 @@
   },
   {
    "path": "scripts/surge_power.py",
-   "bytes": 10586,
-   "sha256": "caf6bac3023fab984678e0483fe90b2e1c088c313eac48f6bcd3fa38d24e8460"
+   "bytes": 10589,
+   "sha256": "d4eef93135df311d05a7afd555af3e1a1556b57232cc77b6369bbaf8e522a394"
   }
  ]
 }
